@@ -1,0 +1,57 @@
+# Deploys the pre-built static Meeting Lab site to GitHub Pages.
+# Nothing is built here: the repository already contains the finished site.
+name: Verify and deploy site
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Static checks (required files, recordings, no unexpected or sensitive content)
+        run: python .github/scripts/check_site.py
+      - name: Serve with a plain static server under /meeting-lab/ and fetch key assets
+        run: |
+          mkdir -p /tmp/www && ln -s "$GITHUB_WORKSPACE" /tmp/www/meeting-lab
+          python -m http.server 8000 --directory /tmp/www >/dev/null 2>&1 &
+          sleep 2
+          base=http://localhost:8000/meeting-lab
+          for p in / /index.html /data/catalog.json; do curl -fsS -o /dev/null "$base$p" && echo "ok $p"; done
+          for a in $(grep -oE '(src|href)="\./assets/[^"]+"' index.html | sed -E 's/.*"\.\/(.*)"/\1/'); do
+            curl -fsS -o /dev/null "$base/$a" && echo "ok $a"
+          done
+          for f in data/audio/*.mp3; do curl -fsS -r 0-1023 -o /dev/null "$base/$f" && echo "ok $f"; done
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - id: deployment
+        uses: actions/deploy-pages@v4

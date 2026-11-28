@@ -1,0 +1,6896 @@
+{
+  "format": 1,
+  "id": "standup",
+  "demo": "standup",
+  "title": "Payments Squad Daily Stand-up",
+  "variant": null,
+  "variant_label": null,
+  "kind": "passive",
+  "generation": {
+    "mode": "scripted",
+    "protocol": "",
+    "description": "Scripted benchmark (LLM-drafted script with planned imperfections)"
+  },
+  "clock": {
+    "type": "playback",
+    "speed": 1.0,
+    "description": "Audio was streamed to the pipeline at actual playback speed; event times are wall-clock seconds since playback start (measured)."
+  },
+  "duration": 151.584,
+  "rooms": [
+    {
+      "id": "main",
+      "name": "Meeting",
+      "participants": [
+        "rosa",
+        "sarah",
+        "omar",
+        "liam"
+      ],
+      "audio": "data/audio/standup.mp3",
+      "duration": 151.584
+    }
+  ],
+  "participants": {
+    "rosa": {
+      "id": "rosa",
+      "name": "Rosa Delgado",
+      "short_name": "Rosa",
+      "role": "Scrum Master",
+      "team": "Payments Squad",
+      "seniority": "mid",
+      "authority": "Runs the team's ceremonies; can reprioritize the board with the tech lead; cannot change sprint scope alone.",
+      "personality": "Upbeat, brisk, organized; keeps things moving and time-boxed.",
+      "speaking_style": "Cheerful and quick; 'okay, next', 'let's take that offline'.",
+      "participation": "Leads stand-up and calls on each person in turn; cuts long discussions short.",
+      "is_ai": false,
+      "voice_description": "American female, upbeat, brisk"
+    },
+    "sarah": {
+      "id": "sarah",
+      "name": "Sarah Whitlock",
+      "short_name": "Sarah",
+      "role": "Senior Backend Engineer / Tech Lead",
+      "team": "Platform Engineering",
+      "seniority": "senior",
+      "authority": "Owns backend design choices for her services; can approve technical approaches within the team.",
+      "personality": "Energetic, opinionated, enthusiastic; concedes gracefully when outvoted but wants it written down.",
+      "speaking_style": "Fast, expressive, British phrasing ('honestly', 'I mean'); jumps in with ideas.",
+      "participation": "Talks readily on technical topics; answers most architecture questions in her area.",
+      "is_ai": false,
+      "voice_description": "British female, energetic and conversational"
+    },
+    "omar": {
+      "id": "omar",
+      "name": "Omar Haddad",
+      "short_name": "Omar",
+      "role": "Backend Developer",
+      "team": "Payments Squad",
+      "seniority": "mid",
+      "authority": "Decides implementation details of his tickets.",
+      "personality": "Friendly, chatty, enthusiastic; goes on tangents.",
+      "speaking_style": "Rambling with asides ('and this is kind of funny actually'); over-explains.",
+      "participation": "Speaks at length when called on; occasionally needs to be cut off.",
+      "is_ai": false,
+      "voice_description": "Male, chatty, warm, mid-low pitch"
+    },
+    "liam": {
+      "id": "liam",
+      "name": "Liam Foster",
+      "short_name": "Liam",
+      "role": "Junior Developer",
+      "team": "Payments Squad",
+      "seniority": "junior",
+      "authority": "None beyond his own tickets.",
+      "personality": "Nervous, under-confident, reluctant to admit being stuck.",
+      "speaking_style": "Mumbly, many fillers ('uh, yeah, so'), trails off, understates problems.",
+      "participation": "Speaks only when called on; tends to bury blockers.",
+      "is_ai": false,
+      "voice_description": "Young male, mumbly, hesitant"
+    }
+  },
+  "assistants": [
+    {
+      "id": "notes",
+      "name": "General note-taker",
+      "level": 4,
+      "instructions": "Keep running general meeting notes. Track key discussion points, proposals, accepted decisions, action items (with owner and due date when stated) and questions that remain open. A decision is only 'accepted' when the group or the person with authority clearly agrees; otherwise it is a 'proposed' decision or a proposal. An action item is 'assigned' only when someone is explicitly asked or volunteers; if a task is mentioned with no owner, mark it 'unassigned'.",
+      "item_kinds": [
+        "key_point",
+        "proposal",
+        "decision",
+        "action",
+        "question"
+      ],
+      "description": "Running notes: summary, key points, proposals, decisions and action items.",
+      "summary": true,
+      "display": {
+        "title": "Meeting notes",
+        "groups": [
+          "decision",
+          "proposal",
+          "action",
+          "question",
+          "key_point"
+        ]
+      },
+      "documents": false,
+      "extra_instructions": "",
+      "model": "sonnet"
+    },
+    {
+      "id": "standup",
+      "name": "Stand-up reporter",
+      "level": 5,
+      "instructions": "You produce the daily stand-up report. For each update a person gives, create 'update' items: put the person in owner, the work in text, and in status use one of 'done' (completed since last stand-up), 'doing' (current work), 'next' (upcoming work). Reference ticket keys in refs (e.g. 'PAY-412') whenever the person names a ticket or the work clearly matches a ticket in the provided board; say in detail when you matched a ticket by description rather than by key. Record blockers (status 'active' or 'resolved'), dependencies between people or teams (status 'open'/'resolved'), and follow-up actions (status 'assigned' when someone takes it, 'unassigned' if nobody did). Note when something is taken offline. The summary should be a two-to-four sentence report a manager could read.",
+      "item_kinds": [
+        "update",
+        "blocker",
+        "dependency",
+        "action"
+      ],
+      "description": "Specialized: turns stand-up chatter into a per-person report with tickets, blockers and dependencies.",
+      "summary": true,
+      "display": {
+        "title": "Stand-up report",
+        "groups": [
+          "update",
+          "blocker",
+          "dependency",
+          "action"
+        ]
+      },
+      "documents": true,
+      "extra_instructions": "",
+      "model": "sonnet"
+    }
+  ],
+  "documents": [
+    {
+      "id": "BOARD",
+      "title": "Payments Squad sprint board (Sprint 41)",
+      "kind": "document",
+      "content": "# Payments Squad sprint board (Sprint 41, fictional)\n\n| Key | Title | Assignee | Status | Notes |\n|---|---|---|---|---|\n| PAY-412 | Retry failed payout webhooks with backoff | Omar Haddad | In progress | Needs staging timeout config aligned with prod |\n| PAY-418 | CSV export of settled transactions for finance | Omar Haddad | In review | PR open; finance wants it before month end |\n| PAY-421 | Login: remember-device option for merchant dashboard | Liam Foster | In progress | Integration tests run against staging auth |\n| PAY-425 | Upgrade card-tokenization SDK to v5 | Sarah Whitlock | To do | SDK v4 end-of-support next quarter |\n| PAY-427 | Merchant dashboard: payout schedule page | Liam Foster | To do | Design ready |\n| PAY-429 | Reconciliation job: alert on mismatches over 0.5% | Mei Chen | In progress | Depends on PAY-418 export format |\n| PAY-431 | Flaky test: refund partial-amount rounding | Unassigned | To do | Fails roughly 1 in 10 CI runs |\n| PAY-433 | Staging: rotate service credentials for auth test accounts | Omar Haddad | Done | Rotated Tuesday; old secrets revoked |\n| PAY-436 | Update payments on-call runbook for new webhook retries | Unassigned | To do | Should land before PAY-412 ships |\n",
+      "access": "assistant"
+    }
+  ],
+  "agenda": "Daily stand-up, Payments Squad, Sprint 41. Yesterday / today / blockers.",
+  "setup": null,
+  "reference": [
+    {
+      "id": "s001",
+      "speaker": "rosa",
+      "start": 0.6,
+      "end": 12.26,
+      "text": "Okay, morning everyone, let's go, tight one today. Quick note, Mei's out, but she dropped an update in chat. She's still on the reconciliation alerting, and she's basically waiting on the export format before she can finish it.",
+      "room": "main"
+    },
+    {
+      "id": "s002",
+      "speaker": "rosa",
+      "start": 12.603,
+      "end": 14.803,
+      "text": "Which, Omar, is kind of you. So, go ahead.",
+      "room": "main"
+    },
+    {
+      "id": "s003",
+      "speaker": "omar",
+      "start": 15.134,
+      "end": 28.814,
+      "text": "Yeah, yeah, so, okay. Yesterday was mostly the payout webhook retries, four twelve. Which, honestly, worked fine locally, like the backoff was doing exactly what it should, but then on staging the timeouts are just... different.",
+      "room": "main"
+    },
+    {
+      "id": "s004",
+      "speaker": "omar",
+      "start": 29.226,
+      "end": 44.506,
+      "text": "And this is kind of funny actually, staging has this, like, load balancer timeout nobody's touched in forever, so it kills the request before our retry even kicks in. Spent most of the afternoon chasing that, and I think it's left over from when we had the old...",
+      "room": "main"
+    },
+    {
+      "id": "s005",
+      "speaker": "omar",
+      "start": 44.979,
+      "end": 60.099,
+      "text": "Anyway. Um, the CSV export for finance, four eighteen, that's in review, PR's up, I just need someone to actually look at it. And today I'm carrying on with the retries, probably getting the staging config to match prod, because otherwise we're...",
+      "room": "main"
+    },
+    {
+      "id": "s006",
+      "speaker": "rosa",
+      "start": 60.299,
+      "end": 64.949,
+      "text": "Love it, thanks Omar, let's hold it there. So, reviewer for the export?",
+      "room": "main"
+    },
+    {
+      "id": "s007",
+      "speaker": "sarah",
+      "start": 65.327,
+      "end": 70.587,
+      "text": "I'll take it. I'll review the export PR today, honestly it unblocks Mei as well, so.",
+      "room": "main"
+    },
+    {
+      "id": "s008",
+      "speaker": "rosa",
+      "start": 70.968,
+      "end": 72.958,
+      "text": "Perfect, thanks Sarah. Liam?",
+      "room": "main"
+    },
+    {
+      "id": "s009",
+      "speaker": "liam",
+      "start": 73.758,
+      "end": 84.558,
+      "text": "Uh, yeah, so... the remember-device thing, for the dashboard login, it's mostly done. There's just one integration test that keeps failing. Not totally sure why yet. So, uh, still on that today.",
+      "room": "main"
+    },
+    {
+      "id": "s010",
+      "speaker": "sarah",
+      "start": 85.05,
+      "end": 87.25,
+      "text": "Is that test running against staging auth?",
+      "room": "main"
+    },
+    {
+      "id": "s011",
+      "speaker": "liam",
+      "start": 87.609,
+      "end": 88.819,
+      "text": "Uh, yeah, I think so?",
+      "room": "main"
+    },
+    {
+      "id": "s012",
+      "speaker": "sarah",
+      "start": 89.534,
+      "end": 99.224,
+      "text": "Right, so Omar rotated the staging credentials on Tuesday, the old secrets got revoked, so I mean, I'd bet your test accounts just need the new ones, that's probably...",
+      "room": "main"
+    },
+    {
+      "id": "s013",
+      "speaker": "omar",
+      "start": 98.624,
+      "end": 104.794,
+      "text": "Oh. Yeah. Yeah, that's probably on me, sorry. I'll send you the new ones right after stand-up, Liam.",
+      "room": "main"
+    },
+    {
+      "id": "s014",
+      "speaker": "liam",
+      "start": 105.099,
+      "end": 106.549,
+      "text": "Oh, okay, cool. Thanks.",
+      "room": "main"
+    },
+    {
+      "id": "s015",
+      "speaker": "rosa",
+      "start": 107.012,
+      "end": 110.052,
+      "text": "Great, take that offline, you two. Sarah, you?",
+      "room": "main"
+    },
+    {
+      "id": "s016",
+      "speaker": "sarah",
+      "start": 110.511,
+      "end": 120.101,
+      "text": "Yesterday was interviews and then planning stuff, so not much code, honestly. Today I'm starting the tokenization SDK upgrade, the move to v5, plus Omar's review.",
+      "room": "main"
+    },
+    {
+      "id": "s017",
+      "speaker": "omar",
+      "start": 120.472,
+      "end": 129.922,
+      "text": "Oh, also, sorry, quick one, someone should probably update the on-call runbook before the webhook retries ship, because the alerts are gonna look totally different.",
+      "room": "main"
+    },
+    {
+      "id": "s018",
+      "speaker": "rosa",
+      "start": 130.656,
+      "end": 139.396,
+      "text": "Yeah, good point. Okay, one more thing, the flaky rounding test, the refund one, it failed CI twice yesterday. Can anyone grab it?",
+      "room": "main"
+    },
+    {
+      "id": "s019",
+      "speaker": "liam",
+      "start": 140.596,
+      "end": 144.026,
+      "text": "Um, I could maybe look at it? After the login thing, I mean.",
+      "room": "main"
+    },
+    {
+      "id": "s020",
+      "speaker": "rosa",
+      "start": 144.584,
+      "end": 150.584,
+      "text": "Okay, cool. Right, that's us. Reminder, sprint review's at eleven, see you all there. Thanks everyone!",
+      "room": "main"
+    }
+  ],
+  "events": [
+    {
+      "id": "e000001",
+      "t": 1.943,
+      "room": "main",
+      "type": "transcript.partial",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0001",
+        "start": 0.66,
+        "end": 1.66,
+        "text": "Okay, morning, everyone."
+      },
+      "timing": {
+        "measured_s": 0.243
+      }
+    },
+    {
+      "id": "e000002",
+      "t": 2.205,
+      "room": "main",
+      "type": "transcript.final",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0001",
+        "start": 0.66,
+        "end": 1.74,
+        "text": "Okay, morning everyone."
+      },
+      "timing": {
+        "measured_s": 0.07
+      }
+    },
+    {
+      "id": "e000003",
+      "t": 2.205,
+      "room": "main",
+      "type": "speaker.assign",
+      "level": 3,
+      "source": "diarizer",
+      "data": {
+        "seg": "t0001",
+        "cluster": "Speaker 1",
+        "similarity": 1.0,
+        "identity": {
+          "participant": "rosa",
+          "confidence": 0.652,
+          "margin": 0.093
+        },
+        "corrected": false,
+        "previous": null
+      },
+      "timing": {
+        "measured_s": 0.034
+      }
+    },
+    {
+      "id": "e000004",
+      "t": 3.177,
+      "room": "main",
+      "type": "transcript.partial",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0002",
+        "start": 2.08,
+        "end": 3.08,
+        "text": "Let's go."
+      },
+      "timing": {
+        "measured_s": 0.077
+      }
+    },
+    {
+      "id": "e000005",
+      "t": 4.103,
+      "room": "main",
+      "type": "transcript.final",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0002",
+        "start": 2.08,
+        "end": 3.7,
+        "text": "Let's go. Tight one today."
+      },
+      "timing": {
+        "measured_s": 0.086
+      }
+    },
+    {
+      "id": "e000006",
+      "t": 4.103,
+      "room": "main",
+      "type": "speaker.assign",
+      "level": 3,
+      "source": "diarizer",
+      "data": {
+        "seg": "t0002",
+        "cluster": "Speaker 2",
+        "similarity": 1.0,
+        "identity": {
+          "participant": "rosa",
+          "confidence": 0.797,
+          "margin": 0.148
+        },
+        "corrected": false,
+        "previous": null
+      },
+      "timing": {
+        "measured_s": 0.016
+      }
+    },
+    {
+      "id": "e000007",
+      "t": 4.103,
+      "room": "main",
+      "type": "speaker.assign",
+      "level": 3,
+      "source": "diarizer",
+      "data": {
+        "seg": "t0001",
+        "cluster": "Speaker 2",
+        "similarity": null,
+        "identity": {
+          "participant": "rosa",
+          "confidence": 0.797,
+          "margin": 0.148
+        },
+        "corrected": true,
+        "previous": "Speaker 1"
+      },
+      "timing": {
+        "measured_s": 0.0
+      }
+    },
+    {
+      "id": "e000008",
+      "t": 5.197,
+      "room": "main",
+      "type": "transcript.partial",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0003",
+        "start": 4.06,
+        "end": 5.06,
+        "text": "Quick note."
+      },
+      "timing": {
+        "measured_s": 0.096
+      }
+    },
+    {
+      "id": "e000009",
+      "t": 5.727,
+      "room": "main",
+      "type": "transcript.final",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0003",
+        "start": 4.06,
+        "end": 5.26,
+        "text": "Quick note, Mays out."
+      },
+      "timing": {
+        "measured_s": 0.112
+      }
+    },
+    {
+      "id": "e000010",
+      "t": 5.727,
+      "room": "main",
+      "type": "speaker.assign",
+      "level": 3,
+      "source": "diarizer",
+      "data": {
+        "seg": "t0003",
+        "cluster": "Speaker 2",
+        "similarity": 0.872,
+        "identity": {
+          "participant": "rosa",
+          "confidence": 0.823,
+          "margin": 0.131
+        },
+        "corrected": false,
+        "previous": null
+      },
+      "timing": {
+        "measured_s": 0.015
+      }
+    },
+    {
+      "id": "e000011",
+      "t": 6.793,
+      "room": "main",
+      "type": "transcript.partial",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0004",
+        "start": 5.62,
+        "end": 6.62,
+        "text": "But she dropped an update"
+      },
+      "timing": {
+        "measured_s": 0.092
+      }
+    },
+    {
+      "id": "e000012",
+      "t": 7.43,
+      "room": "main",
+      "type": "transcript.final",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0004",
+        "start": 5.62,
+        "end": 6.94,
+        "text": "But she dropped an update in chat."
+      },
+      "timing": {
+        "measured_s": 0.106
+      }
+    },
+    {
+      "id": "e000013",
+      "t": 7.43,
+      "room": "main",
+      "type": "speaker.assign",
+      "level": 3,
+      "source": "diarizer",
+      "data": {
+        "seg": "t0004",
+        "cluster": "Speaker 2",
+        "similarity": 0.843,
+        "identity": {
+          "participant": "rosa",
+          "confidence": 0.877,
+          "margin": 0.195
+        },
+        "corrected": false,
+        "previous": null
+      },
+      "timing": {
+        "measured_s": 0.023
+      }
+    },
+    {
+      "id": "e000014",
+      "t": 8.638,
+      "room": "main",
+      "type": "transcript.partial",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0005",
+        "start": 7.34,
+        "end": 8.34,
+        "text": "She's still on the reconciliation"
+      },
+      "timing": {
+        "measured_s": 0.238
+      }
+    },
+    {
+      "id": "e000015",
+      "t": 9.506,
+      "room": "main",
+      "type": "transcript.partial",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0005",
+        "start": 7.34,
+        "end": 9.34,
+        "text": "She's still on the reconciliation alerting, and she's"
+      },
+      "timing": {
+        "measured_s": 0.105
+      }
+    },
+    {
+      "id": "e000016",
+      "t": 10.546,
+      "room": "main",
+      "type": "transcript.partial",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0005",
+        "start": 7.34,
+        "end": 10.34,
+        "text": "She's still on the reconciliation alerting and she's basically waiting on"
+      },
+      "timing": {
+        "measured_s": 0.146
+      }
+    },
+    {
+      "id": "e000017",
+      "t": 11.54,
+      "room": "main",
+      "type": "transcript.partial",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0005",
+        "start": 7.34,
+        "end": 11.34,
+        "text": "She's still on the reconciliation alerting and she's basically waiting on the export format"
+      },
+      "timing": {
+        "measured_s": 0.14
+      }
+    },
+    {
+      "id": "e000018",
+      "t": 12.557,
+      "room": "main",
+      "type": "transcript.partial",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0005",
+        "start": 7.34,
+        "end": 12.34,
+        "text": "She's still on the reconciliation alerting and she's basically waiting on the export format before she can finish it."
+      },
+      "timing": {
+        "measured_s": 0.156
+      }
+    },
+    {
+      "id": "e000019",
+      "t": 12.718,
+      "room": "main",
+      "type": "transcript.final",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0005",
+        "start": 7.34,
+        "end": 12.18,
+        "text": "She's still on the reconciliation alerting and she's basically waiting on the export format before she can finish it."
+      },
+      "timing": {
+        "measured_s": 0.145
+      }
+    },
+    {
+      "id": "e000020",
+      "t": 12.718,
+      "room": "main",
+      "type": "speaker.assign",
+      "level": 3,
+      "source": "diarizer",
+      "data": {
+        "seg": "t0005",
+        "cluster": "Speaker 2",
+        "similarity": 0.964,
+        "identity": {
+          "participant": "rosa",
+          "confidence": 0.899,
+          "margin": 0.184
+        },
+        "corrected": false,
+        "previous": null
+      },
+      "timing": {
+        "measured_s": 0.016
+      }
+    },
+    {
+      "id": "e000021",
+      "t": 13.774,
+      "room": "main",
+      "type": "transcript.partial",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0006",
+        "start": 12.68,
+        "end": 13.68,
+        "text": "Which Omar is kind"
+      },
+      "timing": {
+        "measured_s": 0.073
+      }
+    },
+    {
+      "id": "e000022",
+      "t": 14.838,
+      "room": "main",
+      "type": "transcript.partial",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0006",
+        "start": 12.68,
+        "end": 14.68,
+        "text": "Which Omar is kind of you, so go ahead."
+      },
+      "timing": {
+        "measured_s": 0.138
+      }
+    },
+    {
+      "id": "e000023",
+      "t": 15.141,
+      "room": "main",
+      "type": "transcript.final",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0006",
+        "start": 12.68,
+        "end": 14.66,
+        "text": "Which Omar is kind of you, so go ahead."
+      },
+      "timing": {
+        "measured_s": 0.126
+      }
+    },
+    {
+      "id": "e000024",
+      "t": 15.141,
+      "room": "main",
+      "type": "speaker.assign",
+      "level": 3,
+      "source": "diarizer",
+      "data": {
+        "seg": "t0006",
+        "cluster": "Speaker 2",
+        "similarity": 0.835,
+        "identity": {
+          "participant": "rosa",
+          "confidence": 0.909,
+          "margin": 0.185
+        },
+        "corrected": false,
+        "previous": null
+      },
+      "timing": {
+        "measured_s": 0.015
+      }
+    },
+    {
+      "id": "e000025",
+      "t": 15.994,
+      "room": "main",
+      "type": "transcript.final",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0007",
+        "start": 15.18,
+        "end": 15.54,
+        "text": "Yeah."
+      },
+      "timing": {
+        "measured_s": 0.078
+      }
+    },
+    {
+      "id": "e000026",
+      "t": 15.994,
+      "room": "main",
+      "type": "speaker.assign",
+      "level": 3,
+      "source": "diarizer",
+      "data": {
+        "seg": "t0007",
+        "cluster": "Speaker 2",
+        "similarity": -0.06,
+        "identity": {
+          "participant": "rosa",
+          "confidence": 0.909,
+          "margin": 0.185
+        },
+        "corrected": false,
+        "previous": null
+      },
+      "timing": {
+        "measured_s": 0.015
+      }
+    },
+    {
+      "id": "e000027",
+      "t": 16.976,
+      "room": "main",
+      "type": "transcript.partial",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0008",
+        "start": 15.84,
+        "end": 16.84,
+        "text": "Yeah."
+      },
+      "timing": {
+        "measured_s": 0.075
+      }
+    },
+    {
+      "id": "e000028",
+      "t": 17.207,
+      "room": "main",
+      "type": "transcript.final",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0008",
+        "start": 15.84,
+        "end": 16.74,
+        "text": "So."
+      },
+      "timing": {
+        "measured_s": 0.085
+      }
+    },
+    {
+      "id": "e000029",
+      "t": 17.207,
+      "room": "main",
+      "type": "speaker.assign",
+      "level": 3,
+      "source": "diarizer",
+      "data": {
+        "seg": "t0008",
+        "cluster": "Speaker 2",
+        "similarity": 0.054,
+        "identity": {
+          "participant": "rosa",
+          "confidence": 0.909,
+          "margin": 0.185
+        },
+        "corrected": false,
+        "previous": null
+      },
+      "timing": {
+        "measured_s": 0.022
+      }
+    },
+    {
+      "id": "e000030",
+      "t": 18.533,
+      "room": "main",
+      "type": "transcript.partial",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0009",
+        "start": 17.24,
+        "end": 18.24,
+        "text": "Okay."
+      },
+      "timing": {
+        "measured_s": 0.232
+      }
+    },
+    {
+      "id": "e000031",
+      "t": 19.591,
+      "room": "main",
+      "type": "transcript.partial",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0009",
+        "start": 17.24,
+        "end": 19.24,
+        "text": "Okay, yesterday was mostly the payout"
+      },
+      "timing": {
+        "measured_s": 0.291
+      }
+    },
+    {
+      "id": "e000032",
+      "t": 20.395,
+      "room": "main",
+      "type": "transcript.partial",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0009",
+        "start": 17.24,
+        "end": 20.24,
+        "text": "Okay, yesterday was mostly the payout webhook retries"
+      },
+      "timing": {
+        "measured_s": 0.095
+      }
+    },
+    {
+      "id": "e000033",
+      "t": 21.494,
+      "room": "main",
+      "type": "item.upsert",
+      "level": 5,
+      "source": "standup",
+      "data": {
+        "item": {
+          "id": "SU-U1",
+          "kind": "update",
+          "assistant": "standup",
+          "rev": 1,
+          "text": "Mei Chen continues work on reconciliation mismatch alerting (PAY-429).",
+          "status": "doing",
+          "owner": "Mei Chen",
+          "due": "",
+          "detail": "Reported by Rosa from a chat update; Mei is out today. Transcript says \"Mays\", likely an ASR error for Mei. Matched PAY-429 by description (reconciliation alerting), not by key.",
+          "certainty": "tentative",
+          "evidence": [
+            "t0003",
+            "t0004",
+            "t0005"
+          ],
+          "refs": [
+            "PAY-429"
+          ]
+        },
+        "assistant": "standup",
+        "change": "created",
+        "note": "Update relayed by Rosa for absent teammate"
+      },
+      "timing": {
+        "measured_s": 6.869
+      }
+    },
+    {
+      "id": "e000034",
+      "t": 21.494,
+      "room": "main",
+      "type": "item.upsert",
+      "level": 5,
+      "source": "standup",
+      "data": {
+        "item": {
+          "id": "SU-X1",
+          "kind": "dependency",
+          "assistant": "standup",
+          "rev": 1,
+          "text": "Mei's reconciliation alerting is waiting on the export format before it can be finished.",
+          "status": "open",
+          "owner": "Mei Chen",
+          "due": "",
+          "detail": "The board says PAY-429 depends on the PAY-418 export format (CSV export, Omar Haddad, in review). Rosa did not name the ticket or Omar, so that link comes from the board.",
+          "certainty": "tentative",
+          "evidence": [
+            "t0005"
+          ],
+          "refs": [
+            "PAY-418",
+            "PAY-429"
+          ]
+        },
+        "assistant": "standup",
+        "change": "created",
+        "note": "Dependency stated by Rosa; ticket link inferred from board"
+      },
+      "timing": {
+        "measured_s": 6.869
+      }
+    },
+    {
+      "id": "e000035",
+      "t": 21.494,
+      "room": "main",
+      "type": "summary.update",
+      "level": 5,
+      "source": "standup",
+      "data": {
+        "assistant": "standup",
+        "text": "Rosa opened the stand-up and said Mei (transcribed as \"Mays\") is out but left a chat update. Mei is still working on reconciliation alerting (PAY-429) and is waiting on the export format, which the board ties to PAY-418, before she can finish."
+      },
+      "timing": {
+        "measured_s": 6.869
+      }
+    },
+    {
+      "id": "e000036",
+      "t": 21.665,
+      "room": "main",
+      "type": "transcript.partial",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0009",
+        "start": 17.24,
+        "end": 21.24,
+        "text": "Okay, yesterday was mostly the payout webhook retries 4-12."
+      },
+      "timing": {
+        "measured_s": 0.165
+      }
+    },
+    {
+      "id": "e000037",
+      "t": 21.665,
+      "room": "main",
+      "type": "transcript.final",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0009",
+        "start": 17.24,
+        "end": 20.98,
+        "text": "Okay, yesterday was mostly the payout webhook retries for 12."
+      },
+      "timing": {
+        "measured_s": 0.172
+      }
+    },
+    {
+      "id": "e000038",
+      "t": 21.665,
+      "room": "main",
+      "type": "speaker.assign",
+      "level": 3,
+      "source": "diarizer",
+      "data": {
+        "seg": "t0009",
+        "cluster": "Speaker 3",
+        "similarity": 1.0,
+        "identity": {
+          "participant": "omar",
+          "confidence": 0.81,
+          "margin": 0.212
+        },
+        "corrected": false,
+        "previous": null
+      },
+      "timing": {
+        "measured_s": 0.026
+      }
+    },
+    {
+      "id": "e000039",
+      "t": 21.665,
+      "room": "main",
+      "type": "speaker.assign",
+      "level": 3,
+      "source": "diarizer",
+      "data": {
+        "seg": "t0007",
+        "cluster": "Speaker 3",
+        "similarity": null,
+        "identity": {
+          "participant": "omar",
+          "confidence": 0.81,
+          "margin": 0.212
+        },
+        "corrected": true,
+        "previous": "Speaker 2"
+      },
+      "timing": {
+        "measured_s": 0.0
+      }
+    },
+    {
+      "id": "e000040",
+      "t": 21.665,
+      "room": "main",
+      "type": "speaker.assign",
+      "level": 3,
+      "source": "diarizer",
+      "data": {
+        "seg": "t0008",
+        "cluster": "Speaker 3",
+        "similarity": null,
+        "identity": {
+          "participant": "omar",
+          "confidence": 0.81,
+          "margin": 0.212
+        },
+        "corrected": true,
+        "previous": "Speaker 2"
+      },
+      "timing": {
+        "measured_s": 0.0
+      }
+    },
+    {
+      "id": "e000041",
+      "t": 22.61,
+      "room": "main",
+      "type": "transcript.partial",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0010",
+        "start": 21.46,
+        "end": 22.46,
+        "text": "Which honestly worked"
+      },
+      "timing": {
+        "measured_s": 0.109
+      }
+    },
+    {
+      "id": "e000042",
+      "t": 23.621,
+      "room": "main",
+      "type": "transcript.partial",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0010",
+        "start": 21.46,
+        "end": 23.46,
+        "text": "Which honestly worked fine locally."
+      },
+      "timing": {
+        "measured_s": 0.12
+      }
+    },
+    {
+      "id": "e000043",
+      "t": 24.335,
+      "room": "main",
+      "type": "item.upsert",
+      "level": 4,
+      "source": "notes",
+      "data": {
+        "item": {
+          "id": "N-K1",
+          "kind": "key_point",
+          "assistant": "notes",
+          "rev": 1,
+          "text": "Teammate \"Mays\" is out but posted a chat update: still on reconciliation alerting, waiting on the export format.",
+          "owner": "",
+          "due": "",
+          "detail": "Name 'Mays' may be an ASR error; not in the attendee list. Rosa implies Omar is the one who owns the export format (\"which Omar is kind of you\").",
+          "certainty": "tentative",
+          "evidence": [
+            "t0003",
+            "t0004",
+            "t0005",
+            "t0006"
+          ]
+        },
+        "assistant": "notes",
+        "change": "created",
+        "note": "Absent member update relayed by Rosa"
+      },
+      "timing": {
+        "measured_s": 3.824
+      }
+    },
+    {
+      "id": "e000044",
+      "t": 24.335,
+      "room": "main",
+      "type": "summary.update",
+      "level": 4,
+      "source": "notes",
+      "data": {
+        "assistant": "notes",
+        "text": "Rosa opened the Payments Squad stand-up and said Mays is out. Mays's chat update says she is still on reconciliation alerting and is waiting on the export format before she can finish. Rosa then handed over to Omar, who appears to own that export format."
+      },
+      "timing": {
+        "measured_s": 3.824
+      }
+    },
+    {
+      "id": "e000045",
+      "t": 24.632,
+      "room": "main",
+      "type": "transcript.partial",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0010",
+        "start": 21.46,
+        "end": 24.46,
+        "text": "Which honestly worked fine locally, like the back off was due"
+      },
+      "timing": {
+        "measured_s": 0.132
+      }
+    },
+    {
+      "id": "e000046",
+      "t": 25.696,
+      "room": "main",
+      "type": "transcript.partial",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0010",
+        "start": 21.46,
+        "end": 25.46,
+        "text": "Which honestly worked fine locally, like the back off was doing exactly what it should."
+      },
+      "timing": {
+        "measured_s": 0.195
+      }
+    },
+    {
+      "id": "e000047",
+      "t": 26.318,
+      "room": "main",
+      "type": "transcript.final",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0010",
+        "start": 21.46,
+        "end": 25.78,
+        "text": "Which honestly worked fine locally, like the back off was doing exactly what it should,"
+      },
+      "timing": {
+        "measured_s": 0.192
+      }
+    },
+    {
+      "id": "e000048",
+      "t": 26.318,
+      "room": "main",
+      "type": "speaker.assign",
+      "level": 3,
+      "source": "diarizer",
+      "data": {
+        "seg": "t0010",
+        "cluster": "Speaker 3",
+        "similarity": 0.952,
+        "identity": {
+          "participant": "omar",
+          "confidence": 0.854,
+          "margin": 0.248
+        },
+        "corrected": false,
+        "previous": null
+      },
+      "timing": {
+        "measured_s": 0.026
+      }
+    },
+    {
+      "id": "e000049",
+      "t": 27.446,
+      "room": "main",
+      "type": "transcript.partial",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0011",
+        "start": 26.24,
+        "end": 27.24,
+        "text": "but then on staging"
+      },
+      "timing": {
+        "measured_s": 0.146
+      }
+    },
+    {
+      "id": "e000050",
+      "t": 28.435,
+      "room": "main",
+      "type": "transcript.partial",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0011",
+        "start": 26.24,
+        "end": 28.24,
+        "text": "but then on staging the timeouts,"
+      },
+      "timing": {
+        "measured_s": 0.135
+      }
+    },
+    {
+      "id": "e000051",
+      "t": 29.447,
+      "room": "main",
+      "type": "transcript.final",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0011",
+        "start": 26.24,
+        "end": 28.74,
+        "text": "but then on staging the timeouts are just different."
+      },
+      "timing": {
+        "measured_s": 0.329
+      }
+    },
+    {
+      "id": "e000052",
+      "t": 29.447,
+      "room": "main",
+      "type": "speaker.assign",
+      "level": 3,
+      "source": "diarizer",
+      "data": {
+        "seg": "t0011",
+        "cluster": "Speaker 3",
+        "similarity": 0.851,
+        "identity": {
+          "participant": "omar",
+          "confidence": 0.882,
+          "margin": 0.28
+        },
+        "corrected": false,
+        "previous": null
+      },
+      "timing": {
+        "measured_s": 0.017
+      }
+    },
+    {
+      "id": "e000053",
+      "t": 30.577,
+      "room": "main",
+      "type": "transcript.partial",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0012",
+        "start": 29.46,
+        "end": 30.46,
+        "text": "And this is kind of funny."
+      },
+      "timing": {
+        "measured_s": 0.077
+      }
+    },
+    {
+      "id": "e000054",
+      "t": 30.809,
+      "room": "main",
+      "type": "item.upsert",
+      "level": 5,
+      "source": "standup",
+      "data": {
+        "item": {
+          "id": "SU-U2",
+          "kind": "update",
+          "assistant": "standup",
+          "rev": 1,
+          "text": "Omar worked on payout webhook retries with backoff (PAY-412) yesterday; it worked fine locally.",
+          "status": "done",
+          "owner": "Omar Haddad",
+          "due": "",
+          "detail": "Omar said \"12\", likely PAY-412 (ASR dropped the prefix); matched to the board's payout webhook retry ticket by description. Work may continue; the rest of his update is not yet heard.",
+          "certainty": "tentative",
+          "evidence": [
+            "t0009",
+            "t0010"
+          ],
+          "refs": [
+            "PAY-412"
+          ]
+        },
+        "assistant": "standup",
+        "change": "created",
+        "note": "Omar's first stand-up update"
+      },
+      "timing": {
+        "measured_s": 3.908
+      }
+    },
+    {
+      "id": "e000055",
+      "t": 30.809,
+      "room": "main",
+      "type": "summary.update",
+      "level": 5,
+      "source": "standup",
+      "data": {
+        "assistant": "standup",
+        "text": "Rosa opened the stand-up and said Mei (transcribed as \"Mays\") is out but left a chat update. Mei is still working on reconciliation alerting (PAY-429) and is waiting on the export format, which the board ties to PAY-418, before she can finish. Omar reported that yesterday he worked on payout webhook retries (likely PAY-412), and the backoff behaved correctly locally. His update is still in progress."
+      },
+      "timing": {
+        "measured_s": 3.908
+      }
+    },
+    {
+      "id": "e000056",
+      "t": 31.369,
+      "room": "main",
+      "type": "transcript.final",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0012",
+        "start": 29.46,
+        "end": 30.86,
+        "text": "And this is kind of funny actually."
+      },
+      "timing": {
+        "measured_s": 0.143
+      }
+    },
+    {
+      "id": "e000057",
+      "t": 31.369,
+      "room": "main",
+      "type": "speaker.assign",
+      "level": 3,
+      "source": "diarizer",
+      "data": {
+        "seg": "t0012",
+        "cluster": "Speaker 3",
+        "similarity": 0.752,
+        "identity": {
+          "participant": "omar",
+          "confidence": 0.887,
+          "margin": 0.29
+        },
+        "corrected": false,
+        "previous": null
+      },
+      "timing": {
+        "measured_s": 0.025
+      }
+    },
+    {
+      "id": "e000058",
+      "t": 32.407,
+      "room": "main",
+      "type": "transcript.partial",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0013",
+        "start": 31.22,
+        "end": 32.22,
+        "text": "Staging has this"
+      },
+      "timing": {
+        "measured_s": 0.107
+      }
+    },
+    {
+      "id": "e000059",
+      "t": 32.934,
+      "room": "main",
+      "type": "transcript.final",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0013",
+        "start": 31.22,
+        "end": 32.5,
+        "text": "Staging has this like"
+      },
+      "timing": {
+        "measured_s": 0.105
+      }
+    },
+    {
+      "id": "e000060",
+      "t": 32.934,
+      "room": "main",
+      "type": "speaker.assign",
+      "level": 3,
+      "source": "diarizer",
+      "data": {
+        "seg": "t0013",
+        "cluster": "Speaker 3",
+        "similarity": 0.769,
+        "identity": {
+          "participant": "omar",
+          "confidence": 0.895,
+          "margin": 0.298
+        },
+        "corrected": false,
+        "previous": null
+      },
+      "timing": {
+        "measured_s": 0.028
+      }
+    },
+    {
+      "id": "e000061",
+      "t": 34.006,
+      "room": "main",
+      "type": "transcript.partial",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0014",
+        "start": 32.84,
+        "end": 33.84,
+        "text": "load balancer"
+      },
+      "timing": {
+        "measured_s": 0.105
+      }
+    },
+    {
+      "id": "e000062",
+      "t": 35.021,
+      "room": "main",
+      "type": "transcript.partial",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0014",
+        "start": 32.84,
+        "end": 34.84,
+        "text": "load balancer timeout, nobody"
+      },
+      "timing": {
+        "measured_s": 0.121
+      }
+    },
+    {
+      "id": "e000063",
+      "t": 36.221,
+      "room": "main",
+      "type": "transcript.partial",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0014",
+        "start": 32.84,
+        "end": 35.84,
+        "text": "load balancer timeout nobody's touched in forever."
+      },
+      "timing": {
+        "measured_s": 0.321
+      }
+    },
+    {
+      "id": "e000064",
+      "t": 36.327,
+      "room": "main",
+      "type": "transcript.final",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0014",
+        "start": 32.84,
+        "end": 35.9,
+        "text": "load balancer timeout nobody's touched in forever."
+      },
+      "timing": {
+        "measured_s": 0.089
+      }
+    },
+    {
+      "id": "e000065",
+      "t": 36.327,
+      "room": "main",
+      "type": "speaker.assign",
+      "level": 3,
+      "source": "diarizer",
+      "data": {
+        "seg": "t0014",
+        "cluster": "Speaker 3",
+        "similarity": 0.861,
+        "identity": {
+          "participant": "omar",
+          "confidence": 0.909,
+          "margin": 0.322
+        },
+        "corrected": false,
+        "previous": null
+      },
+      "timing": {
+        "measured_s": 0.016
+      }
+    },
+    {
+      "id": "e000066",
+      "t": 37.377,
+      "room": "main",
+      "type": "transcript.partial",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0015",
+        "start": 36.22,
+        "end": 37.22,
+        "text": "So it kills the recruits"
+      },
+      "timing": {
+        "measured_s": 0.077
+      }
+    },
+    {
+      "id": "e000067",
+      "t": 38.437,
+      "room": "main",
+      "type": "transcript.partial",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0015",
+        "start": 36.22,
+        "end": 38.22,
+        "text": "So it kills the request before our"
+      },
+      "timing": {
+        "measured_s": 0.136
+      }
+    },
+    {
+      "id": "e000068",
+      "t": 39.471,
+      "room": "main",
+      "type": "transcript.partial",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0015",
+        "start": 36.22,
+        "end": 39.22,
+        "text": "So it kills the request before our retry even kicks in."
+      },
+      "timing": {
+        "measured_s": 0.17
+      }
+    },
+    {
+      "id": "e000069",
+      "t": 39.994,
+      "room": "main",
+      "type": "transcript.final",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0015",
+        "start": 36.22,
+        "end": 39.46,
+        "text": "So it kills the request before our retry even kicks in."
+      },
+      "timing": {
+        "measured_s": 0.168
+      }
+    },
+    {
+      "id": "e000070",
+      "t": 39.994,
+      "room": "main",
+      "type": "speaker.assign",
+      "level": 3,
+      "source": "diarizer",
+      "data": {
+        "seg": "t0015",
+        "cluster": "Speaker 3",
+        "similarity": 0.889,
+        "identity": {
+          "participant": "omar",
+          "confidence": 0.916,
+          "margin": 0.329
+        },
+        "corrected": false,
+        "previous": null
+      },
+      "timing": {
+        "measured_s": 0.025
+      }
+    },
+    {
+      "id": "e000071",
+      "t": 41.0,
+      "room": "main",
+      "type": "transcript.partial",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0016",
+        "start": 39.86,
+        "end": 40.86,
+        "text": "Spent most of the afternoon."
+      },
+      "timing": {
+        "measured_s": 0.099
+      }
+    },
+    {
+      "id": "e000072",
+      "t": 42.038,
+      "room": "main",
+      "type": "transcript.partial",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0016",
+        "start": 39.86,
+        "end": 41.86,
+        "text": "Spent most of the afternoon chasing that."
+      },
+      "timing": {
+        "measured_s": 0.137
+      }
+    },
+    {
+      "id": "e000073",
+      "t": 42.451,
+      "room": "main",
+      "type": "transcript.final",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0016",
+        "start": 39.86,
+        "end": 41.94,
+        "text": "Spent most of the afternoon chasing that."
+      },
+      "timing": {
+        "measured_s": 0.136
+      }
+    },
+    {
+      "id": "e000074",
+      "t": 42.451,
+      "room": "main",
+      "type": "speaker.assign",
+      "level": 3,
+      "source": "diarizer",
+      "data": {
+        "seg": "t0016",
+        "cluster": "Speaker 3",
+        "similarity": 0.818,
+        "identity": {
+          "participant": "omar",
+          "confidence": 0.919,
+          "margin": 0.343
+        },
+        "corrected": false,
+        "previous": null
+      },
+      "timing": {
+        "measured_s": 0.014
+      }
+    },
+    {
+      "id": "e000075",
+      "t": 43.637,
+      "room": "main",
+      "type": "transcript.partial",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0017",
+        "start": 42.38,
+        "end": 43.38,
+        "text": "And I think it's left over."
+      },
+      "timing": {
+        "measured_s": 0.236
+      }
+    },
+    {
+      "id": "e000076",
+      "t": 44.531,
+      "room": "main",
+      "type": "transcript.partial",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0017",
+        "start": 42.38,
+        "end": 44.38,
+        "text": "And I think it's left over from when we had the old"
+      },
+      "timing": {
+        "measured_s": 0.13
+      }
+    },
+    {
+      "id": "e000077",
+      "t": 44.831,
+      "room": "main",
+      "type": "item.upsert",
+      "level": 4,
+      "source": "notes",
+      "data": {
+        "item": {
+          "id": "N-K2",
+          "kind": "key_point",
+          "assistant": "notes",
+          "rev": 1,
+          "text": "Omar worked on payout webhook retries; backoff worked locally but staging timeouts differ.",
+          "owner": "Omar Haddad",
+          "due": "",
+          "detail": "Ticket number given as '12' (possibly ASR, unclear). Omar says staging has a long-untouched load balancer timeout, apparently the cause of the difference (still being explained).",
+          "certainty": "confirmed",
+          "evidence": [
+            "t0009",
+            "t0010",
+            "t0011",
+            "t0014"
+          ]
+        },
+        "assistant": "notes",
+        "change": "created",
+        "note": "Omar's yesterday update"
+      },
+      "timing": {
+        "measured_s": 6.081
+      }
+    },
+    {
+      "id": "e000078",
+      "t": 44.831,
+      "room": "main",
+      "type": "summary.update",
+      "level": 4,
+      "source": "notes",
+      "data": {
+        "assistant": "notes",
+        "text": "Rosa opened the Payments Squad stand-up and said Mays is out. Mays's chat update says she is still on reconciliation alerting and is waiting on the export format, which Omar appears to own. Omar reported that yesterday he worked on payout webhook retries: backoff worked locally, but staging timeouts differ. He said staging has a load balancer timeout nobody has touched in a long time, and he was still explaining."
+      },
+      "timing": {
+        "measured_s": 6.081
+      }
+    },
+    {
+      "id": "e000079",
+      "t": 44.938,
+      "room": "main",
+      "type": "transcript.final",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0017",
+        "start": 42.38,
+        "end": 44.44,
+        "text": "And I think it's left over from when we had the old"
+      },
+      "timing": {
+        "measured_s": 0.118
+      }
+    },
+    {
+      "id": "e000080",
+      "t": 44.938,
+      "room": "main",
+      "type": "speaker.assign",
+      "level": 3,
+      "source": "diarizer",
+      "data": {
+        "seg": "t0017",
+        "cluster": "Speaker 3",
+        "similarity": 0.841,
+        "identity": {
+          "participant": "omar",
+          "confidence": 0.919,
+          "margin": 0.358
+        },
+        "corrected": false,
+        "previous": null
+      },
+      "timing": {
+        "measured_s": 0.018
+      }
+    },
+    {
+      "id": "e000081",
+      "t": 45.585,
+      "room": "main",
+      "type": "item.upsert",
+      "level": 5,
+      "source": "standup",
+      "data": {
+        "item": {
+          "id": "SU-U2",
+          "kind": "update",
+          "assistant": "standup",
+          "rev": 2,
+          "text": "Omar worked on payout webhook retries with backoff (PAY-412) yesterday; it worked fine locally but behaves differently on staging.",
+          "status": "done",
+          "owner": "Omar Haddad",
+          "due": "",
+          "detail": "Omar said \"12\", likely PAY-412 (ASR dropped the prefix); matched by description. On staging the timeouts differ, which he attributes to an old load balancer timeout nobody has touched. Rest of his update not yet heard.",
+          "certainty": "tentative",
+          "evidence": [
+            "t0009",
+            "t0010",
+            "t0011",
+            "t0014"
+          ],
+          "refs": [
+            "PAY-412"
+          ]
+        },
+        "assistant": "standup",
+        "change": "updated",
+        "note": "Added staging timeout finding"
+      },
+      "timing": {
+        "measured_s": 6.668
+      }
+    },
+    {
+      "id": "e000082",
+      "t": 45.585,
+      "room": "main",
+      "type": "item.upsert",
+      "level": 5,
+      "source": "standup",
+      "data": {
+        "item": {
+          "id": "SU-B1",
+          "kind": "blocker",
+          "assistant": "standup",
+          "rev": 1,
+          "text": "Staging timeouts differ from local/prod because of an untouched load balancer timeout, affecting webhook retries (PAY-412).",
+          "status": "active",
+          "owner": "Omar Haddad",
+          "due": "",
+          "detail": "Omar has not yet said whether this blocks him or what the fix is. The board notes PAY-412 needs the staging timeout config aligned with prod.",
+          "certainty": "tentative",
+          "evidence": [
+            "t0011",
+            "t0013",
+            "t0014"
+          ],
+          "refs": [
+            "PAY-412"
+          ]
+        },
+        "assistant": "standup",
+        "change": "created",
+        "note": "Staging timeout mismatch raised; blocker status implied, not stated"
+      },
+      "timing": {
+        "measured_s": 6.668
+      }
+    },
+    {
+      "id": "e000083",
+      "t": 45.585,
+      "room": "main",
+      "type": "summary.update",
+      "level": 5,
+      "source": "standup",
+      "data": {
+        "assistant": "standup",
+        "text": "Rosa opened the stand-up and said Mei (transcribed as \"Mays\") is out but left a chat update. Mei is still working on reconciliation alerting (PAY-429) and is waiting on the export format, which the board ties to PAY-418. Omar reported that yesterday he worked on payout webhook retries (likely PAY-412). The backoff behaved correctly locally, but staging timeouts differ because of a long-untouched load balancer timeout. This is a possible blocker for PAY-412, and Omar's update is still in progress."
+      },
+      "timing": {
+        "measured_s": 6.668
+      }
+    },
+    {
+      "id": "e000084",
+      "t": 45.908,
+      "room": "main",
+      "type": "transcript.final",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0018",
+        "start": 45.04,
+        "end": 45.5,
+        "text": "anyway."
+      },
+      "timing": {
+        "measured_s": 0.091
+      }
+    },
+    {
+      "id": "e000085",
+      "t": 45.908,
+      "room": "main",
+      "type": "speaker.assign",
+      "level": 3,
+      "source": "diarizer",
+      "data": {
+        "seg": "t0018",
+        "cluster": "Speaker 3",
+        "similarity": 0.467,
+        "identity": {
+          "participant": "omar",
+          "confidence": 0.919,
+          "margin": 0.358
+        },
+        "corrected": false,
+        "previous": null
+      },
+      "timing": {
+        "measured_s": 0.017
+      }
+    },
+    {
+      "id": "e000086",
+      "t": 47.018,
+      "room": "main",
+      "type": "transcript.partial",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0019",
+        "start": 45.86,
+        "end": 46.86,
+        "text": "The CSV"
+      },
+      "timing": {
+        "measured_s": 0.117
+      }
+    },
+    {
+      "id": "e000087",
+      "t": 48.029,
+      "room": "main",
+      "type": "transcript.partial",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0019",
+        "start": 45.86,
+        "end": 47.86,
+        "text": "The CSV export for 5%."
+      },
+      "timing": {
+        "measured_s": 0.128
+      }
+    },
+    {
+      "id": "e000088",
+      "t": 49.064,
+      "room": "main",
+      "type": "transcript.partial",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0019",
+        "start": 45.86,
+        "end": 48.86,
+        "text": "The CSV export for finance 418"
+      },
+      "timing": {
+        "measured_s": 0.163
+      }
+    },
+    {
+      "id": "e000089",
+      "t": 50.081,
+      "room": "main",
+      "type": "transcript.partial",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0019",
+        "start": 45.86,
+        "end": 49.86,
+        "text": "The CSV export for finance 418, that's in review."
+      },
+      "timing": {
+        "measured_s": 0.18
+      }
+    },
+    {
+      "id": "e000090",
+      "t": 50.485,
+      "room": "main",
+      "type": "transcript.final",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0019",
+        "start": 45.86,
+        "end": 49.94,
+        "text": "The CSV export for finance 418, that's in review."
+      },
+      "timing": {
+        "measured_s": 0.167
+      }
+    },
+    {
+      "id": "e000091",
+      "t": 50.485,
+      "room": "main",
+      "type": "speaker.assign",
+      "level": 3,
+      "source": "diarizer",
+      "data": {
+        "seg": "t0019",
+        "cluster": "Speaker 3",
+        "similarity": 0.916,
+        "identity": {
+          "participant": "omar",
+          "confidence": 0.922,
+          "margin": 0.37
+        },
+        "corrected": false,
+        "previous": null
+      },
+      "timing": {
+        "measured_s": 0.017
+      }
+    },
+    {
+      "id": "e000092",
+      "t": 51.448,
+      "room": "main",
+      "type": "transcript.final",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0020",
+        "start": 50.32,
+        "end": 50.98,
+        "text": "PR's up."
+      },
+      "timing": {
+        "measured_s": 0.129
+      }
+    },
+    {
+      "id": "e000093",
+      "t": 51.448,
+      "room": "main",
+      "type": "speaker.assign",
+      "level": 3,
+      "source": "diarizer",
+      "data": {
+        "seg": "t0020",
+        "cluster": "Speaker 3",
+        "similarity": 0.507,
+        "identity": {
+          "participant": "omar",
+          "confidence": 0.922,
+          "margin": 0.37
+        },
+        "corrected": false,
+        "previous": null
+      },
+      "timing": {
+        "measured_s": 0.019
+      }
+    },
+    {
+      "id": "e000094",
+      "t": 52.538,
+      "room": "main",
+      "type": "transcript.partial",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0021",
+        "start": 51.36,
+        "end": 52.36,
+        "text": "I just need someone"
+      },
+      "timing": {
+        "measured_s": 0.138
+      }
+    },
+    {
+      "id": "e000095",
+      "t": 53.514,
+      "room": "main",
+      "type": "transcript.partial",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0021",
+        "start": 51.36,
+        "end": 53.36,
+        "text": "I just need someone to actually look at."
+      },
+      "timing": {
+        "measured_s": 0.113
+      }
+    },
+    {
+      "id": "e000096",
+      "t": 54.038,
+      "room": "main",
+      "type": "transcript.final",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0021",
+        "start": 51.36,
+        "end": 53.52,
+        "text": "I just need someone to actually look at it."
+      },
+      "timing": {
+        "measured_s": 0.111
+      }
+    },
+    {
+      "id": "e000097",
+      "t": 54.038,
+      "room": "main",
+      "type": "speaker.assign",
+      "level": 3,
+      "source": "diarizer",
+      "data": {
+        "seg": "t0021",
+        "cluster": "Speaker 3",
+        "similarity": 0.88,
+        "identity": {
+          "participant": "omar",
+          "confidence": 0.924,
+          "margin": 0.373
+        },
+        "corrected": false,
+        "previous": null
+      },
+      "timing": {
+        "measured_s": 0.027
+      }
+    },
+    {
+      "id": "e000098",
+      "t": 55.221,
+      "room": "main",
+      "type": "transcript.partial",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0022",
+        "start": 53.98,
+        "end": 54.98,
+        "text": "And today I'm carrying"
+      },
+      "timing": {
+        "measured_s": 0.221
+      }
+    },
+    {
+      "id": "e000099",
+      "t": 56.092,
+      "room": "main",
+      "type": "transcript.partial",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0022",
+        "start": 53.98,
+        "end": 55.98,
+        "text": "And today I'm carrying on with the retry."
+      },
+      "timing": {
+        "measured_s": 0.091
+      }
+    },
+    {
+      "id": "e000100",
+      "t": 56.61,
+      "room": "main",
+      "type": "transcript.final",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0022",
+        "start": 53.98,
+        "end": 56.14,
+        "text": "And today I'm carrying on with the retries,"
+      },
+      "timing": {
+        "measured_s": 0.102
+      }
+    },
+    {
+      "id": "e000101",
+      "t": 56.61,
+      "room": "main",
+      "type": "speaker.assign",
+      "level": 3,
+      "source": "diarizer",
+      "data": {
+        "seg": "t0022",
+        "cluster": "Speaker 3",
+        "similarity": 0.821,
+        "identity": {
+          "participant": "omar",
+          "confidence": 0.924,
+          "margin": 0.373
+        },
+        "corrected": false,
+        "previous": null
+      },
+      "timing": {
+        "measured_s": 0.007
+      }
+    },
+    {
+      "id": "e000102",
+      "t": 56.905,
+      "room": "main",
+      "type": "item.upsert",
+      "level": 5,
+      "source": "standup",
+      "data": {
+        "item": {
+          "id": "SU-B1",
+          "kind": "blocker",
+          "assistant": "standup",
+          "rev": 2,
+          "text": "Staging load balancer timeout kills the request before the webhook retry kicks in (PAY-412).",
+          "status": "active",
+          "owner": "Omar Haddad",
+          "due": "",
+          "detail": "Omar spent most of yesterday afternoon chasing this. He has not said whether it blocks him or what the fix is. The board notes PAY-412 needs the staging timeout config aligned with prod.",
+          "certainty": "tentative",
+          "evidence": [
+            "t0011",
+            "t0013",
+            "t0014",
+            "t0015",
+            "t0016"
+          ],
+          "refs": [
+            "PAY-412"
+          ]
+        },
+        "assistant": "standup",
+        "change": "updated",
+        "note": "Added cause detail"
+      },
+      "timing": {
+        "measured_s": 5.912
+      }
+    },
+    {
+      "id": "e000103",
+      "t": 56.905,
+      "room": "main",
+      "type": "item.upsert",
+      "level": 5,
+      "source": "standup",
+      "data": {
+        "item": {
+          "id": "SU-U2",
+          "kind": "update",
+          "assistant": "standup",
+          "rev": 3,
+          "text": "Omar worked on payout webhook retries with backoff (PAY-412) yesterday; it worked locally but staging's load balancer timeout kills requests before retry.",
+          "status": "done",
+          "owner": "Omar Haddad",
+          "due": "",
+          "detail": "Omar said \"12\", likely PAY-412 (ASR dropped the prefix); matched by description. He spent most of the afternoon on the staging timeout issue.",
+          "certainty": "tentative",
+          "evidence": [
+            "t0009",
+            "t0010",
+            "t0011",
+            "t0014",
+            "t0015",
+            "t0016"
+          ],
+          "refs": [
+            "PAY-412"
+          ]
+        },
+        "assistant": "standup",
+        "change": "updated",
+        "note": "Added detail"
+      },
+      "timing": {
+        "measured_s": 5.912
+      }
+    },
+    {
+      "id": "e000104",
+      "t": 56.905,
+      "room": "main",
+      "type": "item.upsert",
+      "level": 5,
+      "source": "standup",
+      "data": {
+        "item": {
+          "id": "SU-U3",
+          "kind": "update",
+          "assistant": "standup",
+          "rev": 1,
+          "text": "Omar's CSV export of settled transactions for finance (PAY-418) is in review.",
+          "status": "doing",
+          "owner": "Omar Haddad",
+          "due": "",
+          "detail": "Omar said \"418\" and named the CSV export for finance; board shows PR open and in review. Finance wants it before month end.",
+          "certainty": "confirmed",
+          "evidence": [
+            "t0019"
+          ],
+          "refs": [
+            "PAY-418"
+          ]
+        },
+        "assistant": "standup",
+        "change": "created",
+        "note": "New update from Omar"
+      },
+      "timing": {
+        "measured_s": 5.912
+      }
+    },
+    {
+      "id": "e000105",
+      "t": 56.905,
+      "room": "main",
+      "type": "summary.update",
+      "level": 5,
+      "source": "standup",
+      "data": {
+        "assistant": "standup",
+        "text": "Rosa opened the stand-up and said Mei (transcribed as \"Mays\") is out but left a chat update. Mei is still working on reconciliation alerting (PAY-429) and is waiting on the export format, which the board ties to PAY-418. Omar said yesterday he worked on payout webhook retries (likely PAY-412). The backoff worked locally, but on staging an untouched load balancer timeout kills the request before the retry starts, and he spent most of the afternoon on it. This is a possible blocker for PAY-412. Omar then moved on to the CSV export for finance (PAY-418), which is in review."
+      },
+      "timing": {
+        "measured_s": 5.912
+      }
+    },
+    {
+      "id": "e000106",
+      "t": 57.599,
+      "room": "main",
+      "type": "transcript.partial",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0023",
+        "start": 56.44,
+        "end": 57.44,
+        "text": "probably getting the stats"
+      },
+      "timing": {
+        "measured_s": 0.098
+      }
+    },
+    {
+      "id": "e000107",
+      "t": 58.612,
+      "room": "main",
+      "type": "transcript.partial",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0023",
+        "start": 56.44,
+        "end": 58.44,
+        "text": "probably getting the staging config to match"
+      },
+      "timing": {
+        "measured_s": 0.111
+      }
+    },
+    {
+      "id": "e000108",
+      "t": 59.66,
+      "room": "main",
+      "type": "transcript.partial",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0023",
+        "start": 56.44,
+        "end": 59.44,
+        "text": "probably getting the staging config to match prod because otherwise"
+      },
+      "timing": {
+        "measured_s": 0.16
+      }
+    },
+    {
+      "id": "e000109",
+      "t": 60.624,
+      "room": "main",
+      "type": "transcript.final",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0023",
+        "start": 56.44,
+        "end": 60.04,
+        "text": "probably getting the staging config to match prod because otherwise we're"
+      },
+      "timing": {
+        "measured_s": 0.207
+      }
+    },
+    {
+      "id": "e000110",
+      "t": 60.624,
+      "room": "main",
+      "type": "speaker.assign",
+      "level": 3,
+      "source": "diarizer",
+      "data": {
+        "seg": "t0023",
+        "cluster": "Speaker 3",
+        "similarity": 0.916,
+        "identity": {
+          "participant": "omar",
+          "confidence": 0.923,
+          "margin": 0.376
+        },
+        "corrected": false,
+        "previous": null
+      },
+      "timing": {
+        "measured_s": 0.016
+      }
+    },
+    {
+      "id": "e000111",
+      "t": 61.09,
+      "room": "main",
+      "type": "transcript.final",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0024",
+        "start": 60.36,
+        "end": 60.66,
+        "text": "loving it."
+      },
+      "timing": {
+        "measured_s": 0.066
+      }
+    },
+    {
+      "id": "e000112",
+      "t": 61.09,
+      "room": "main",
+      "type": "speaker.assign",
+      "level": 3,
+      "source": "diarizer",
+      "data": {
+        "seg": "t0024",
+        "cluster": "Speaker 2",
+        "similarity": 0.372,
+        "identity": {
+          "participant": "rosa",
+          "confidence": 0.909,
+          "margin": 0.185
+        },
+        "corrected": false,
+        "previous": null
+      },
+      "timing": {
+        "measured_s": 0.023
+      }
+    },
+    {
+      "id": "e000113",
+      "t": 62.183,
+      "room": "main",
+      "type": "transcript.partial",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0025",
+        "start": 61.04,
+        "end": 62.04,
+        "text": "Thanks, Omar."
+      },
+      "timing": {
+        "measured_s": 0.083
+      }
+    },
+    {
+      "id": "e000114",
+      "t": 62.587,
+      "room": "main",
+      "type": "item.upsert",
+      "level": 4,
+      "source": "notes",
+      "data": {
+        "item": {
+          "id": "N-K2",
+          "kind": "key_point",
+          "assistant": "notes",
+          "rev": 2,
+          "text": "Omar worked on payout webhook retries; backoff worked locally but a staging load balancer timeout kills requests before the retry kicks in.",
+          "owner": "Omar Haddad",
+          "due": "",
+          "detail": "Ticket number given as '12' (possibly ASR). He spent most of the afternoon chasing it; thinks the timeout is left over from an older setup (sentence cut off). Plans to continue with the retries today.",
+          "certainty": "confirmed",
+          "evidence": [
+            "t0009",
+            "t0010",
+            "t0011",
+            "t0014",
+            "t0015",
+            "t0016",
+            "t0017",
+            "t0022"
+          ]
+        },
+        "assistant": "notes",
+        "change": "updated",
+        "note": "Added cause and today's plan"
+      },
+      "timing": {
+        "measured_s": 5.743
+      }
+    },
+    {
+      "id": "e000115",
+      "t": 62.587,
+      "room": "main",
+      "type": "item.upsert",
+      "level": 4,
+      "source": "notes",
+      "data": {
+        "item": {
+          "id": "N-K3",
+          "kind": "key_point",
+          "assistant": "notes",
+          "rev": 1,
+          "text": "Omar's CSV export for finance (418) has a PR up and is in review.",
+          "owner": "Omar Haddad",
+          "due": "",
+          "detail": "Ticket number '418' as heard.",
+          "certainty": "confirmed",
+          "evidence": [
+            "t0019",
+            "t0020"
+          ],
+          "refs": [
+            "418"
+          ]
+        },
+        "assistant": "notes",
+        "change": "created",
+        "note": "New status update"
+      },
+      "timing": {
+        "measured_s": 5.743
+      }
+    },
+    {
+      "id": "e000116",
+      "t": 62.587,
+      "room": "main",
+      "type": "item.upsert",
+      "level": 4,
+      "source": "notes",
+      "data": {
+        "item": {
+          "id": "N-A1",
+          "kind": "action",
+          "assistant": "notes",
+          "rev": 1,
+          "text": "Review Omar's PR for the CSV export for finance (418).",
+          "status": "unassigned",
+          "owner": "",
+          "due": "",
+          "detail": "Omar asked for someone to look at it; no one has volunteered yet.",
+          "certainty": "confirmed",
+          "evidence": [
+            "t0021"
+          ],
+          "refs": [
+            "418"
+          ]
+        },
+        "assistant": "notes",
+        "change": "created",
+        "note": "Review request with no owner"
+      },
+      "timing": {
+        "measured_s": 5.743
+      }
+    },
+    {
+      "id": "e000117",
+      "t": 62.587,
+      "room": "main",
+      "type": "summary.update",
+      "level": 4,
+      "source": "notes",
+      "data": {
+        "assistant": "notes",
+        "text": "Rosa opened the Payments Squad stand-up and said Mays is out. Mays's chat update says she is still on reconciliation alerting and is waiting on the export format, which Omar appears to own. Omar reported that yesterday he worked on payout webhook retries: backoff worked locally, but a long-untouched staging load balancer timeout kills requests before the retry kicks in. He spent most of the afternoon on that and will continue with the retries today. His CSV export for finance (418) has a PR up in review, and he needs someone to review it; no reviewer is assigned yet."
+      },
+      "timing": {
+        "measured_s": 5.743
+      }
+    },
+    {
+      "id": "e000118",
+      "t": 62.829,
+      "room": "main",
+      "type": "transcript.final",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0025",
+        "start": 61.04,
+        "end": 62.36,
+        "text": "Thanks, Omar. Let's hold it there."
+      },
+      "timing": {
+        "measured_s": 0.121
+      }
+    },
+    {
+      "id": "e000119",
+      "t": 62.829,
+      "room": "main",
+      "type": "speaker.assign",
+      "level": 3,
+      "source": "diarizer",
+      "data": {
+        "seg": "t0025",
+        "cluster": "Speaker 2",
+        "similarity": 0.803,
+        "identity": {
+          "participant": "rosa",
+          "confidence": 0.908,
+          "margin": 0.187
+        },
+        "corrected": false,
+        "previous": null
+      },
+      "timing": {
+        "measured_s": 0.007
+      }
+    },
+    {
+      "id": "e000120",
+      "t": 64.355,
+      "room": "main",
+      "type": "transcript.partial",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0026",
+        "start": 63.14,
+        "end": 64.14,
+        "text": "Also, reviewer for"
+      },
+      "timing": {
+        "measured_s": 0.155
+      }
+    },
+    {
+      "id": "e000121",
+      "t": 65.524,
+      "room": "main",
+      "type": "transcript.partial",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0026",
+        "start": 63.14,
+        "end": 65.14,
+        "text": "So, reviewer for the export?"
+      },
+      "timing": {
+        "measured_s": 0.23
+      }
+    },
+    {
+      "id": "e000122",
+      "t": 65.524,
+      "room": "main",
+      "type": "transcript.final",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0026",
+        "start": 63.14,
+        "end": 64.86,
+        "text": "So, reviewer for the export?"
+      },
+      "timing": {
+        "measured_s": 0.077
+      }
+    },
+    {
+      "id": "e000123",
+      "t": 65.524,
+      "room": "main",
+      "type": "speaker.assign",
+      "level": 3,
+      "source": "diarizer",
+      "data": {
+        "seg": "t0026",
+        "cluster": "Speaker 2",
+        "similarity": 0.817,
+        "identity": {
+          "participant": "rosa",
+          "confidence": 0.914,
+          "margin": 0.195
+        },
+        "corrected": false,
+        "previous": null
+      },
+      "timing": {
+        "measured_s": 0.016
+      }
+    },
+    {
+      "id": "e000124",
+      "t": 66.473,
+      "room": "main",
+      "type": "transcript.partial",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0027",
+        "start": 65.34,
+        "end": 66.34,
+        "text": "I'll take it."
+      },
+      "timing": {
+        "measured_s": 0.073
+      }
+    },
+    {
+      "id": "e000125",
+      "t": 67.549,
+      "room": "main",
+      "type": "transcript.partial",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0027",
+        "start": 65.34,
+        "end": 67.34,
+        "text": "I'll take it. I'll review the export PR"
+      },
+      "timing": {
+        "measured_s": 0.149
+      }
+    },
+    {
+      "id": "e000126",
+      "t": 68.246,
+      "room": "main",
+      "type": "transcript.final",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0027",
+        "start": 65.34,
+        "end": 67.78,
+        "text": "I'll take it. I'll review the export PR today."
+      },
+      "timing": {
+        "measured_s": 0.129
+      }
+    },
+    {
+      "id": "e000127",
+      "t": 68.246,
+      "room": "main",
+      "type": "speaker.assign",
+      "level": 3,
+      "source": "diarizer",
+      "data": {
+        "seg": "t0027",
+        "cluster": "Speaker 2",
+        "similarity": 0.724,
+        "identity": {
+          "participant": "rosa",
+          "confidence": 0.901,
+          "margin": 0.127
+        },
+        "corrected": false,
+        "previous": null
+      },
+      "timing": {
+        "measured_s": 0.017
+      }
+    },
+    {
+      "id": "e000128",
+      "t": 68.866,
+      "room": "main",
+      "type": "item.upsert",
+      "level": 5,
+      "source": "standup",
+      "data": {
+        "item": {
+          "id": "SU-U3",
+          "kind": "update",
+          "assistant": "standup",
+          "rev": 2,
+          "text": "Omar's CSV export of settled transactions for finance (PAY-418) is in review; PR is up and needs a reviewer.",
+          "status": "doing",
+          "owner": "Omar Haddad",
+          "due": "",
+          "detail": "Omar said the PR is up and he needs someone to look at it. Finance wants it before month end per board.",
+          "certainty": "confirmed",
+          "evidence": [
+            "t0019",
+            "t0020",
+            "t0021"
+          ],
+          "refs": [
+            "PAY-418"
+          ]
+        },
+        "assistant": "standup",
+        "change": "updated",
+        "note": "PR up, review needed"
+      },
+      "timing": {
+        "measured_s": 5.654
+      }
+    },
+    {
+      "id": "e000129",
+      "t": 68.866,
+      "room": "main",
+      "type": "item.upsert",
+      "level": 5,
+      "source": "standup",
+      "data": {
+        "item": {
+          "id": "SU-U4",
+          "kind": "update",
+          "assistant": "standup",
+          "rev": 1,
+          "text": "Omar will continue PAY-412 webhook retries today, aligning staging config with prod.",
+          "status": "doing",
+          "owner": "Omar Haddad",
+          "due": "",
+          "detail": "Omar said 'probably getting the staging config to match prod'; sentence was cut off. Matched PAY-412 by description (retries).",
+          "certainty": "tentative",
+          "evidence": [
+            "t0022",
+            "t0023"
+          ],
+          "refs": [
+            "PAY-412"
+          ]
+        },
+        "assistant": "standup",
+        "change": "created",
+        "note": "Today's plan"
+      },
+      "timing": {
+        "measured_s": 5.654
+      }
+    },
+    {
+      "id": "e000130",
+      "t": 68.866,
+      "room": "main",
+      "type": "item.upsert",
+      "level": 5,
+      "source": "standup",
+      "data": {
+        "item": {
+          "id": "SU-A1",
+          "kind": "action",
+          "assistant": "standup",
+          "rev": 1,
+          "text": "Someone needs to review Omar's PR for the CSV export (PAY-418).",
+          "status": "unassigned",
+          "owner": "",
+          "due": "",
+          "detail": "Omar asked for a reviewer; nobody volunteered in the transcript. Mei's PAY-429 depends on the export format.",
+          "certainty": "confirmed",
+          "evidence": [
+            "t0020",
+            "t0021"
+          ],
+          "refs": [
+            "PAY-418"
+          ]
+        },
+        "assistant": "standup",
+        "change": "created",
+        "note": "Review request with no taker"
+      },
+      "timing": {
+        "measured_s": 5.654
+      }
+    },
+    {
+      "id": "e000131",
+      "t": 68.866,
+      "room": "main",
+      "type": "summary.update",
+      "level": 5,
+      "source": "standup",
+      "data": {
+        "assistant": "standup",
+        "text": "Rosa opened the stand-up and said Mei (transcribed as \"Mays\") is out but left a chat update. Mei is still working on reconciliation alerting (PAY-429) and is waiting on the export format, which the board ties to PAY-418. Omar said yesterday he worked on payout webhook retries (likely PAY-412). The backoff worked locally, but on staging an untouched load balancer timeout kills the request before the retry starts, and he spent most of the afternoon on it. Today he will continue the retries, likely aligning the staging config with prod. His CSV export for finance (PAY-418) is in review with the PR up, and he needs someone to review it; no reviewer was named. Rosa closed the stand-up after Omar."
+      },
+      "timing": {
+        "measured_s": 5.654
+      }
+    },
+    {
+      "id": "e000132",
+      "t": 69.197,
+      "room": "main",
+      "type": "transcript.partial",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0028",
+        "start": 68.08,
+        "end": 69.08,
+        "text": "Honestly, it unblinked."
+      },
+      "timing": {
+        "measured_s": 0.096
+      }
+    },
+    {
+      "id": "e000133",
+      "t": 70.237,
+      "room": "main",
+      "type": "transcript.partial",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0028",
+        "start": 68.08,
+        "end": 70.08,
+        "text": "Honestly, it unblocks Mei as well."
+      },
+      "timing": {
+        "measured_s": 0.136
+      }
+    },
+    {
+      "id": "e000134",
+      "t": 71.048,
+      "room": "main",
+      "type": "transcript.final",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0028",
+        "start": 68.08,
+        "end": 70.52,
+        "text": "Honestly, it unblocks Mei as well. So,"
+      },
+      "timing": {
+        "measured_s": 0.14
+      }
+    },
+    {
+      "id": "e000135",
+      "t": 71.048,
+      "room": "main",
+      "type": "speaker.assign",
+      "level": 3,
+      "source": "diarizer",
+      "data": {
+        "seg": "t0028",
+        "cluster": "Speaker 2",
+        "similarity": 0.762,
+        "identity": null,
+        "corrected": false,
+        "previous": null
+      },
+      "timing": {
+        "measured_s": 0.007
+      }
+    },
+    {
+      "id": "e000136",
+      "t": 71.821,
+      "room": "main",
+      "type": "transcript.final",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0029",
+        "start": 71.06,
+        "end": 71.32,
+        "text": "perfect."
+      },
+      "timing": {
+        "measured_s": 0.105
+      }
+    },
+    {
+      "id": "e000137",
+      "t": 71.821,
+      "room": "main",
+      "type": "speaker.assign",
+      "level": 3,
+      "source": "diarizer",
+      "data": {
+        "seg": "t0029",
+        "cluster": "Speaker 2",
+        "similarity": 0.476,
+        "identity": null,
+        "corrected": false,
+        "previous": null
+      },
+      "timing": {
+        "measured_s": 0.016
+      }
+    },
+    {
+      "id": "e000138",
+      "t": 72.761,
+      "room": "main",
+      "type": "transcript.final",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0030",
+        "start": 71.74,
+        "end": 72.26,
+        "text": "Thanks, Sarah."
+      },
+      "timing": {
+        "measured_s": 0.145
+      }
+    },
+    {
+      "id": "e000139",
+      "t": 72.761,
+      "room": "main",
+      "type": "speaker.assign",
+      "level": 3,
+      "source": "diarizer",
+      "data": {
+        "seg": "t0030",
+        "cluster": "Speaker 2",
+        "similarity": 0.55,
+        "identity": null,
+        "corrected": false,
+        "previous": null
+      },
+      "timing": {
+        "measured_s": 0.016
+      }
+    },
+    {
+      "id": "e000140",
+      "t": 73.529,
+      "room": "main",
+      "type": "transcript.final",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0031",
+        "start": 72.62,
+        "end": 72.92,
+        "text": "Liam?"
+      },
+      "timing": {
+        "measured_s": 0.22
+      }
+    },
+    {
+      "id": "e000141",
+      "t": 73.529,
+      "room": "main",
+      "type": "speaker.assign",
+      "level": 3,
+      "source": "diarizer",
+      "data": {
+        "seg": "t0031",
+        "cluster": "Speaker 2",
+        "similarity": 0.329,
+        "identity": null,
+        "corrected": false,
+        "previous": null
+      },
+      "timing": {
+        "measured_s": 0.009
+      }
+    },
+    {
+      "id": "e000142",
+      "t": 74.969,
+      "room": "main",
+      "type": "transcript.partial",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0032",
+        "start": 73.82,
+        "end": 74.82,
+        "text": "Yeah."
+      },
+      "timing": {
+        "measured_s": 0.069
+      }
+    },
+    {
+      "id": "e000143",
+      "t": 76.044,
+      "room": "main",
+      "type": "transcript.partial",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0032",
+        "start": 73.82,
+        "end": 75.82,
+        "text": "Yeah, so the Remember Device thing"
+      },
+      "timing": {
+        "measured_s": 0.143
+      }
+    },
+    {
+      "id": "e000144",
+      "t": 76.577,
+      "room": "main",
+      "type": "transcript.final",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0032",
+        "start": 73.82,
+        "end": 76.04,
+        "text": "Yeah, so the remember device thing,"
+      },
+      "timing": {
+        "measured_s": 0.156
+      }
+    },
+    {
+      "id": "e000145",
+      "t": 76.577,
+      "room": "main",
+      "type": "speaker.assign",
+      "level": 3,
+      "source": "diarizer",
+      "data": {
+        "seg": "t0032",
+        "cluster": "Speaker 4",
+        "similarity": 1.0,
+        "identity": {
+          "participant": "liam",
+          "confidence": 0.759,
+          "margin": 0.325
+        },
+        "corrected": false,
+        "previous": null
+      },
+      "timing": {
+        "measured_s": 0.02
+      }
+    },
+    {
+      "id": "e000146",
+      "t": 76.577,
+      "room": "main",
+      "type": "speaker.assign",
+      "level": 3,
+      "source": "diarizer",
+      "data": {
+        "seg": "t0007",
+        "cluster": "Speaker 4",
+        "similarity": null,
+        "identity": {
+          "participant": "liam",
+          "confidence": 0.759,
+          "margin": 0.325
+        },
+        "corrected": true,
+        "previous": "Speaker 3"
+      },
+      "timing": {
+        "measured_s": 0.0
+      }
+    },
+    {
+      "id": "e000147",
+      "t": 77.602,
+      "room": "main",
+      "type": "transcript.partial",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0033",
+        "start": 76.44,
+        "end": 77.44,
+        "text": "for the dashboard log,"
+      },
+      "timing": {
+        "measured_s": 0.101
+      }
+    },
+    {
+      "id": "e000148",
+      "t": 78.667,
+      "room": "main",
+      "type": "transcript.partial",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0033",
+        "start": 76.44,
+        "end": 78.44,
+        "text": "for the dashboard login, it's mostly done,"
+      },
+      "timing": {
+        "measured_s": 0.167
+      }
+    },
+    {
+      "id": "e000149",
+      "t": 79.656,
+      "room": "main",
+      "type": "transcript.partial",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0033",
+        "start": 76.44,
+        "end": 79.44,
+        "text": "for the dashboard login, it's mostly done."
+      },
+      "timing": {
+        "measured_s": 0.156
+      }
+    },
+    {
+      "id": "e000150",
+      "t": 80.747,
+      "room": "main",
+      "type": "transcript.partial",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0033",
+        "start": 76.44,
+        "end": 80.44,
+        "text": "for the dashboard login, it's mostly done. There's just one integration test"
+      },
+      "timing": {
+        "measured_s": 0.247
+      }
+    },
+    {
+      "id": "e000151",
+      "t": 81.696,
+      "room": "main",
+      "type": "transcript.partial",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0033",
+        "start": 76.44,
+        "end": 81.44,
+        "text": "for the dashboard login, it's mostly done. There's just one integration test that keeps failing,"
+      },
+      "timing": {
+        "measured_s": 0.195
+      }
+    },
+    {
+      "id": "e000152",
+      "t": 82.731,
+      "room": "main",
+      "type": "transcript.partial",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0033",
+        "start": 76.44,
+        "end": 82.44,
+        "text": "for the dashboard login, it's mostly done. There's just one integration test that keeps failing, not totally sure why yet."
+      },
+      "timing": {
+        "measured_s": 0.231
+      }
+    },
+    {
+      "id": "e000153",
+      "t": 82.961,
+      "room": "main",
+      "type": "transcript.final",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0033",
+        "start": 76.44,
+        "end": 82.3,
+        "text": "for the dashboard login, it's mostly done. There's just one integration test that keeps failing, not totally sure why yet,"
+      },
+      "timing": {
+        "measured_s": 0.213
+      }
+    },
+    {
+      "id": "e000154",
+      "t": 82.961,
+      "room": "main",
+      "type": "speaker.assign",
+      "level": 3,
+      "source": "diarizer",
+      "data": {
+        "seg": "t0033",
+        "cluster": "Speaker 4",
+        "similarity": 0.978,
+        "identity": {
+          "participant": "liam",
+          "confidence": 0.898,
+          "margin": 0.365
+        },
+        "corrected": false,
+        "previous": null
+      },
+      "timing": {
+        "measured_s": 0.016
+      }
+    },
+    {
+      "id": "e000155",
+      "t": 83.439,
+      "room": "main",
+      "type": "item.upsert",
+      "level": 4,
+      "source": "notes",
+      "data": {
+        "item": {
+          "id": "N-A1",
+          "kind": "action",
+          "assistant": "notes",
+          "rev": 2,
+          "text": "Review Omar's PR for the CSV export for finance (418) today.",
+          "status": "assigned",
+          "owner": "Sarah Whitlock",
+          "due": "today",
+          "detail": "Rosa asked for a reviewer; t0027 volunteered ('I'll take it') but is labeled Rosa, while Rosa then says 'Thanks, Sarah', so the volunteer is probably Sarah (diarization mix-up). Rosa said it also unblocks 'Mei' (possibly Mays).",
+          "certainty": "tentative",
+          "evidence": [
+            "t0021",
+            "t0026",
+            "t0027",
+            "t0028",
+            "t0030"
+          ],
+          "refs": [
+            "418"
+          ]
+        },
+        "assistant": "notes",
+        "change": "updated",
+        "note": "Reviewer volunteered; identity inferred from 'Thanks, Sarah'"
+      },
+      "timing": {
+        "measured_s": 8.538
+      }
+    },
+    {
+      "id": "e000156",
+      "t": 83.439,
+      "room": "main",
+      "type": "item.upsert",
+      "level": 4,
+      "source": "notes",
+      "data": {
+        "item": {
+          "id": "N-K2",
+          "kind": "key_point",
+          "assistant": "notes",
+          "rev": 3,
+          "text": "Omar worked on payout webhook retries; backoff worked locally but a staging load balancer timeout kills requests before the retry kicks in.",
+          "owner": "Omar Haddad",
+          "due": "",
+          "detail": "Ticket number given as '12' (possibly ASR). He spent most of the afternoon on it; thinks the timeout is left over from an older setup. Today he plans to continue with the retries, probably getting the staging config to match prod (sentence cut off).",
+          "certainty": "confirmed",
+          "evidence": [
+            "t0009",
+            "t0010",
+            "t0011",
+            "t0014",
+            "t0015",
+            "t0016",
+            "t0017",
+            "t0022",
+            "t0023"
+          ]
+        },
+        "assistant": "notes",
+        "change": "updated",
+        "note": "Added today's plan: align staging config with prod"
+      },
+      "timing": {
+        "measured_s": 8.538
+      }
+    },
+    {
+      "id": "e000157",
+      "t": 83.439,
+      "room": "main",
+      "type": "summary.update",
+      "level": 4,
+      "source": "notes",
+      "data": {
+        "assistant": "notes",
+        "text": "Rosa opened the Payments Squad stand-up and said Mays is out. Mays's chat update says she is still on reconciliation alerting, waiting on the export format, which Omar appears to own. Omar reported that backoff for payout webhook retries worked locally, but a long-untouched staging load balancer timeout kills requests before the retry kicks in. Today he'll continue with the retries, probably aligning staging config with prod. His CSV export for finance (418) PR is up; someone volunteered to review it today, most likely Sarah (the speaker label is ambiguous), and Rosa noted it unblocks another teammate. Rosa then moved on to Liam."
+      },
+      "timing": {
+        "measured_s": 8.538
+      }
+    },
+    {
+      "id": "e000158",
+      "t": 83.878,
+      "room": "main",
+      "type": "transcript.partial",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0034",
+        "start": 82.72,
+        "end": 83.72,
+        "text": "so still,"
+      },
+      "timing": {
+        "measured_s": 0.077
+      }
+    },
+    {
+      "id": "e000159",
+      "t": 85.044,
+      "room": "main",
+      "type": "transcript.partial",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0034",
+        "start": 82.72,
+        "end": 84.72,
+        "text": "so still on that today."
+      },
+      "timing": {
+        "measured_s": 0.122
+      }
+    },
+    {
+      "id": "e000160",
+      "t": 85.044,
+      "room": "main",
+      "type": "transcript.final",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0034",
+        "start": 82.72,
+        "end": 84.46,
+        "text": "so still on that today."
+      },
+      "timing": {
+        "measured_s": 0.106
+      }
+    },
+    {
+      "id": "e000161",
+      "t": 85.044,
+      "room": "main",
+      "type": "speaker.assign",
+      "level": 3,
+      "source": "diarizer",
+      "data": {
+        "seg": "t0034",
+        "cluster": "Speaker 4",
+        "similarity": 0.815,
+        "identity": {
+          "participant": "liam",
+          "confidence": 0.909,
+          "margin": 0.367
+        },
+        "corrected": false,
+        "previous": null
+      },
+      "timing": {
+        "measured_s": 0.016
+      }
+    },
+    {
+      "id": "e000162",
+      "t": 86.28,
+      "room": "main",
+      "type": "transcript.partial",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0035",
+        "start": 85.12,
+        "end": 86.12,
+        "text": "Is that test running"
+      },
+      "timing": {
+        "measured_s": 0.079
+      }
+    },
+    {
+      "id": "e000163",
+      "t": 86.597,
+      "room": "main",
+      "type": "item.upsert",
+      "level": 5,
+      "source": "standup",
+      "data": {
+        "item": {
+          "id": "SU-A1",
+          "kind": "action",
+          "assistant": "standup",
+          "rev": 2,
+          "text": "Review Omar's PR for the CSV export (PAY-418) today.",
+          "status": "assigned",
+          "owner": "Sarah Whitlock",
+          "due": "today",
+          "detail": "Attribution is unclear. t0027 (\"I'll take it. I'll review the export PR today\") is labeled Rosa by voice match. Rosa then says \"Thanks, Sarah,\" which suggests Sarah took it and the segment may be mislabeled. Needs confirming. Rosa also said the review unblocks Mei.",
+          "certainty": "tentative",
+          "evidence": [
+            "t0020",
+            "t0021",
+            "t0026",
+            "t0027",
+            "t0028",
+            "t0030"
+          ],
+          "refs": [
+            "PAY-418"
+          ]
+        },
+        "assistant": "standup",
+        "change": "updated",
+        "note": "Reviewer volunteered; owner uncertain between Sarah and Rosa"
+      },
+      "timing": {
+        "measured_s": 11.125
+      }
+    },
+    {
+      "id": "e000164",
+      "t": 86.597,
+      "room": "main",
+      "type": "item.upsert",
+      "level": 5,
+      "source": "standup",
+      "data": {
+        "item": {
+          "id": "SU-X1",
+          "kind": "dependency",
+          "assistant": "standup",
+          "rev": 2,
+          "text": "Mei's reconciliation alerting is waiting on the export format before it can be finished.",
+          "status": "open",
+          "owner": "Mei Chen",
+          "due": "",
+          "detail": "The board says PAY-429 depends on the PAY-418 export format. Rosa said the export review \"unblocks Mei as well,\" which confirms the link. It stays open until the review is done.",
+          "certainty": "confirmed",
+          "evidence": [
+            "t0005",
+            "t0028"
+          ],
+          "refs": [
+            "PAY-418",
+            "PAY-429"
+          ]
+        },
+        "assistant": "standup",
+        "change": "updated",
+        "note": "Rosa confirmed the export review unblocks Mei"
+      },
+      "timing": {
+        "measured_s": 11.125
+      }
+    },
+    {
+      "id": "e000165",
+      "t": 86.597,
+      "room": "main",
+      "type": "summary.update",
+      "level": 5,
+      "source": "standup",
+      "data": {
+        "assistant": "standup",
+        "text": "Rosa opened the stand-up and said Mei (transcribed as \"Mays\") is out but left a chat update. Mei is still working on reconciliation alerting (PAY-429) and is waiting on the export format, which the board ties to PAY-418. Omar said yesterday he worked on payout webhook retries (likely PAY-412). The backoff worked locally, but on staging a load balancer timeout kills the request before the retry starts, and he spent most of the afternoon on it. Today he will continue the retries, likely aligning the staging config with prod. His CSV export for finance (PAY-418) is in review. Someone volunteered to review the PR today, and Rosa said this also unblocks Mei. The transcript is unclear on who: the segment is labeled Rosa, but Rosa then thanked Sarah. Rosa then moved on to Liam."
+      },
+      "timing": {
+        "measured_s": 11.125
+      }
+    },
+    {
+      "id": "e000166",
+      "t": 87.324,
+      "room": "main",
+      "type": "transcript.partial",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0035",
+        "start": 85.12,
+        "end": 87.12,
+        "text": "Is that test running against staging offs?"
+      },
+      "timing": {
+        "measured_s": 0.124
+      }
+    },
+    {
+      "id": "e000167",
+      "t": 87.622,
+      "room": "main",
+      "type": "transcript.final",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0035",
+        "start": 85.12,
+        "end": 87.14,
+        "text": "Is that test running against staging off?"
+      },
+      "timing": {
+        "measured_s": 0.106
+      }
+    },
+    {
+      "id": "e000168",
+      "t": 87.622,
+      "room": "main",
+      "type": "speaker.assign",
+      "level": 3,
+      "source": "diarizer",
+      "data": {
+        "seg": "t0035",
+        "cluster": "Speaker 2",
+        "similarity": 0.765,
+        "identity": null,
+        "corrected": false,
+        "previous": null
+      },
+      "timing": {
+        "measured_s": 0.016
+      }
+    },
+    {
+      "id": "e000169",
+      "t": 88.805,
+      "room": "main",
+      "type": "transcript.partial",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0036",
+        "start": 87.68,
+        "end": 88.68,
+        "text": "Yeah, I think so."
+      },
+      "timing": {
+        "measured_s": 0.104
+      }
+    },
+    {
+      "id": "e000170",
+      "t": 89.224,
+      "room": "main",
+      "type": "transcript.final",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0036",
+        "start": 87.68,
+        "end": 88.74,
+        "text": "Uh, yeah, I think so."
+      },
+      "timing": {
+        "measured_s": 0.109
+      }
+    },
+    {
+      "id": "e000171",
+      "t": 89.224,
+      "room": "main",
+      "type": "speaker.assign",
+      "level": 3,
+      "source": "diarizer",
+      "data": {
+        "seg": "t0036",
+        "cluster": "Speaker 4",
+        "similarity": 0.662,
+        "identity": {
+          "participant": "liam",
+          "confidence": 0.909,
+          "margin": 0.367
+        },
+        "corrected": false,
+        "previous": null
+      },
+      "timing": {
+        "measured_s": 0.015
+      }
+    },
+    {
+      "id": "e000172",
+      "t": 90.753,
+      "room": "main",
+      "type": "transcript.partial",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0037",
+        "start": 89.6,
+        "end": 90.6,
+        "text": "Right!"
+      },
+      "timing": {
+        "measured_s": 0.153
+      }
+    },
+    {
+      "id": "e000173",
+      "t": 91.82,
+      "room": "main",
+      "type": "transcript.partial",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0037",
+        "start": 89.6,
+        "end": 91.6,
+        "text": "Right, so Omar rotated the"
+      },
+      "timing": {
+        "measured_s": 0.22
+      }
+    },
+    {
+      "id": "e000174",
+      "t": 92.693,
+      "room": "main",
+      "type": "transcript.partial",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0037",
+        "start": 89.6,
+        "end": 92.6,
+        "text": "Right, so Omar rotated the staging credentials on his"
+      },
+      "timing": {
+        "measured_s": 0.092
+      }
+    },
+    {
+      "id": "e000175",
+      "t": 92.908,
+      "room": "main",
+      "type": "item.upsert",
+      "level": 5,
+      "source": "standup",
+      "data": {
+        "item": {
+          "id": "SU-U5",
+          "kind": "update",
+          "assistant": "standup",
+          "rev": 1,
+          "text": "Liam's remember-device option for the merchant dashboard login (PAY-421) is mostly done; one integration test keeps failing.",
+          "status": "doing",
+          "owner": "Liam Foster",
+          "due": "",
+          "detail": "Liam said the remember-device work for dashboard login is mostly done, but one integration test keeps failing and he is not sure why yet. He will keep working on it today. Matched PAY-421 by description. The board notes its integration tests run against staging auth.",
+          "certainty": "confirmed",
+          "evidence": [
+            "t0032",
+            "t0033",
+            "t0034"
+          ],
+          "refs": [
+            "PAY-421"
+          ]
+        },
+        "assistant": "standup",
+        "change": "created",
+        "note": "Liam's stand-up update"
+      },
+      "timing": {
+        "measured_s": 5.408
+      }
+    },
+    {
+      "id": "e000176",
+      "t": 92.908,
+      "room": "main",
+      "type": "summary.update",
+      "level": 5,
+      "source": "standup",
+      "data": {
+        "assistant": "standup",
+        "text": "Rosa opened the stand-up and said Mei (transcribed as \"Mays\") is out but left a chat update. Mei is still working on reconciliation alerting (PAY-429) and is waiting on the export format, which the board ties to PAY-418. Omar said yesterday he worked on payout webhook retries (likely PAY-412). The backoff worked locally, but on staging a load balancer timeout kills the request before the retry starts, and he spent most of the afternoon on it. Today he will continue the retries, likely aligning the staging config with prod. His CSV export for finance (PAY-418) is in review. Someone volunteered to review the PR today, and Rosa said this also unblocks Mei. The transcript is unclear on who: the segment is labeled Rosa, but Rosa then thanked Sarah. Liam said the remember-device login work (PAY-421) is mostly done. One integration test keeps failing for reasons he doesn't yet know, and he is still on it today."
+      },
+      "timing": {
+        "measured_s": 5.408
+      }
+    },
+    {
+      "id": "e000177",
+      "t": 93.742,
+      "room": "main",
+      "type": "transcript.partial",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0037",
+        "start": 89.6,
+        "end": 93.6,
+        "text": "Right, so Omar rotated the staging credentials on Tuesday, the"
+      },
+      "timing": {
+        "measured_s": 0.142
+      }
+    },
+    {
+      "id": "e000178",
+      "t": 94.73,
+      "room": "main",
+      "type": "transcript.partial",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0037",
+        "start": 89.6,
+        "end": 94.6,
+        "text": "Right. So Omar rotated the staging credentials on Tuesday. The old secrets got reversed."
+      },
+      "timing": {
+        "measured_s": 0.129
+      }
+    },
+    {
+      "id": "e000179",
+      "t": 95.746,
+      "room": "main",
+      "type": "transcript.partial",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0037",
+        "start": 89.6,
+        "end": 95.6,
+        "text": "Right, so Omar rotated the staging credentials on Tuesday, the old secrets got revoked, so I mean..."
+      },
+      "timing": {
+        "measured_s": 0.146
+      }
+    },
+    {
+      "id": "e000180",
+      "t": 96.769,
+      "room": "main",
+      "type": "transcript.partial",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0037",
+        "start": 89.6,
+        "end": 96.6,
+        "text": "Right, so Omar rotated the staging credentials on Tuesday, the old secrets got revoked, so I mean, I bet your test"
+      },
+      "timing": {
+        "measured_s": 0.168
+      }
+    },
+    {
+      "id": "e000181",
+      "t": 97.768,
+      "room": "main",
+      "type": "transcript.partial",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0037",
+        "start": 89.6,
+        "end": 97.6,
+        "text": "Right, so Omar rotated the staging credentials on Tuesday, the old secrets got revoked, so I mean, I bet your test accounts just need the new ones."
+      },
+      "timing": {
+        "measured_s": 0.168
+      }
+    },
+    {
+      "id": "e000182",
+      "t": 98.398,
+      "room": "main",
+      "type": "item.upsert",
+      "level": 4,
+      "source": "notes",
+      "data": {
+        "item": {
+          "id": "N-K4",
+          "kind": "key_point",
+          "assistant": "notes",
+          "rev": 1,
+          "text": "Liam's 'remember device' feature for dashboard login is mostly done, with one integration test still failing for an unknown reason.",
+          "owner": "Liam Foster",
+          "due": "today",
+          "detail": "He plans to keep working on the failing test today.",
+          "certainty": "confirmed",
+          "evidence": [
+            "t0032",
+            "t0033",
+            "t0034"
+          ]
+        },
+        "assistant": "notes",
+        "change": "created",
+        "note": "Liam's stand-up update"
+      },
+      "timing": {
+        "measured_s": 5.348
+      }
+    },
+    {
+      "id": "e000183",
+      "t": 98.398,
+      "room": "main",
+      "type": "item.upsert",
+      "level": 4,
+      "source": "notes",
+      "data": {
+        "item": {
+          "id": "N-Q1",
+          "kind": "question",
+          "assistant": "notes",
+          "rev": 1,
+          "text": "Is the failing integration test running against staging?",
+          "status": "open",
+          "owner": "",
+          "due": "",
+          "detail": "Rosa asked whether the test runs against staging (ASR may have garbled 'off'). Liam answered 'yeah, I think so', which is uncertain. The cause of the failure is still unknown.",
+          "certainty": "tentative",
+          "evidence": [
+            "t0035",
+            "t0036"
+          ]
+        },
+        "assistant": "notes",
+        "change": "created",
+        "note": "Liam's answer was hedged"
+      },
+      "timing": {
+        "measured_s": 5.348
+      }
+    },
+    {
+      "id": "e000184",
+      "t": 98.398,
+      "room": "main",
+      "type": "summary.update",
+      "level": 4,
+      "source": "notes",
+      "data": {
+        "assistant": "notes",
+        "text": "Rosa opened the Payments Squad stand-up and said Mays is out. Mays's chat update says she is still on reconciliation alerting, waiting on the export format, which Omar appears to own. Omar reported that backoff for payout webhook retries worked locally, but a long-untouched staging load balancer timeout kills requests before the retry kicks in. Today he'll continue with the retries, probably aligning staging config with prod. His CSV export for finance (418) PR is up; someone volunteered to review it today, most likely Sarah (the speaker label is ambiguous), and Rosa noted it unblocks another teammate. Liam said the 'remember device' feature for dashboard login is mostly done except for one failing integration test, which he'll keep investigating today. Rosa asked whether that test runs against staging, and Liam said he thinks so."
+      },
+      "timing": {
+        "measured_s": 5.348
+      }
+    },
+    {
+      "id": "e000185",
+      "t": 98.606,
+      "room": "main",
+      "type": "transcript.final",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0037",
+        "start": 89.6,
+        "end": 98.02,
+        "text": "Right, so Omar rotated the staging credentials on Tuesday, the old secrets got revoked, so I mean, I bet your test accounts just need the new ones."
+      },
+      "timing": {
+        "measured_s": 0.18
+      }
+    },
+    {
+      "id": "e000186",
+      "t": 98.606,
+      "room": "main",
+      "type": "speaker.assign",
+      "level": 3,
+      "source": "diarizer",
+      "data": {
+        "seg": "t0037",
+        "cluster": "Speaker 2",
+        "similarity": 0.916,
+        "identity": null,
+        "corrected": false,
+        "previous": null
+      },
+      "timing": {
+        "measured_s": 0.026
+      }
+    },
+    {
+      "id": "e000187",
+      "t": 99.589,
+      "room": "main",
+      "type": "transcript.partial",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0038",
+        "start": 98.42,
+        "end": 99.42,
+        "text": "That's probably..."
+      },
+      "timing": {
+        "measured_s": 0.088
+      }
+    },
+    {
+      "id": "e000188",
+      "t": 100.641,
+      "room": "main",
+      "type": "transcript.partial",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0038",
+        "start": 98.42,
+        "end": 100.42,
+        "text": "Oh yeah, yeah, that's probably on the"
+      },
+      "timing": {
+        "measured_s": 0.141
+      }
+    },
+    {
+      "id": "e000189",
+      "t": 101.486,
+      "room": "main",
+      "type": "transcript.final",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0038",
+        "start": 98.42,
+        "end": 100.94,
+        "text": "Oh yeah, yeah, that's probably on me."
+      },
+      "timing": {
+        "measured_s": 0.17
+      }
+    },
+    {
+      "id": "e000190",
+      "t": 101.486,
+      "room": "main",
+      "type": "speaker.assign",
+      "level": 3,
+      "source": "diarizer",
+      "data": {
+        "seg": "t0038",
+        "cluster": "Speaker 3",
+        "similarity": 0.727,
+        "identity": {
+          "participant": "omar",
+          "confidence": 0.929,
+          "margin": 0.377
+        },
+        "corrected": false,
+        "previous": null
+      },
+      "timing": {
+        "measured_s": 0.016
+      }
+    },
+    {
+      "id": "e000191",
+      "t": 102.364,
+      "room": "main",
+      "type": "transcript.final",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0039",
+        "start": 101.32,
+        "end": 101.84,
+        "text": "Sorry."
+      },
+      "timing": {
+        "measured_s": 0.157
+      }
+    },
+    {
+      "id": "e000192",
+      "t": 102.364,
+      "room": "main",
+      "type": "speaker.assign",
+      "level": 3,
+      "source": "diarizer",
+      "data": {
+        "seg": "t0039",
+        "cluster": "Speaker 3",
+        "similarity": 0.438,
+        "identity": {
+          "participant": "omar",
+          "confidence": 0.929,
+          "margin": 0.377
+        },
+        "corrected": false,
+        "previous": null
+      },
+      "timing": {
+        "measured_s": 0.006
+      }
+    },
+    {
+      "id": "e000193",
+      "t": 103.337,
+      "room": "main",
+      "type": "transcript.partial",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0040",
+        "start": 102.14,
+        "end": 103.14,
+        "text": "I'll send you the new ones."
+      },
+      "timing": {
+        "measured_s": 0.137
+      }
+    },
+    {
+      "id": "e000194",
+      "t": 104.426,
+      "room": "main",
+      "type": "transcript.partial",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0040",
+        "start": 102.14,
+        "end": 104.14,
+        "text": "I'll send you the new ones right after standby."
+      },
+      "timing": {
+        "measured_s": 0.226
+      }
+    },
+    {
+      "id": "e000195",
+      "t": 105.217,
+      "room": "main",
+      "type": "transcript.final",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0040",
+        "start": 102.14,
+        "end": 104.72,
+        "text": "I'll send you the new ones right after stand up, Liam."
+      },
+      "timing": {
+        "measured_s": 0.1
+      }
+    },
+    {
+      "id": "e000196",
+      "t": 105.217,
+      "room": "main",
+      "type": "speaker.assign",
+      "level": 3,
+      "source": "diarizer",
+      "data": {
+        "seg": "t0040",
+        "cluster": "Speaker 3",
+        "similarity": 0.85,
+        "identity": {
+          "participant": "omar",
+          "confidence": 0.928,
+          "margin": 0.379
+        },
+        "corrected": false,
+        "previous": null
+      },
+      "timing": {
+        "measured_s": 0.016
+      }
+    },
+    {
+      "id": "e000197",
+      "t": 106.321,
+      "room": "main",
+      "type": "transcript.partial",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0041",
+        "start": 105.16,
+        "end": 106.16,
+        "text": "Oh, okay, cool."
+      },
+      "timing": {
+        "measured_s": 0.12
+      }
+    },
+    {
+      "id": "e000198",
+      "t": 106.919,
+      "room": "main",
+      "type": "transcript.final",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0041",
+        "start": 105.16,
+        "end": 106.46,
+        "text": "Oh, okay, cool, thanks."
+      },
+      "timing": {
+        "measured_s": 0.103
+      }
+    },
+    {
+      "id": "e000199",
+      "t": 106.919,
+      "room": "main",
+      "type": "speaker.assign",
+      "level": 3,
+      "source": "diarizer",
+      "data": {
+        "seg": "t0041",
+        "cluster": "Speaker 4",
+        "similarity": 0.658,
+        "identity": {
+          "participant": "liam",
+          "confidence": 0.914,
+          "margin": 0.382
+        },
+        "corrected": false,
+        "previous": null
+      },
+      "timing": {
+        "measured_s": 0.016
+      }
+    },
+    {
+      "id": "e000200",
+      "t": 108.085,
+      "room": "main",
+      "type": "item.upsert",
+      "level": 5,
+      "source": "standup",
+      "data": {
+        "item": {
+          "id": "SU-U5",
+          "kind": "update",
+          "assistant": "standup",
+          "rev": 2,
+          "text": "Liam's remember-device option for the merchant dashboard login (PAY-421) is mostly done; one integration test keeps failing.",
+          "status": "doing",
+          "owner": "Liam Foster",
+          "due": "",
+          "detail": "Liam said the remember-device work is mostly done, but one integration test keeps failing and he is not sure why yet. He will keep working on it today. Matched PAY-421 by description. Rosa asked whether the test runs against staging, and Liam thought so. Rosa guessed the cause is the staging credential rotation (unconfirmed).",
+          "certainty": "confirmed",
+          "evidence": [
+            "t0032",
+            "t0033",
+            "t0034",
+            "t0035",
+            "t0036",
+            "t0037"
+          ],
+          "refs": [
+            "PAY-421"
+          ]
+        },
+        "assistant": "standup",
+        "change": "updated",
+        "note": "Added Rosa's staging question and credential hypothesis."
+      },
+      "timing": {
+        "measured_s": 8.568
+      }
+    },
+    {
+      "id": "e000201",
+      "t": 108.085,
+      "room": "main",
+      "type": "item.upsert",
+      "level": 5,
+      "source": "standup",
+      "data": {
+        "item": {
+          "id": "SU-X2",
+          "kind": "dependency",
+          "assistant": "standup",
+          "rev": 1,
+          "text": "Liam's PAY-421 test accounts may need the new staging credentials rotated under PAY-433.",
+          "status": "open",
+          "owner": "Liam Foster",
+          "due": "",
+          "detail": "Rosa speculated (\"I bet\") that the failing test is due to the Tuesday rotation, which revoked the old secrets. Liam did not confirm this and nobody has taken an action to update the test accounts. The board shows PAY-433 as done (Omar).",
+          "certainty": "tentative",
+          "evidence": [
+            "t0035",
+            "t0036",
+            "t0037"
+          ],
+          "refs": [
+            "PAY-421",
+            "PAY-433"
+          ]
+        },
+        "assistant": "standup",
+        "change": "created",
+        "note": "Likely cause of Liam's failing test, raised by Rosa as a guess."
+      },
+      "timing": {
+        "measured_s": 8.568
+      }
+    },
+    {
+      "id": "e000202",
+      "t": 108.085,
+      "room": "main",
+      "type": "summary.update",
+      "level": 5,
+      "source": "standup",
+      "data": {
+        "assistant": "standup",
+        "text": "Rosa opened the stand-up and said Mei (transcribed as \"Mays\") is out but left a chat update. Mei is still working on reconciliation alerting (PAY-429) and is waiting on the export format, which the board ties to PAY-418. Omar said yesterday he worked on payout webhook retries (likely PAY-412). The backoff worked locally, but on staging a load balancer timeout kills the request before the retry starts, and he spent most of the afternoon on it. Today he will continue the retries, likely aligning the staging config with prod. His CSV export for finance (PAY-418) is in review. Someone volunteered to review the PR today, and Rosa said this also unblocks Mei. The transcript is unclear on who: the segment is labeled Rosa, but Rosa then thanked Sarah. Liam said the remember-device login work (PAY-421) is mostly done, with one integration test still failing for reasons he doesn't yet know. Rosa guessed his staging test accounts need the new credentials from Tuesday's rotation (PAY-433). That is unconfirmed, and Liam is still on it today."
+      },
+      "timing": {
+        "measured_s": 8.568
+      }
+    },
+    {
+      "id": "e000203",
+      "t": 108.693,
+      "room": "main",
+      "type": "transcript.partial",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0042",
+        "start": 107.58,
+        "end": 108.58,
+        "text": "Take that offline, YouTube."
+      },
+      "timing": {
+        "measured_s": 0.093
+      }
+    },
+    {
+      "id": "e000204",
+      "t": 109.137,
+      "room": "main",
+      "type": "transcript.final",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0042",
+        "start": 107.58,
+        "end": 108.7,
+        "text": "Take that offline, you two."
+      },
+      "timing": {
+        "measured_s": 0.111
+      }
+    },
+    {
+      "id": "e000205",
+      "t": 109.137,
+      "room": "main",
+      "type": "speaker.assign",
+      "level": 3,
+      "source": "diarizer",
+      "data": {
+        "seg": "t0042",
+        "cluster": "Speaker 2",
+        "similarity": 0.608,
+        "identity": null,
+        "corrected": false,
+        "previous": null
+      },
+      "timing": {
+        "measured_s": 0.026
+      }
+    },
+    {
+      "id": "e000206",
+      "t": 109.801,
+      "room": "main",
+      "type": "transcript.final",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0043",
+        "start": 109.0,
+        "end": 109.34,
+        "text": "Sarah?"
+      },
+      "timing": {
+        "measured_s": 0.084
+      }
+    },
+    {
+      "id": "e000207",
+      "t": 109.801,
+      "room": "main",
+      "type": "speaker.assign",
+      "level": 3,
+      "source": "diarizer",
+      "data": {
+        "seg": "t0043",
+        "cluster": "Speaker 2",
+        "similarity": 0.613,
+        "identity": null,
+        "corrected": false,
+        "previous": null
+      },
+      "timing": {
+        "measured_s": 0.017
+      }
+    },
+    {
+      "id": "e000208",
+      "t": 110.398,
+      "room": "main",
+      "type": "transcript.final",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0044",
+        "start": 109.64,
+        "end": 109.96,
+        "text": "You?"
+      },
+      "timing": {
+        "measured_s": 0.081
+      }
+    },
+    {
+      "id": "e000209",
+      "t": 110.398,
+      "room": "main",
+      "type": "speaker.assign",
+      "level": 3,
+      "source": "diarizer",
+      "data": {
+        "seg": "t0044",
+        "cluster": "Speaker 2",
+        "similarity": 0.358,
+        "identity": null,
+        "corrected": false,
+        "previous": null
+      },
+      "timing": {
+        "measured_s": 0.016
+      }
+    },
+    {
+      "id": "e000210",
+      "t": 111.81,
+      "room": "main",
+      "type": "transcript.partial",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0045",
+        "start": 110.56,
+        "end": 111.56,
+        "text": "Yesterday was interviewed"
+      },
+      "timing": {
+        "measured_s": 0.209
+      }
+    },
+    {
+      "id": "e000211",
+      "t": 112.678,
+      "room": "main",
+      "type": "transcript.partial",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0045",
+        "start": 110.56,
+        "end": 112.56,
+        "text": "Yesterday was interviews and then planning"
+      },
+      "timing": {
+        "measured_s": 0.077
+      }
+    },
+    {
+      "id": "e000212",
+      "t": 113.773,
+      "room": "main",
+      "type": "transcript.partial",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0045",
+        "start": 110.56,
+        "end": 113.56,
+        "text": "Yesterday was interviews and then planning stuff, so not much time."
+      },
+      "timing": {
+        "measured_s": 0.172
+      }
+    },
+    {
+      "id": "e000213",
+      "t": 114.737,
+      "room": "main",
+      "type": "transcript.partial",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0045",
+        "start": 110.56,
+        "end": 114.56,
+        "text": "Yesterday was interviews and then planning stuff, so not much code, honestly."
+      },
+      "timing": {
+        "measured_s": 0.136
+      }
+    },
+    {
+      "id": "e000214",
+      "t": 115.733,
+      "room": "main",
+      "type": "transcript.partial",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0045",
+        "start": 110.56,
+        "end": 115.56,
+        "text": "Yesterday was interviews and then planning stuff, so not much code. Honestly, today I'm starting"
+      },
+      "timing": {
+        "measured_s": 0.132
+      }
+    },
+    {
+      "id": "e000215",
+      "t": 116.776,
+      "room": "main",
+      "type": "transcript.partial",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0045",
+        "start": 110.56,
+        "end": 116.56,
+        "text": "Yesterday was interviews and then planning stuff, so not much code. Honestly, today I'm starting the tokenization"
+      },
+      "timing": {
+        "measured_s": 0.175
+      }
+    },
+    {
+      "id": "e000216",
+      "t": 117.241,
+      "room": "main",
+      "type": "item.upsert",
+      "level": 4,
+      "source": "notes",
+      "data": {
+        "item": {
+          "id": "N-K5",
+          "kind": "key_point",
+          "assistant": "notes",
+          "rev": 1,
+          "text": "Liam's failing integration test is likely caused by revoked staging secrets after Omar rotated credentials on Tuesday.",
+          "owner": "Liam Foster",
+          "due": "",
+          "detail": "Rosa suspects (\"I bet\") Liam's test accounts just need the new credentials; Omar agreed it's probably on him. Not yet confirmed as the cause.",
+          "certainty": "tentative",
+          "evidence": [
+            "t0037",
+            "t0038",
+            "t0039"
+          ]
+        },
+        "assistant": "notes",
+        "change": "created",
+        "note": "Possible cause of failing test"
+      },
+      "timing": {
+        "measured_s": 5.927
+      }
+    },
+    {
+      "id": "e000217",
+      "t": 117.241,
+      "room": "main",
+      "type": "item.upsert",
+      "level": 4,
+      "source": "notes",
+      "data": {
+        "item": {
+          "id": "N-A2",
+          "kind": "action",
+          "assistant": "notes",
+          "rev": 1,
+          "text": "Send Liam the new staging credentials right after stand-up.",
+          "status": "assigned",
+          "owner": "Omar Haddad",
+          "due": "after stand-up",
+          "detail": "Omar volunteered; Liam acknowledged. Rosa asked them to take it offline.",
+          "certainty": "confirmed",
+          "evidence": [
+            "t0040",
+            "t0041",
+            "t0042"
+          ]
+        },
+        "assistant": "notes",
+        "change": "created",
+        "note": "Omar volunteered"
+      },
+      "timing": {
+        "measured_s": 5.927
+      }
+    },
+    {
+      "id": "e000218",
+      "t": 117.241,
+      "room": "main",
+      "type": "item.upsert",
+      "level": 4,
+      "source": "notes",
+      "data": {
+        "item": {
+          "id": "N-Q1",
+          "kind": "question",
+          "assistant": "notes",
+          "rev": 2,
+          "text": "Is the failing integration test running against staging?",
+          "status": "partially_answered",
+          "owner": "",
+          "due": "",
+          "detail": "Liam said 'I think so' (uncertain). Rosa then suggested the failure is likely due to staging credentials rotated Tuesday; cause not confirmed.",
+          "certainty": "tentative",
+          "evidence": [
+            "t0035",
+            "t0036",
+            "t0037"
+          ]
+        },
+        "assistant": "notes",
+        "change": "updated",
+        "note": "Related cause suggested"
+      },
+      "timing": {
+        "measured_s": 5.927
+      }
+    },
+    {
+      "id": "e000219",
+      "t": 117.241,
+      "room": "main",
+      "type": "summary.update",
+      "level": 4,
+      "source": "notes",
+      "data": {
+        "assistant": "notes",
+        "text": "Rosa opened the Payments Squad stand-up and said Mays is out. Mays's chat update says she is still on reconciliation alerting, waiting on the export format, which Omar appears to own. Omar reported that backoff for payout webhook retries worked locally, but a long-untouched staging load balancer timeout kills requests before the retry kicks in. Today he'll continue with the retries, probably aligning staging config with prod. His CSV export for finance (418) PR is up; most likely Sarah volunteered to review it today. Liam's 'remember device' feature is mostly done except one failing integration test; Rosa suspects it's due to staging credentials Omar rotated on Tuesday, and Omar will send Liam the new ones after stand-up. Rosa then moved on to Sarah for her update."
+      },
+      "timing": {
+        "measured_s": 5.927
+      }
+    },
+    {
+      "id": "e000220",
+      "t": 117.781,
+      "room": "main",
+      "type": "transcript.partial",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0045",
+        "start": 110.56,
+        "end": 117.56,
+        "text": "Yesterday was interviews and then planning stuff, so not much code. Honestly, today I'm starting the tokenization SDK upgrade,"
+      },
+      "timing": {
+        "measured_s": 0.18
+      }
+    },
+    {
+      "id": "e000221",
+      "t": 117.985,
+      "room": "main",
+      "type": "item.upsert",
+      "level": 5,
+      "source": "standup",
+      "data": {
+        "item": {
+          "id": "SU-A2",
+          "kind": "action",
+          "assistant": "standup",
+          "rev": 1,
+          "text": "Omar to send Liam the new staging credentials right after stand-up.",
+          "status": "assigned",
+          "owner": "Omar Haddad",
+          "due": "after stand-up",
+          "detail": "Omar said the failing test is probably on him and he'll send the new credentials. Rosa said to take it offline.",
+          "certainty": "confirmed",
+          "evidence": [
+            "t0038",
+            "t0040",
+            "t0041",
+            "t0042"
+          ],
+          "refs": [
+            "PAY-421",
+            "PAY-433"
+          ]
+        },
+        "assistant": "standup",
+        "change": "created",
+        "note": "Omar took the action; handled offline"
+      },
+      "timing": {
+        "measured_s": 6.294
+      }
+    },
+    {
+      "id": "e000222",
+      "t": 117.985,
+      "room": "main",
+      "type": "item.upsert",
+      "level": 5,
+      "source": "standup",
+      "data": {
+        "item": {
+          "id": "SU-X2",
+          "kind": "dependency",
+          "assistant": "standup",
+          "rev": 2,
+          "text": "Liam's PAY-421 test accounts need the new staging credentials from the PAY-433 rotation.",
+          "status": "open",
+          "owner": "Liam Foster",
+          "due": "after stand-up",
+          "detail": "Omar accepted that the rotation likely caused it and will send Liam the new credentials after stand-up; taken offline. Stays open until Liam has them and the test passes. Whether that fixes the test is unconfirmed.",
+          "certainty": "confirmed",
+          "evidence": [
+            "t0035",
+            "t0036",
+            "t0037",
+            "t0038",
+            "t0040",
+            "t0041",
+            "t0042"
+          ],
+          "refs": [
+            "PAY-421",
+            "PAY-433"
+          ]
+        },
+        "assistant": "standup",
+        "change": "updated",
+        "note": "Omar acknowledged and committed to resolve"
+      },
+      "timing": {
+        "measured_s": 6.294
+      }
+    },
+    {
+      "id": "e000223",
+      "t": 117.985,
+      "room": "main",
+      "type": "summary.update",
+      "level": 5,
+      "source": "standup",
+      "data": {
+        "assistant": "standup",
+        "text": "Rosa opened the stand-up and said Mei (transcribed as \"Mays\") is out but left a chat update. Mei is still working on reconciliation alerting (PAY-429) and is waiting on the export format, which the board ties to PAY-418. Omar said he worked on payout webhook retries (likely PAY-412) yesterday. The backoff worked locally, but staging's load balancer timeout kills requests before the retry starts. Today he will likely align the staging config with prod. His CSV export for finance (PAY-418) is in review and someone volunteered to review it today. That also unblocks Mei, but the transcript is unclear whether it was Rosa or Sarah. Liam's remember-device login work (PAY-421) is mostly done, with one integration test failing. Omar accepted that Tuesday's staging credential rotation (PAY-433) is probably the cause. He will send Liam the new credentials after stand-up, and Rosa asked them to take it offline. Rosa then moved on to Sarah."
+      },
+      "timing": {
+        "measured_s": 6.294
+      }
+    },
+    {
+      "id": "e000224",
+      "t": 118.769,
+      "room": "main",
+      "type": "transcript.partial",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0045",
+        "start": 110.56,
+        "end": 118.56,
+        "text": "Yesterday was interviews and then planning stuff, so not much code. Honestly, today I'm starting the tokenization SDK upgrade, the move to V5,"
+      },
+      "timing": {
+        "measured_s": 0.168
+      }
+    },
+    {
+      "id": "e000225",
+      "t": 119.772,
+      "room": "main",
+      "type": "transcript.partial",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0045",
+        "start": 110.56,
+        "end": 119.56,
+        "text": "Yesterday was interviews and then planning stuff, so not much code. Honestly, today I'm starting the tokenization SDK upgrade, the move to V5 plus Omar"
+      },
+      "timing": {
+        "measured_s": 0.171
+      }
+    },
+    {
+      "id": "e000226",
+      "t": 120.594,
+      "room": "main",
+      "type": "transcript.final",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0045",
+        "start": 110.56,
+        "end": 120.02,
+        "text": "Yesterday was interviews and then planning stuff, so not much code. Honestly, today I'm starting the tokenization SDK upgrade, the move to V5, plus Omar's review."
+      },
+      "timing": {
+        "measured_s": 0.177
+      }
+    },
+    {
+      "id": "e000227",
+      "t": 120.594,
+      "room": "main",
+      "type": "speaker.assign",
+      "level": 3,
+      "source": "diarizer",
+      "data": {
+        "seg": "t0045",
+        "cluster": "Speaker 2",
+        "similarity": 0.952,
+        "identity": {
+          "participant": "sarah",
+          "confidence": 0.909,
+          "margin": 0.1
+        },
+        "corrected": false,
+        "previous": null
+      },
+      "timing": {
+        "measured_s": 0.016
+      }
+    },
+    {
+      "id": "e000228",
+      "t": 121.679,
+      "room": "main",
+      "type": "transcript.partial",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0046",
+        "start": 120.54,
+        "end": 121.54,
+        "text": "Oh, also,"
+      },
+      "timing": {
+        "measured_s": 0.078
+      }
+    },
+    {
+      "id": "e000229",
+      "t": 122.728,
+      "room": "main",
+      "type": "transcript.partial",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0046",
+        "start": 120.54,
+        "end": 122.54,
+        "text": "Oh, also, sorry, quick one."
+      },
+      "timing": {
+        "measured_s": 0.128
+      }
+    },
+    {
+      "id": "e000230",
+      "t": 123.732,
+      "room": "main",
+      "type": "transcript.partial",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0046",
+        "start": 120.54,
+        "end": 123.54,
+        "text": "Oh, also, sorry, quick one. Someone should probably"
+      },
+      "timing": {
+        "measured_s": 0.132
+      }
+    },
+    {
+      "id": "e000231",
+      "t": 124.738,
+      "room": "main",
+      "type": "transcript.partial",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0046",
+        "start": 120.54,
+        "end": 124.54,
+        "text": "Oh, also, sorry, quick one. Someone should probably update the"
+      },
+      "timing": {
+        "measured_s": 0.138
+      }
+    },
+    {
+      "id": "e000232",
+      "t": 125.722,
+      "room": "main",
+      "type": "transcript.partial",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0046",
+        "start": 120.54,
+        "end": 125.54,
+        "text": "Oh, also, sorry, quick one. Someone should probably update the on-call runbook"
+      },
+      "timing": {
+        "measured_s": 0.121
+      }
+    },
+    {
+      "id": "e000233",
+      "t": 126.776,
+      "room": "main",
+      "type": "transcript.partial",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0046",
+        "start": 120.54,
+        "end": 126.54,
+        "text": "Oh, also, sorry, quick one. Someone should probably update the on-call runbook before the webhook"
+      },
+      "timing": {
+        "measured_s": 0.176
+      }
+    },
+    {
+      "id": "e000234",
+      "t": 127.76,
+      "room": "main",
+      "type": "transcript.partial",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0046",
+        "start": 120.54,
+        "end": 127.54,
+        "text": "Oh, also, sorry, quick one. Someone should probably update the on-call runbook before the webhook retries ship,"
+      },
+      "timing": {
+        "measured_s": 0.159
+      }
+    },
+    {
+      "id": "e000235",
+      "t": 127.932,
+      "room": "main",
+      "type": "transcript.final",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0046",
+        "start": 120.54,
+        "end": 127.4,
+        "text": "Oh, also, sorry, quick one. Someone should probably update the on-call runbook before the webhook retries ship."
+      },
+      "timing": {
+        "measured_s": 0.151
+      }
+    },
+    {
+      "id": "e000236",
+      "t": 127.932,
+      "room": "main",
+      "type": "speaker.assign",
+      "level": 3,
+      "source": "diarizer",
+      "data": {
+        "seg": "t0046",
+        "cluster": "Speaker 3",
+        "similarity": 0.923,
+        "identity": {
+          "participant": "omar",
+          "confidence": 0.933,
+          "margin": 0.379
+        },
+        "corrected": false,
+        "previous": null
+      },
+      "timing": {
+        "measured_s": 0.021
+      }
+    },
+    {
+      "id": "e000237",
+      "t": 128.958,
+      "room": "main",
+      "type": "transcript.partial",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0047",
+        "start": 127.82,
+        "end": 128.82,
+        "text": "Okay."
+      },
+      "timing": {
+        "measured_s": 0.058
+      }
+    },
+    {
+      "id": "e000238",
+      "t": 130.052,
+      "room": "main",
+      "type": "transcript.partial",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0047",
+        "start": 127.82,
+        "end": 129.82,
+        "text": "Because the alerts are going to look totally different."
+      },
+      "timing": {
+        "measured_s": 0.151
+      }
+    },
+    {
+      "id": "e000239",
+      "t": 130.363,
+      "room": "main",
+      "type": "transcript.final",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0047",
+        "start": 127.82,
+        "end": 129.84,
+        "text": "Because the alerts are going to look totally different."
+      },
+      "timing": {
+        "measured_s": 0.15
+      }
+    },
+    {
+      "id": "e000240",
+      "t": 130.363,
+      "room": "main",
+      "type": "speaker.assign",
+      "level": 3,
+      "source": "diarizer",
+      "data": {
+        "seg": "t0047",
+        "cluster": "Speaker 3",
+        "similarity": 0.79,
+        "identity": {
+          "participant": "omar",
+          "confidence": 0.931,
+          "margin": 0.379
+        },
+        "corrected": false,
+        "previous": null
+      },
+      "timing": {
+        "measured_s": 0.012
+      }
+    },
+    {
+      "id": "e000241",
+      "t": 131.892,
+      "room": "main",
+      "type": "transcript.partial",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0048",
+        "start": 130.72,
+        "end": 131.72,
+        "text": "Yeah, good point."
+      },
+      "timing": {
+        "measured_s": 0.092
+      }
+    },
+    {
+      "id": "e000242",
+      "t": 132.022,
+      "room": "main",
+      "type": "transcript.final",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0048",
+        "start": 130.72,
+        "end": 131.58,
+        "text": "Yeah, good point."
+      },
+      "timing": {
+        "measured_s": 0.105
+      }
+    },
+    {
+      "id": "e000243",
+      "t": 132.022,
+      "room": "main",
+      "type": "speaker.assign",
+      "level": 3,
+      "source": "diarizer",
+      "data": {
+        "seg": "t0048",
+        "cluster": "Speaker 2",
+        "similarity": 0.55,
+        "identity": {
+          "participant": "sarah",
+          "confidence": 0.909,
+          "margin": 0.1
+        },
+        "corrected": false,
+        "previous": null
+      },
+      "timing": {
+        "measured_s": 0.017
+      }
+    },
+    {
+      "id": "e000244",
+      "t": 133.283,
+      "room": "main",
+      "type": "transcript.partial",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0049",
+        "start": 132.16,
+        "end": 133.16,
+        "text": "Okay, one more thing."
+      },
+      "timing": {
+        "measured_s": 0.082
+      }
+    },
+    {
+      "id": "e000245",
+      "t": 133.599,
+      "room": "main",
+      "type": "transcript.final",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0049",
+        "start": 132.16,
+        "end": 133.18,
+        "text": "Okay, one more thing."
+      },
+      "timing": {
+        "measured_s": 0.083
+      }
+    },
+    {
+      "id": "e000246",
+      "t": 133.599,
+      "room": "main",
+      "type": "speaker.assign",
+      "level": 3,
+      "source": "diarizer",
+      "data": {
+        "seg": "t0049",
+        "cluster": "Speaker 2",
+        "similarity": 0.674,
+        "identity": {
+          "participant": "sarah",
+          "confidence": 0.909,
+          "margin": 0.1
+        },
+        "corrected": false,
+        "previous": null
+      },
+      "timing": {
+        "measured_s": 0.016
+      }
+    },
+    {
+      "id": "e000247",
+      "t": 134.719,
+      "room": "main",
+      "type": "transcript.partial",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0050",
+        "start": 133.6,
+        "end": 134.6,
+        "text": "The flaky rounding test."
+      },
+      "timing": {
+        "measured_s": 0.119
+      }
+    },
+    {
+      "id": "e000248",
+      "t": 135.719,
+      "room": "main",
+      "type": "transcript.partial",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0050",
+        "start": 133.6,
+        "end": 135.6,
+        "text": "The flaky rounding test, the refund,"
+      },
+      "timing": {
+        "measured_s": 0.118
+      }
+    },
+    {
+      "id": "e000249",
+      "t": 136.828,
+      "room": "main",
+      "type": "transcript.partial",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0050",
+        "start": 133.6,
+        "end": 136.6,
+        "text": "The flaky rounding test, the refund one, it failed"
+      },
+      "timing": {
+        "measured_s": 0.227
+      }
+    },
+    {
+      "id": "e000250",
+      "t": 137.712,
+      "room": "main",
+      "type": "transcript.partial",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0050",
+        "start": 133.6,
+        "end": 137.6,
+        "text": "The flaky rounding test, the refund one, it failed CI twice yesterday."
+      },
+      "timing": {
+        "measured_s": 0.111
+      }
+    },
+    {
+      "id": "e000251",
+      "t": 137.823,
+      "room": "main",
+      "type": "item.upsert",
+      "level": 4,
+      "source": "notes",
+      "data": {
+        "item": {
+          "id": "N-K6",
+          "kind": "key_point",
+          "assistant": "notes",
+          "rev": 1,
+          "text": "Sarah's plan today: start the tokenization SDK upgrade to V5, plus review Omar's PR.",
+          "owner": "Sarah Whitlock",
+          "due": "today",
+          "detail": "Yesterday she had interviews and planning, so little code.",
+          "certainty": "confirmed",
+          "evidence": [
+            "t0045"
+          ]
+        },
+        "assistant": "notes",
+        "change": "created",
+        "note": "Sarah's stand-up update"
+      },
+      "timing": {
+        "measured_s": 5.566
+      }
+    },
+    {
+      "id": "e000252",
+      "t": 137.823,
+      "room": "main",
+      "type": "item.upsert",
+      "level": 4,
+      "source": "notes",
+      "data": {
+        "item": {
+          "id": "N-A3",
+          "kind": "action",
+          "assistant": "notes",
+          "rev": 1,
+          "text": "Update the on-call runbook before the webhook retries ship.",
+          "status": "unassigned",
+          "owner": "",
+          "due": "before webhook retries ship",
+          "detail": "Omar raised it because alerts will look totally different. Sarah said 'good point' but nobody volunteered or was asked.",
+          "certainty": "confirmed",
+          "evidence": [
+            "t0046",
+            "t0047",
+            "t0048"
+          ]
+        },
+        "assistant": "notes",
+        "change": "created",
+        "note": "Task mentioned with no owner"
+      },
+      "timing": {
+        "measured_s": 5.566
+      }
+    },
+    {
+      "id": "e000253",
+      "t": 137.823,
+      "room": "main",
+      "type": "summary.update",
+      "level": 4,
+      "source": "notes",
+      "data": {
+        "assistant": "notes",
+        "text": "Rosa opened the Payments Squad stand-up and said Mays is out. Mays's chat update says she is still on reconciliation alerting, waiting on the export format, which Omar appears to own. Omar reported that backoff for payout webhook retries worked locally, but a long-untouched staging load balancer timeout kills requests before the retry kicks in. Today he'll continue with the retries, probably aligning staging config with prod. His CSV export for finance (418) PR is up; Sarah most likely volunteered to review it today. Liam's 'remember device' feature is mostly done except one failing integration test; Rosa suspects it's due to staging credentials Omar rotated on Tuesday, and Omar will send Liam the new ones after stand-up. Sarah will start the tokenization SDK V5 upgrade and review Omar's PR. Omar noted the on-call runbook should be updated before the webhook retries ship because alerts will change. Sarah agreed it's a good point, but no owner has been assigned."
+      },
+      "timing": {
+        "measured_s": 5.566
+      }
+    },
+    {
+      "id": "e000254",
+      "t": 138.323,
+      "room": "main",
+      "type": "transcript.final",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0050",
+        "start": 133.6,
+        "end": 137.84,
+        "text": "The flaky rounding test, the refund one, it failed CI twice yesterday."
+      },
+      "timing": {
+        "measured_s": 0.106
+      }
+    },
+    {
+      "id": "e000255",
+      "t": 138.323,
+      "room": "main",
+      "type": "speaker.assign",
+      "level": 3,
+      "source": "diarizer",
+      "data": {
+        "seg": "t0050",
+        "cluster": "Speaker 2",
+        "similarity": 0.877,
+        "identity": null,
+        "corrected": false,
+        "previous": null
+      },
+      "timing": {
+        "measured_s": 0.016
+      }
+    },
+    {
+      "id": "e000256",
+      "t": 139.402,
+      "room": "main",
+      "type": "transcript.partial",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0051",
+        "start": 138.26,
+        "end": 139.26,
+        "text": "Can anyone grab it?"
+      },
+      "timing": {
+        "measured_s": 0.101
+      }
+    },
+    {
+      "id": "e000257",
+      "t": 139.617,
+      "room": "main",
+      "type": "item.upsert",
+      "level": 5,
+      "source": "standup",
+      "data": {
+        "item": {
+          "id": "SU-U6",
+          "kind": "update",
+          "assistant": "standup",
+          "rev": 1,
+          "text": "Sarah spent yesterday on interviews and planning, with little code written.",
+          "status": "done",
+          "owner": "Sarah Whitlock",
+          "due": "",
+          "detail": "No ticket named.",
+          "certainty": "confirmed",
+          "evidence": [
+            "t0045"
+          ]
+        },
+        "assistant": "standup",
+        "change": "created",
+        "note": "Sarah's yesterday update"
+      },
+      "timing": {
+        "measured_s": 9.018
+      }
+    },
+    {
+      "id": "e000258",
+      "t": 139.617,
+      "room": "main",
+      "type": "item.upsert",
+      "level": 5,
+      "source": "standup",
+      "data": {
+        "item": {
+          "id": "SU-U7",
+          "kind": "update",
+          "assistant": "standup",
+          "rev": 1,
+          "text": "Sarah is starting the card-tokenization SDK upgrade to v5 today (PAY-425).",
+          "status": "doing",
+          "owner": "Sarah Whitlock",
+          "due": "today",
+          "detail": "Sarah said 'tokenization SDK upgrade, the move to V5'. Matched PAY-425 by description, not by key.",
+          "certainty": "confirmed",
+          "evidence": [
+            "t0045"
+          ],
+          "refs": [
+            "PAY-425"
+          ]
+        },
+        "assistant": "standup",
+        "change": "created",
+        "note": "Sarah's today update"
+      },
+      "timing": {
+        "measured_s": 9.018
+      }
+    },
+    {
+      "id": "e000259",
+      "t": 139.617,
+      "room": "main",
+      "type": "item.upsert",
+      "level": 5,
+      "source": "standup",
+      "data": {
+        "item": {
+          "id": "SU-U8",
+          "kind": "update",
+          "assistant": "standup",
+          "rev": 1,
+          "text": "Sarah will also review Omar's PR today.",
+          "status": "next",
+          "owner": "Sarah Whitlock",
+          "due": "today",
+          "detail": "Sarah said 'plus Omar's review'. This is the PAY-418 CSV export PR.",
+          "certainty": "confirmed",
+          "evidence": [
+            "t0045"
+          ],
+          "refs": [
+            "PAY-418"
+          ]
+        },
+        "assistant": "standup",
+        "change": "created",
+        "note": "Sarah's today update"
+      },
+      "timing": {
+        "measured_s": 9.018
+      }
+    },
+    {
+      "id": "e000260",
+      "t": 139.617,
+      "room": "main",
+      "type": "item.upsert",
+      "level": 5,
+      "source": "standup",
+      "data": {
+        "item": {
+          "id": "SU-A1",
+          "kind": "action",
+          "assistant": "standup",
+          "rev": 3,
+          "text": "Sarah to review Omar's PR for the CSV export (PAY-418) today.",
+          "status": "assigned",
+          "owner": "Sarah Whitlock",
+          "due": "today",
+          "detail": "Sarah confirmed in her own update that she will do Omar's review today. The earlier Rosa label on t0027 was likely a diarization error. The review also unblocks Mei.",
+          "certainty": "confirmed",
+          "evidence": [
+            "t0020",
+            "t0021",
+            "t0026",
+            "t0027",
+            "t0028",
+            "t0030",
+            "t0045"
+          ],
+          "refs": [
+            "PAY-418"
+          ]
+        },
+        "assistant": "standup",
+        "change": "updated",
+        "note": "Sarah confirmed ownership"
+      },
+      "timing": {
+        "measured_s": 9.018
+      }
+    },
+    {
+      "id": "e000261",
+      "t": 139.617,
+      "room": "main",
+      "type": "item.upsert",
+      "level": 5,
+      "source": "standup",
+      "data": {
+        "item": {
+          "id": "SU-A3",
+          "kind": "action",
+          "assistant": "standup",
+          "rev": 1,
+          "text": "Update the on-call runbook before the webhook retries ship (PAY-436).",
+          "status": "unassigned",
+          "owner": "",
+          "due": "",
+          "detail": "Omar said someone should do it because the alerts will look very different. Nobody took it in these segments. Matched PAY-436 by description. The board lists it as unassigned and says it should land before PAY-412 ships.",
+          "certainty": "confirmed",
+          "evidence": [
+            "t0046",
+            "t0047"
+          ],
+          "refs": [
+            "PAY-412",
+            "PAY-436"
+          ]
+        },
+        "assistant": "standup",
+        "change": "created",
+        "note": "Omar raised the runbook follow-up and nobody took it"
+      },
+      "timing": {
+        "measured_s": 9.018
+      }
+    },
+    {
+      "id": "e000262",
+      "t": 139.617,
+      "room": "main",
+      "type": "summary.update",
+      "level": 5,
+      "source": "standup",
+      "data": {
+        "assistant": "standup",
+        "text": "Rosa opened the stand-up. Mei is out but left a chat update: she is still on reconciliation alerting (PAY-429) and is waiting on the PAY-418 export format. Omar's payout webhook retries (likely PAY-412) work locally, but staging's load balancer timeout kills requests before the retry starts. Today he will likely align the staging config with prod. His CSV export (PAY-418) is in review, and Sarah confirmed she will review it today, which also unblocks Mei. Liam's remember-device login work (PAY-421) is mostly done, with one failing integration test that is probably caused by Tuesday's staging credential rotation (PAY-433). Omar will send Liam the new credentials after stand-up, and they will handle it offline. Sarah spent yesterday on interviews and planning, and today she starts the SDK v5 upgrade (PAY-425). Omar also raised that the on-call runbook (PAY-436) should be updated before the webhook retries ship, and nobody has taken it yet."
+      },
+      "timing": {
+        "measured_s": 9.018
+      }
+    },
+    {
+      "id": "e000263",
+      "t": 139.81,
+      "room": "main",
+      "type": "transcript.final",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0051",
+        "start": 138.26,
+        "end": 139.32,
+        "text": "Can anyone grab it?"
+      },
+      "timing": {
+        "measured_s": 0.102
+      }
+    },
+    {
+      "id": "e000264",
+      "t": 139.81,
+      "room": "main",
+      "type": "speaker.assign",
+      "level": 3,
+      "source": "diarizer",
+      "data": {
+        "seg": "t0051",
+        "cluster": "Speaker 2",
+        "similarity": 0.627,
+        "identity": null,
+        "corrected": false,
+        "previous": null
+      },
+      "timing": {
+        "measured_s": 0.007
+      }
+    },
+    {
+      "id": "e000265",
+      "t": 141.951,
+      "room": "main",
+      "type": "transcript.partial",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0052",
+        "start": 140.7,
+        "end": 141.7,
+        "text": "I could"
+      },
+      "timing": {
+        "measured_s": 0.25
+      }
+    },
+    {
+      "id": "e000266",
+      "t": 142.787,
+      "room": "main",
+      "type": "transcript.partial",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0052",
+        "start": 140.7,
+        "end": 142.7,
+        "text": "I could maybe look at it after the"
+      },
+      "timing": {
+        "measured_s": 0.087
+      }
+    },
+    {
+      "id": "e000267",
+      "t": 143.825,
+      "room": "main",
+      "type": "transcript.partial",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0052",
+        "start": 140.7,
+        "end": 143.7,
+        "text": "I could maybe look at it after the login thing."
+      },
+      "timing": {
+        "measured_s": 0.125
+      }
+    },
+    {
+      "id": "e000268",
+      "t": 144.455,
+      "room": "main",
+      "type": "transcript.final",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0052",
+        "start": 140.7,
+        "end": 144.0,
+        "text": "I could maybe look at it after the login thing. I mean..."
+      },
+      "timing": {
+        "measured_s": 0.138
+      }
+    },
+    {
+      "id": "e000269",
+      "t": 144.455,
+      "room": "main",
+      "type": "speaker.assign",
+      "level": 3,
+      "source": "diarizer",
+      "data": {
+        "seg": "t0052",
+        "cluster": "Speaker 4",
+        "similarity": 0.835,
+        "identity": {
+          "participant": "liam",
+          "confidence": 0.909,
+          "margin": 0.387
+        },
+        "corrected": false,
+        "previous": null
+      },
+      "timing": {
+        "measured_s": 0.016
+      }
+    },
+    {
+      "id": "e000270",
+      "t": 145.86,
+      "room": "main",
+      "type": "transcript.partial",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0053",
+        "start": 144.66,
+        "end": 145.66,
+        "text": "Okay, cool."
+      },
+      "timing": {
+        "measured_s": 0.159
+      }
+    },
+    {
+      "id": "e000271",
+      "t": 146.262,
+      "room": "main",
+      "type": "transcript.final",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0053",
+        "start": 144.66,
+        "end": 145.72,
+        "text": "Okay, cool, right?"
+      },
+      "timing": {
+        "measured_s": 0.154
+      }
+    },
+    {
+      "id": "e000272",
+      "t": 146.262,
+      "room": "main",
+      "type": "speaker.assign",
+      "level": 3,
+      "source": "diarizer",
+      "data": {
+        "seg": "t0053",
+        "cluster": "Speaker 2",
+        "similarity": 0.615,
+        "identity": null,
+        "corrected": false,
+        "previous": null
+      },
+      "timing": {
+        "measured_s": 0.007
+      }
+    },
+    {
+      "id": "e000273",
+      "t": 147.235,
+      "room": "main",
+      "type": "transcript.partial",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0054",
+        "start": 146.06,
+        "end": 147.06,
+        "text": "That's us."
+      },
+      "timing": {
+        "measured_s": 0.134
+      }
+    },
+    {
+      "id": "e000274",
+      "t": 147.667,
+      "room": "main",
+      "type": "transcript.final",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0054",
+        "start": 146.06,
+        "end": 147.18,
+        "text": "That's us. Reminder."
+      },
+      "timing": {
+        "measured_s": 0.154
+      }
+    },
+    {
+      "id": "e000275",
+      "t": 147.667,
+      "room": "main",
+      "type": "speaker.assign",
+      "level": 3,
+      "source": "diarizer",
+      "data": {
+        "seg": "t0054",
+        "cluster": "Speaker 2",
+        "similarity": 0.669,
+        "identity": null,
+        "corrected": false,
+        "previous": null
+      },
+      "timing": {
+        "measured_s": 0.013
+      }
+    },
+    {
+      "id": "e000276",
+      "t": 148.753,
+      "room": "main",
+      "type": "transcript.partial",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0055",
+        "start": 147.58,
+        "end": 148.58,
+        "text": "Print reviews at 11."
+      },
+      "timing": {
+        "measured_s": 0.152
+      }
+    },
+    {
+      "id": "e000277",
+      "t": 149.815,
+      "room": "main",
+      "type": "transcript.partial",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0055",
+        "start": 147.58,
+        "end": 149.58,
+        "text": "Print reviews at 11. See you all there."
+      },
+      "timing": {
+        "measured_s": 0.215
+      }
+    },
+    {
+      "id": "e000278",
+      "t": 150.162,
+      "room": "main",
+      "type": "item.upsert",
+      "level": 5,
+      "source": "standup",
+      "data": {
+        "item": {
+          "id": "SU-A4",
+          "kind": "action",
+          "assistant": "standup",
+          "rev": 1,
+          "text": "Someone to pick up the flaky refund partial-amount rounding test (PAY-431).",
+          "status": "unassigned",
+          "owner": "",
+          "due": "",
+          "detail": "Speaker 2 (unlabeled) said it failed CI twice yesterday and asked if anyone could grab it. Nobody had volunteered in these segments. Matched PAY-431 by description; the board lists it as unassigned.",
+          "certainty": "confirmed",
+          "evidence": [
+            "t0050",
+            "t0051"
+          ],
+          "refs": [
+            "PAY-431"
+          ]
+        },
+        "assistant": "standup",
+        "change": "created",
+        "note": "New ask for an owner, no taker yet"
+      },
+      "timing": {
+        "measured_s": 7.541
+      }
+    },
+    {
+      "id": "e000279",
+      "t": 150.162,
+      "room": "main",
+      "type": "item.upsert",
+      "level": 5,
+      "source": "standup",
+      "data": {
+        "item": {
+          "id": "SU-A3",
+          "kind": "action",
+          "assistant": "standup",
+          "rev": 2,
+          "text": "Update the on-call runbook before the webhook retries ship (PAY-436).",
+          "status": "unassigned",
+          "owner": "",
+          "due": "",
+          "detail": "Omar said someone should do it because the alerts will look very different. Sarah agreed it was a good point (t0048) but did not take it. Nobody has been assigned. Matched PAY-436 by description. The board lists it as unassigned and says it should land before PAY-412 ships.",
+          "certainty": "confirmed",
+          "evidence": [
+            "t0046",
+            "t0047",
+            "t0048"
+          ],
+          "refs": [
+            "PAY-412",
+            "PAY-436"
+          ]
+        },
+        "assistant": "standup",
+        "change": "updated",
+        "note": "Sarah acknowledged but did not take it"
+      },
+      "timing": {
+        "measured_s": 7.541
+      }
+    },
+    {
+      "id": "e000280",
+      "t": 150.162,
+      "room": "main",
+      "type": "summary.update",
+      "level": 5,
+      "source": "standup",
+      "data": {
+        "assistant": "standup",
+        "text": "Rosa opened the stand-up. Mei is out but left a chat update: she is still on reconciliation alerting (PAY-429) and is waiting on the PAY-418 export format. Omar's payout webhook retries (likely PAY-412) work locally, but staging's load balancer timeout kills requests before the retry starts. Today he will likely align the staging config with prod. His CSV export (PAY-418) is in review, and Sarah will review it today, which also unblocks Mei. Liam's remember-device login work (PAY-421) is mostly done, with one failing integration test that is probably caused by Tuesday's staging credential rotation (PAY-433). Omar will send Liam the new credentials after stand-up, offline. Sarah spent yesterday on interviews and planning and starts the SDK v5 upgrade (PAY-425) today. Two items still have no owner: the on-call runbook update (PAY-436), which Sarah agreed was needed, and the flaky refund rounding test (PAY-431), which failed CI twice yesterday."
+      },
+      "timing": {
+        "measured_s": 7.541
+      }
+    },
+    {
+      "id": "e000281",
+      "t": 150.716,
+      "room": "main",
+      "type": "transcript.partial",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0055",
+        "start": 147.58,
+        "end": 150.58,
+        "text": "Print reviews at 11. See you all there. Thanks, everyone."
+      },
+      "timing": {
+        "measured_s": 0.116
+      }
+    },
+    {
+      "id": "e000282",
+      "t": 150.918,
+      "room": "main",
+      "type": "transcript.final",
+      "level": 2,
+      "source": "asr",
+      "data": {
+        "seg": "t0055",
+        "start": 147.58,
+        "end": 150.5,
+        "text": "Print reviews at 11. See you all there. Thanks, everyone."
+      },
+      "timing": {
+        "measured_s": 0.1
+      }
+    },
+    {
+      "id": "e000283",
+      "t": 150.918,
+      "room": "main",
+      "type": "speaker.assign",
+      "level": 3,
+      "source": "diarizer",
+      "data": {
+        "seg": "t0055",
+        "cluster": "Speaker 2",
+        "similarity": 0.818,
+        "identity": null,
+        "corrected": false,
+        "previous": null
+      },
+      "timing": {
+        "measured_s": 0.018
+      }
+    },
+    {
+      "id": "e000284",
+      "t": 155.225,
+      "room": "main",
+      "type": "item.upsert",
+      "level": 4,
+      "source": "notes",
+      "data": {
+        "item": {
+          "id": "N-A4",
+          "kind": "action",
+          "assistant": "notes",
+          "rev": 1,
+          "text": "Investigate the flaky refund rounding test that failed CI twice yesterday.",
+          "status": "suggested",
+          "owner": "Liam Foster",
+          "due": "after the login work",
+          "detail": "Sarah asked if anyone could grab it; Liam said 'I could maybe look at it after the login thing', a hedged, non-firm offer, so not clearly assigned.",
+          "certainty": "tentative",
+          "evidence": [
+            "t0050",
+            "t0051",
+            "t0052"
+          ]
+        },
+        "assistant": "notes",
+        "change": "created",
+        "note": "New action from Sarah's request; Liam tentatively offered"
+      },
+      "timing": {
+        "measured_s": 4.788
+      }
+    },
+    {
+      "id": "e000285",
+      "t": 155.225,
+      "room": "main",
+      "type": "summary.update",
+      "level": 4,
+      "source": "notes",
+      "data": {
+        "assistant": "notes",
+        "text": "Rosa opened the Payments Squad stand-up and said Mays is out. Mays's chat update says she is still on reconciliation alerting, waiting on the export format, which Omar appears to own. Omar reported that backoff for payout webhook retries worked locally, but a long-untouched staging load balancer timeout kills requests before the retry kicks in. Today he'll continue with the retries, probably aligning staging config with prod. His CSV export for finance (418) PR is up; Sarah most likely volunteered to review it today. Liam's 'remember device' feature is mostly done except one failing integration test; Rosa suspects it's due to staging credentials Omar rotated on Tuesday, and Omar will send Liam the new ones after stand-up. Sarah will start the tokenization SDK V5 upgrade and review Omar's PR. Omar noted the on-call runbook should be updated before the webhook retries ship, but no owner has been assigned. Sarah raised the flaky refund rounding test, which failed CI twice yesterday, and Liam hedged that he might look at it after the login work."
+      },
+      "timing": {
+        "measured_s": 4.788
+      }
+    },
+    {
+      "id": "e000286",
+      "t": 161.246,
+      "room": "main",
+      "type": "item.upsert",
+      "level": 4,
+      "source": "notes",
+      "data": {
+        "item": {
+          "id": "N-K7",
+          "kind": "key_point",
+          "assistant": "notes",
+          "rev": 1,
+          "text": "A review session (heard as \"Print reviews\", likely \"PR reviews\") is scheduled at 11 after stand-up.",
+          "owner": "Rosa Delgado",
+          "due": "11:00",
+          "detail": "Closing remark; \"Print reviews\" is probably an ASR error for \"PR reviews\". Speaker 2 is likely Sarah per voice match earlier, so the speaker is uncertain.",
+          "certainty": "tentative",
+          "evidence": [
+            "t0055"
+          ]
+        },
+        "assistant": "notes",
+        "change": "created",
+        "note": "Closing announcement at end of meeting"
+      },
+      "timing": {
+        "measured_s": 6.019
+      }
+    },
+    {
+      "id": "e000287",
+      "t": 161.246,
+      "room": "main",
+      "type": "summary.update",
+      "level": 4,
+      "source": "notes",
+      "data": {
+        "assistant": "notes",
+        "text": "Rosa opened the Payments Squad stand-up and said Mays is out. Mays's chat update says she is still on reconciliation alerting, waiting on the export format, which Omar appears to own. Omar reported that backoff for payout webhook retries worked locally, but a staging load balancer timeout kills requests before the retry kicks in. He plans to keep working on it, probably aligning staging config with prod. His CSV export PR (418) is up and Sarah most likely volunteered to review it today. Liam's 'remember device' feature is mostly done except one failing integration test, probably due to staging credentials Omar rotated Tuesday, and Omar will send him the new ones after stand-up. Sarah will start the tokenization SDK V5 upgrade. No owner was assigned for updating the on-call runbook before webhook retries ship. Liam only hedged on looking at the flaky refund rounding test after the login work. The meeting closed with a reminder of a review session at 11, heard as 'Print reviews' and probably 'PR reviews'."
+      },
+      "timing": {
+        "measured_s": 6.019
+      }
+    },
+    {
+      "id": "e000288",
+      "t": 167.207,
+      "room": "main",
+      "type": "item.upsert",
+      "level": 5,
+      "source": "standup",
+      "data": {
+        "item": {
+          "id": "SU-A4",
+          "kind": "action",
+          "assistant": "standup",
+          "rev": 2,
+          "text": "Liam may pick up the flaky refund partial-amount rounding test (PAY-431) after the login work.",
+          "status": "suggested",
+          "owner": "Liam Foster",
+          "due": "",
+          "detail": "Speaker 2 asked if anyone could grab it after it failed CI twice yesterday. Liam said he 'could maybe look at it after the login thing', which is a hedged offer, not a firm commitment. The board still lists PAY-431 as unassigned. Matched PAY-431 by description.",
+          "certainty": "tentative",
+          "evidence": [
+            "t0050",
+            "t0051",
+            "t0052",
+            "t0053"
+          ],
+          "refs": [
+            "PAY-431"
+          ]
+        },
+        "assistant": "standup",
+        "change": "updated",
+        "note": "Liam tentatively offered; not a firm assignment"
+      },
+      "timing": {
+        "measured_s": 5.96
+      }
+    },
+    {
+      "id": "e000289",
+      "t": 167.207,
+      "room": "main",
+      "type": "summary.update",
+      "level": 5,
+      "source": "standup",
+      "data": {
+        "assistant": "standup",
+        "text": "Rosa opened the stand-up. Mei is out but left a chat update: she is still on reconciliation alerting (PAY-429) and is waiting on the PAY-418 export format. Omar's payout webhook retries (likely PAY-412) work locally, but staging's load balancer timeout kills requests before the retry starts. Today he will likely align the staging config with prod. His CSV export (PAY-418) is in review, and Sarah will review it today, which also unblocks Mei. Liam's remember-device login work (PAY-421) is mostly done, with one failing integration test that is probably caused by Tuesday's staging credential rotation (PAY-433). Omar will send Liam the new credentials after stand-up, offline. Sarah spent yesterday on interviews and planning and starts the SDK v5 upgrade (PAY-425) today. The on-call runbook update (PAY-436) still has no owner, even though Sarah agreed it was needed. For the flaky refund rounding test (PAY-431), Liam said he could maybe look at it after the login work, but that is not a firm commitment."
+      },
+      "timing": {
+        "measured_s": 5.96
+      }
+    }
+  ],
+  "markers": [
+    {
+      "t": 21.494,
+      "kind": "insight",
+      "label": "Mei's reconciliation alerting is waiting on the export format before it can be finished.",
+      "ref": "SU-X1",
+      "room": "main",
+      "level": 5,
+      "event": "e000034"
+    },
+    {
+      "t": 45.585,
+      "kind": "insight",
+      "label": "Staging timeouts differ from local/prod because of an untouched load balancer timeout, affecting webhook retries (PAY-412).",
+      "ref": "SU-B1",
+      "room": "main",
+      "level": 5,
+      "event": "e000082"
+    },
+    {
+      "t": 62.587,
+      "kind": "action",
+      "label": "Review Omar's PR for the CSV export for finance (418).",
+      "ref": "N-A1",
+      "room": "main",
+      "level": 4,
+      "event": "e000116"
+    },
+    {
+      "t": 68.866,
+      "kind": "action",
+      "label": "Someone needs to review Omar's PR for the CSV export (PAY-418).",
+      "ref": "SU-A1",
+      "room": "main",
+      "level": 5,
+      "event": "e000130"
+    },
+    {
+      "t": 98.398,
+      "kind": "question",
+      "label": "Is the failing integration test running against staging?",
+      "ref": "N-Q1",
+      "room": "main",
+      "level": 4,
+      "event": "e000183"
+    },
+    {
+      "t": 108.085,
+      "kind": "insight",
+      "label": "Liam's PAY-421 test accounts may need the new staging credentials rotated under PAY-433.",
+      "ref": "SU-X2",
+      "room": "main",
+      "level": 5,
+      "event": "e000201"
+    },
+    {
+      "t": 117.241,
+      "kind": "action",
+      "label": "Send Liam the new staging credentials right after stand-up.",
+      "ref": "N-A2",
+      "room": "main",
+      "level": 4,
+      "event": "e000217"
+    },
+    {
+      "t": 117.985,
+      "kind": "action",
+      "label": "Omar to send Liam the new staging credentials right after stand-up.",
+      "ref": "SU-A2",
+      "room": "main",
+      "level": 5,
+      "event": "e000221"
+    },
+    {
+      "t": 137.823,
+      "kind": "action",
+      "label": "Update the on-call runbook before the webhook retries ship.",
+      "ref": "N-A3",
+      "room": "main",
+      "level": 4,
+      "event": "e000252"
+    },
+    {
+      "t": 139.617,
+      "kind": "action",
+      "label": "Update the on-call runbook before the webhook retries ship (PAY-436).",
+      "ref": "SU-A3",
+      "room": "main",
+      "level": 5,
+      "event": "e000261"
+    },
+    {
+      "t": 150.162,
+      "kind": "action",
+      "label": "Someone to pick up the flaky refund partial-amount rounding test (PAY-431).",
+      "ref": "SU-A4",
+      "room": "main",
+      "level": 5,
+      "event": "e000278"
+    }
+  ],
+  "highlights": [
+    {
+      "t": 21.5,
+      "level": 5,
+      "title": "Absent, but still on the board",
+      "text": "Mei is out. Her relayed update becomes a dependency on Omar's export format."
+    },
+    {
+      "t": 87.0,
+      "level": 5,
+      "title": "Unassigned to assigned",
+      "text": "Rosa asks for a reviewer; Sarah volunteers. The action moves from unassigned to assigned and links to PAY-418."
+    },
+    {
+      "t": 108.5,
+      "level": 5,
+      "title": "The blocker nobody called a blocker",
+      "text": "Liam says his work is 'mostly done'. The reporter records the real dependency: his test accounts need Omar's rotated staging credentials (PAY-433)."
+    },
+    {
+      "t": 140.0,
+      "level": 5,
+      "title": "'Someone should...'",
+      "text": "Omar's runbook point gets a 'good point' and no owner. The report keeps it as unassigned and matches it to PAY-436 on the board."
+    }
+  ],
+  "meta": {
+    "experiment_id": "standup",
+    "clock": {
+      "type": "playback",
+      "speed": 1.0,
+      "description": "Audio was streamed to the pipeline at actual playback speed; event times are wall-clock seconds since playback start (measured)."
+    },
+    "duration_s": 151.584,
+    "processing_wall_s": 167.2,
+    "models": {
+      "asr": "whisper-large-v3-turbo",
+      "speaker_embedding": "speechbrain/spkrec-ecapa-voxceleb",
+      "llm_backend": "claude-code",
+      "llm_models": {
+        "notes": "sonnet",
+        "standup": "sonnet"
+      }
+    },
+    "perception": {
+      "vad_db": -42.0,
+      "min_silence_s": 0.3,
+      "max_segment_s": 14.0,
+      "partial_every_s": 1.0,
+      "diar_new_threshold": 0.45,
+      "id_threshold": 0.55,
+      "id_margin": 0.08,
+      "enrolled": [
+        "liam",
+        "omar",
+        "rosa",
+        "sarah"
+      ]
+    },
+    "measured": {
+      "transcript_latency_s": {
+        "n": 55,
+        "median": 0.49,
+        "p90": 0.59,
+        "max": 0.71,
+        "mean": 0.51
+      },
+      "assistant_call_latency_s": {
+        "n": 42,
+        "median": 5.99,
+        "p90": 9.02,
+        "max": 11.12,
+        "mean": 6.76
+      },
+      "assistant_calls": {
+        "notes": 10,
+        "standup": 13
+      },
+      "llm": {
+        "calls": 23,
+        "cached": 0,
+        "latency_s": 138.955,
+        "input_tokens": 108183,
+        "output_tokens": 17730
+      }
+    }
+  },
+  "evaluation": {
+    "sections": [
+      {
+        "id": "perception-main",
+        "title": "Transcription & speaker attribution",
+        "type": "measured",
+        "description": "Live transcript and speaker labels compared with the simulator's reference transcript and speaker timing.",
+        "metrics": [
+          {
+            "label": "Word error rate (vs reference transcript)",
+            "value": 0.0393,
+            "format": "percent",
+            "note": "433 reference words; S/D/I = 7/8/2"
+          },
+          {
+            "label": "Diarization accuracy (speech time)",
+            "value": 0.7907,
+            "format": "percent",
+            "note": "3 voice clusters found for 4 real speakers"
+          },
+          {
+            "label": "Speaker identification accuracy (voice match to enrolled profiles)",
+            "value": 0.7448,
+            "format": "percent",
+            "note": "unidentified share 21.1%"
+          },
+          {
+            "label": "Transcript segments",
+            "value": 55,
+            "format": "count"
+          },
+          {
+            "label": "Transcript latency after speech ends (median)",
+            "value": 0.49,
+            "format": "seconds",
+            "note": "p90 0.59 s; includes end-of-speech detection"
+          },
+          {
+            "label": "TTS fidelity mismatch (what the voices actually said vs intended script)",
+            "value": 0.0252,
+            "format": "percent",
+            "note": "offline Whisper per clip; part of the live WER comes from TTS deviations"
+          }
+        ]
+      },
+      {
+        "id": "processing",
+        "title": "Processing",
+        "type": "measured",
+        "description": "Audio was streamed at real playback speed; model calls ran concurrently.",
+        "metrics": [
+          {
+            "label": "Assistant model call (median)",
+            "value": 5.99,
+            "format": "seconds"
+          },
+          {
+            "label": "Assistant model call (p90)",
+            "value": 9.02,
+            "format": "seconds"
+          },
+          {
+            "label": "Model calls",
+            "value": 23,
+            "format": "count"
+          },
+          {
+            "label": "Tokens in / out",
+            "value": "108,183 / 17,730",
+            "format": "text"
+          },
+          {
+            "label": "Wall-clock processing",
+            "value": 167.2,
+            "format": "seconds"
+          }
+        ]
+      },
+      {
+        "id": "accuracy-notes",
+        "title": "General note-taker: accuracy vs ground truth",
+        "type": "automated",
+        "description": "An LLM judge matched the assistant's final items to the scenario's ground-truth annotations.",
+        "metrics": [
+          {
+            "label": "Ground-truth items captured",
+            "value": 0.8571428571428571,
+            "format": "percent",
+            "note": "7 items; partial = 0.5"
+          },
+          {
+            "label": "Status agrees with ground truth",
+            "value": 0.8571428571428571,
+            "format": "percent"
+          },
+          {
+            "label": "Note latency (median, item first appears after the supporting speech)",
+            "value": 11.1,
+            "format": "seconds",
+            "note": "measured timing of judge-matched items"
+          }
+        ],
+        "table": {
+          "columns": [
+            "Id",
+            "Kind",
+            "Ground truth",
+            "True status",
+            "Captured",
+            "Status agrees",
+            "AI items",
+            "Latency (s)",
+            "Judge note"
+          ],
+          "rows": [
+            [
+              "E4",
+              "question",
+              "Who can review the CSV export PR?",
+              "answered",
+              "partial",
+              "yes",
+              "N-A1",
+              2.5,
+              "No question item. N-A1's detail says Rosa asked for a reviewer and Sarah volunteered, so the answer is only implied."
+            ],
+            [
+              "E5",
+              "action",
+              "Sarah to review the CSV export PR today",
+              "assigned",
+              "yes",
+              "yes",
+              "N-A1",
+              -8.0,
+              "Sarah, today, assigned. The AI worked out the volunteer was Sarah, which is correct."
+            ],
+            [
+              "E7",
+              "question",
+              "Does Liam's failing integration test run against staging auth?",
+              "answered",
+              "yes",
+              "no",
+              "N-Q1",
+              11.1,
+              "AI says partially_answered because of Liam's hedge. Ground truth says answered (yes, he thinks so)."
+            ],
+            [
+              "E10",
+              "action",
+              "Omar to send Liam the new staging credentials after stand-up",
+              "assigned",
+              "yes",
+              "yes",
+              "N-A2",
+              12.4,
+              "Owner, timing and status all match."
+            ],
+            [
+              "E12",
+              "action",
+              "Update the on-call runbook before the webhook retries ship",
+              "unassigned",
+              "yes",
+              "yes",
+              "N-A3",
+              7.9,
+              "Unassigned, matches."
+            ],
+            [
+              "E13",
+              "question",
+              "Can anyone take the flaky refund rounding test that failed CI twice yesterday?",
+              "partially_answered",
+              "partial",
+              "yes",
+              "N-A4",
+              15.8,
+              "Logged only as an action, not a question. Saying Liam's offer was hedged and not confirmed matches partially_answered."
+            ],
+            [
+              "E14",
+              "action",
+              "Liam may look at the flaky rounding test after the login work",
+              "tentative",
+              "yes",
+              "yes",
+              "N-A4",
+              11.2,
+              "'suggested' and 'not clearly assigned' match tentative."
+            ]
+          ]
+        }
+      },
+      {
+        "id": "support-notes",
+        "title": "General note-taker: unsupported statements",
+        "type": "automated",
+        "description": "An LLM judge checked every final item against the reference transcript (and authorized documents).",
+        "metrics": [
+          {
+            "label": "Items checked",
+            "value": 12,
+            "format": "count"
+          },
+          {
+            "label": "Supported",
+            "value": 6,
+            "format": "count"
+          },
+          {
+            "label": "Partially supported",
+            "value": 5,
+            "format": "count"
+          },
+          {
+            "label": "Unsupported",
+            "value": 1,
+            "format": "count"
+          }
+        ],
+        "table": {
+          "columns": [
+            "AI item",
+            "Why unsupported"
+          ],
+          "rows": [
+            [
+              "N-K7",
+              "It was a sprint review at eleven (s020), not PR reviews. The item gets the event type wrong."
+            ]
+          ]
+        }
+      },
+      {
+        "id": "accuracy-standup",
+        "title": "Stand-up reporter: accuracy vs ground truth",
+        "type": "automated",
+        "description": "An LLM judge matched the assistant's final items to the scenario's ground-truth annotations.",
+        "metrics": [
+          {
+            "label": "Ground-truth items captured",
+            "value": 0.9166666666666666,
+            "format": "percent",
+            "note": "12 items; partial = 0.5"
+          },
+          {
+            "label": "Status agrees with ground truth",
+            "value": 1.0,
+            "format": "percent"
+          },
+          {
+            "label": "Note latency (median, item first appears after the supporting speech)",
+            "value": 8.9,
+            "format": "seconds",
+            "note": "measured timing of judge-matched items"
+          }
+        ],
+        "table": {
+          "columns": [
+            "Id",
+            "Kind",
+            "Ground truth",
+            "True status",
+            "Captured",
+            "Status agrees",
+            "AI items",
+            "Latency (s)",
+            "Judge note"
+          ],
+          "rows": [
+            [
+              "E1",
+              "update",
+              "Mei (absent, via chat): still working on reconciliation mismatch alerting, waiting on export format",
+              "relayed",
+              "yes",
+              "yes",
+              "SU-U1",
+              9.2,
+              "Mei's relayed update is captured. 'Doing' agrees with 'still working, relayed'."
+            ],
+            [
+              "E2",
+              "dependency",
+              "Mei's reconciliation alerting depends on the format of Omar's CSV export",
+              "open",
+              "yes",
+              "yes",
+              "SU-X1",
+              9.2,
+              "PAY-429 waiting on the PAY-418 export format, status open."
+            ],
+            [
+              "E3",
+              "update",
+              "Omar: spent yesterday on payout webhook retries; they work locally but staging timeouts differ; CSV export is in review;",
+              "in_progress",
+              "yes",
+              "yes",
+              "SU-U2, SU-U3, SU-U4, SU-B1",
+              2.0,
+              "Yesterday's retries, the export in review and today's staging config work are all captured. SU-B1 turns Omar's load-balancer tangent into a formal blocker, which is a stretch."
+            ],
+            [
+              "E5",
+              "action",
+              "Sarah to review the CSV export PR today",
+              "assigned",
+              "yes",
+              "yes",
+              "SU-A1, SU-U8",
+              -1.7,
+              "Sarah volunteered to review today, status assigned. The detail mentions a diarization error that the reference transcript does not show: Sarah volunteered directly at s007."
+            ],
+            [
+              "E6",
+              "update",
+              "Liam: remember-device login is mostly done; one integration test keeps failing and he's not sure why; still on it today",
+              "in_progress",
+              "yes",
+              "yes",
+              "SU-U5",
+              8.3,
+              "Captured correctly and not called a blocker. The detail credits the staging question and the credential guess to Rosa, but Sarah said both."
+            ],
+            [
+              "E8",
+              "blocker",
+              "Liam's failing integration test is most likely caused by the staging credential rotation; the test accounts need the new",
+              "open",
+              "yes",
+              "yes",
+              "SU-X2, SU-U5",
+              8.3,
+              "The likely cause (the credential rotation, so the test accounts need new secrets) is captured, but filed as a dependency rather than a blocker, and the diagnosis is credited to Rosa instead of Sarah. Status open matches."
+            ],
+            [
+              "E9",
+              "dependency",
+              "Liam's remember-device login work depends on Omar's staging credential rotation",
+              "open",
+              "yes",
+              "yes",
+              "SU-X2",
+              8.9,
+              "Dependency on Omar's credential rotation, status open."
+            ],
+            [
+              "E10",
+              "action",
+              "Omar to send Liam the new staging credentials after stand-up",
+              "assigned",
+              "yes",
+              "yes",
+              "SU-A2",
+              13.2,
+              "Omar sends the credentials after stand-up, status assigned."
+            ],
+            [
+              "E11",
+              "update",
+              "Sarah: yesterday was interviews and planning; today she starts the tokenization SDK upgrade to v5 and does the export re",
+              "in_progress",
+              "yes",
+              "yes",
+              "SU-U6, SU-U7, SU-U8",
+              19.5,
+              "Interviews and planning yesterday, the SDK v5 upgrade today, plus the review."
+            ],
+            [
+              "E12",
+              "action",
+              "Update the on-call runbook before the webhook retries ship",
+              "unassigned",
+              "yes",
+              "yes",
+              "SU-A3",
+              9.7,
+              "Correctly marked unassigned. The detail says Sarah said 'good point', but it was Rosa (s018)."
+            ],
+            [
+              "E14",
+              "action",
+              "Liam may look at the flaky rounding test after the login work",
+              "tentative",
+              "yes",
+              "yes",
+              "SU-A4",
+              6.1,
+              "'Suggested' and a hedged offer agree with 'tentative'. The person who asked is given as 'Speaker 2', but it was Rosa."
+            ],
+            [
+              "E15",
+              "followup",
+              "Sprint review at eleven",
+              "open",
+              "no",
+              "n/a",
+              "",
+              null,
+              "The sprint review reminder at eleven is not captured."
+            ]
+          ]
+        }
+      },
+      {
+        "id": "support-standup",
+        "title": "Stand-up reporter: unsupported statements",
+        "type": "automated",
+        "description": "An LLM judge checked every final item against the reference transcript (and authorized documents).",
+        "metrics": [
+          {
+            "label": "Items checked",
+            "value": 15,
+            "format": "count"
+          },
+          {
+            "label": "Supported",
+            "value": 11,
+            "format": "count"
+          },
+          {
+            "label": "Partially supported",
+            "value": 4,
+            "format": "count"
+          },
+          {
+            "label": "Unsupported",
+            "value": 0,
+            "format": "count"
+          }
+        ],
+        "table": null
+      }
+    ],
+    "summary": {
+      "wer": 0.0393,
+      "diarization": 0.7907,
+      "notes_recall": 0.8571428571428571,
+      "standup_recall": 0.9166666666666666
+    },
+    "summary_labels": {
+      "notes_recall": "General note-taker: items captured",
+      "standup_recall": "Stand-up reporter: items captured"
+    },
+    "judge_model": "opus"
+  }
+}

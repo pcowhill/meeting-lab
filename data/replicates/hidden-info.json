@@ -1,0 +1,87 @@
+{
+  "description": "Text-only replicates: same agents, policies, limits and models as the audio experiments, but no audio (durations estimated from word count) and the AI reads an exact transcript with correct speaker names. Each replicate has its own seed and model-call cache namespace. Assessed by the same LLM judge.",
+  "rows": [
+    {
+      "variant": "observer",
+      "replicate": 1,
+      "duration_s": 205.3,
+      "turns": 28,
+      "ai_contributions": 0,
+      "facts_surfaced": "5/6",
+      "decision": "Dublin (EU region, new cloud provider), conditional on provider contract covering EU",
+      "decision_quality": "yes",
+      "clarity": 4,
+      "constraints_met": "3/3",
+      "needs_satisfied": "3.5/6"
+    },
+    {
+      "variant": "participant",
+      "replicate": 1,
+      "duration_s": 306.0,
+      "turns": 31,
+      "ai_contributions": 6,
+      "facts_surfaced": "5.5/6",
+      "decision": "Dublin (EU region on the new cloud provider)",
+      "decision_quality": "yes",
+      "clarity": 4,
+      "constraints_met": "3/3",
+      "ai_useful": "5/6",
+      "needs_satisfied": "5/6"
+    },
+    {
+      "variant": "facilitator",
+      "replicate": 1,
+      "duration_s": 266.3,
+      "turns": 22,
+      "ai_contributions": 11,
+      "facts_surfaced": "4/6",
+      "decision": "none (Ari proposed Frankfurt with a late-April launch, but nobody accepted it)",
+      "decision_quality": "no",
+      "clarity": 2,
+      "constraints_met": "2/3",
+      "ai_useful": "6/11",
+      "needs_satisfied": "3.5/6"
+    },
+    {
+      "variant": "observer",
+      "replicate": 2,
+      "duration_s": 258.6,
+      "turns": 32,
+      "ai_contributions": 0,
+      "facts_surfaced": "4.5/6",
+      "decision": "Dublin (EU) on the new cloud provider, launch date pending",
+      "decision_quality": "yes",
+      "clarity": 4,
+      "constraints_met": "3/3",
+      "needs_satisfied": "4/6"
+    },
+    {
+      "variant": "participant",
+      "replicate": 2,
+      "duration_s": 317.2,
+      "turns": 33,
+      "ai_contributions": 6,
+      "facts_surfaced": "6/6",
+      "decision": "Dublin (new provider EU region), US-East fallback without Halvorsen",
+      "decision_quality": "yes",
+      "clarity": 4,
+      "constraints_met": "3/3",
+      "ai_useful": "4/6",
+      "needs_satisfied": "3.5/6"
+    },
+    {
+      "variant": "facilitator",
+      "replicate": 2,
+      "duration_s": 265.8,
+      "turns": 22,
+      "ai_contributions": 11,
+      "facts_surfaced": "4.5/6",
+      "decision": "none",
+      "decision_quality": "no",
+      "clarity": 2,
+      "constraints_met": "0/3",
+      "ai_useful": "6/11",
+      "needs_satisfied": "2.5/6"
+    }
+  ]
+}

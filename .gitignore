@@ -1,0 +1,12 @@
+# Only the finished static site belongs in this repository.
+node_modules/
+*.wav
+*.pt
+*.safetensors
+*.log
+*.map
+__pycache__/
+.env
+.DS_Store
+Thumbs.db
+desktop.ini

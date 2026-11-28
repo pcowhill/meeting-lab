@@ -1,0 +1,165 @@
+{
+  "title": "Meeting Lab",
+  "demos": [
+    {
+      "id": "design-review",
+      "number": 1,
+      "title": "Design review",
+      "meeting": "Centralized notification service",
+      "value": "Turning spoken conversations into persistent organizational knowledge.",
+      "description": "Four engineers and a product manager debate queues, deduplication, SMS and quiet hours. Watch a live transcript, speaker attribution and running notes build up, then trace each decision and action item back to the moment it was said.",
+      "kind": "passive",
+      "max_level": 4,
+      "experiments": [
+        "design-review"
+      ],
+      "generation": "Scripted benchmark (the original Meeting Lab recording, reused unchanged)",
+      "available": [
+        {
+          "id": "design-review",
+          "title": "Design Review: Centralized Notification Service",
+          "variant": null,
+          "variant_label": null,
+          "duration": 318.852
+        }
+      ],
+      "duration": 318.9
+    },
+    {
+      "id": "tech-talk",
+      "number": 2,
+      "title": "Technical presentation and Q&A",
+      "meeting": "Introducing Flagpole, the internal feature-flag service",
+      "value": "Preventing important questions from being overlooked.",
+      "description": "A presenter demos an internal tool while attendees ask questions. Some get half-answered, one is forgotten, one needs another team, one is deferred for time. A question tracker and FAQ writer keep score.",
+      "kind": "passive",
+      "max_level": 5,
+      "experiments": [
+        "tech-talk"
+      ],
+      "generation": "Scripted benchmark (LLM-drafted script with planned imperfections)",
+      "available": [
+        {
+          "id": "tech-talk",
+          "title": "Tech Talk: Introducing Flagpole",
+          "variant": null,
+          "variant_label": null,
+          "duration": 205.37
+        }
+      ],
+      "duration": 205.4
+    },
+    {
+      "id": "standup",
+      "number": 3,
+      "title": "Daily stand-up",
+      "meeting": "Payments squad stand-up",
+      "value": "Transforming unstructured speech into useful operational reports.",
+      "description": "A scrum master runs a brisk stand-up: a rambling backend dev, a nervous junior who buries his blocker, a tech lead who answers for everyone. The assistant turns it into a ticket-linked report.",
+      "kind": "passive",
+      "max_level": 5,
+      "experiments": [
+        "standup"
+      ],
+      "generation": "Scripted benchmark (LLM-drafted script with planned imperfections)",
+      "available": [
+        {
+          "id": "standup",
+          "title": "Payments Squad Daily Stand-up",
+          "variant": null,
+          "variant_label": null,
+          "duration": 151.584
+        }
+      ],
+      "duration": 151.6
+    },
+    {
+      "id": "requirements",
+      "number": 4,
+      "title": "Requirements discovery",
+      "meeting": "Self-service refunds in the customer portal",
+      "value": "Helping a human ask better questions during a meeting.",
+      "description": "A business analyst interviews support, finance and engineering about a refund feature. Each knows something the others don't. A private copilot, which never speaks, whispers questions, gaps and document conflicts to the analyst.",
+      "kind": "passive",
+      "max_level": 6,
+      "experiments": [
+        "requirements"
+      ],
+      "generation": "Agent-driven (independent participant agents, information-gathering protocol)",
+      "available": [
+        {
+          "id": "requirements",
+          "title": "Requirements Session: Self-service Refunds",
+          "variant": null,
+          "variant_label": null,
+          "duration": 239.721
+        }
+      ],
+      "duration": 239.7
+    },
+    {
+      "id": "hidden-info",
+      "number": 5,
+      "title": "Hidden information working group",
+      "meeting": "Choosing a launch region for the analytics add-on",
+      "value": "Demonstrating how active AI participation can change collaboration.",
+      "description": "Five colleagues each hold private facts that matter for one decision. The same starting conditions are run three times: the AI only observes, the AI occasionally participates, and the AI facilitates. Compare what each meeting discovered and decided.",
+      "kind": "variants",
+      "max_level": 8,
+      "experiments": [
+        "hidden-info-observer",
+        "hidden-info-participant",
+        "hidden-info-facilitator"
+      ],
+      "generation": "Agent-driven, three independent simulations from identical initial conditions",
+      "available": [
+        {
+          "id": "hidden-info-observer",
+          "title": "Working Group: Launch Region for the Analytics Add-on",
+          "variant": "observer",
+          "variant_label": "AI observer",
+          "duration": 230.904
+        },
+        {
+          "id": "hidden-info-participant",
+          "title": "Working Group: Launch Region for the Analytics Add-on",
+          "variant": "participant",
+          "variant_label": "AI participant",
+          "duration": 286.323
+        },
+        {
+          "id": "hidden-info-facilitator",
+          "title": "Working Group: Launch Region for the Analytics Add-on",
+          "variant": "facilitator",
+          "variant_label": "AI facilitator",
+          "duration": 281.95
+        }
+      ],
+      "duration": 799.2
+    },
+    {
+      "id": "parallel-workshop",
+      "number": 6,
+      "title": "Parallel design workshop",
+      "meeting": "Shared shopping lists: frontend, backend and product in parallel",
+      "value": "Demonstrating AI-mediated multithreaded collaboration.",
+      "description": "Three rooms work concurrently on one feature. Each room has an AI facilitator, and a central coordinator routes questions, answers and conflicts between rooms on a shared clock. Switch rooms without losing your place.",
+      "kind": "multiroom",
+      "max_level": 9,
+      "experiments": [
+        "parallel-workshop"
+      ],
+      "generation": "Agent-driven discrete-event simulation with a shared clock",
+      "available": [
+        {
+          "id": "parallel-workshop",
+          "title": "Parallel Design Workshop: Shared Shopping Lists",
+          "variant": null,
+          "variant_label": null,
+          "duration": 273.627
+        }
+      ],
+      "duration": 273.6
+    }
+  ]
+}
