@@ -36,57 +36,85 @@
       "id": "daniel",
       "name": "Daniel Novak",
       "short_name": "Daniel",
+      "organization": "Fernbrook (fictional)",
       "role": "Engineering Manager",
       "team": "Platform Engineering",
       "seniority": "manager",
       "authority": "Approves technical scope, priorities and staffing for the platform team; defers to Product on customer priorities and to Legal on compliance.",
       "personality": "Calm, pragmatic, consensus-seeking; dislikes long debates and steers toward decisions.",
       "speaking_style": "Speaks deliberately, summarizes others, often proposes compromises ('okay, here is a proposal').",
+      "technical_knowledge": "Broad architecture knowledge, not deep in any one system.",
       "participation": "Often chairs meetings; calls on people by name; will close a topic when it drags.",
+      "verbosity": "mid",
       "is_ai": false,
-      "voice_description": "American male, deep voice, calm and deliberate"
+      "voice": "daniel",
+      "voice_description": "American male, deep voice, calm and deliberate",
+      "voice_preview": "data/voices/daniel.mp3",
+      "voice_preview_text": "Okay, quick update from my side. I reviewed the proposal this morning, and overall I think we're in good shape.",
+      "enrolled": true
     },
     "sarah": {
       "id": "sarah",
       "name": "Sarah Whitlock",
       "short_name": "Sarah",
+      "organization": "Fernbrook (fictional)",
       "role": "Senior Backend Engineer / Tech Lead",
       "team": "Platform Engineering",
       "seniority": "senior",
       "authority": "Owns backend design choices for her services; can approve technical approaches within the team.",
       "personality": "Energetic, opinionated, enthusiastic; concedes gracefully when outvoted but wants it written down.",
       "speaking_style": "Fast, expressive, British phrasing ('honestly', 'I mean'); jumps in with ideas.",
+      "technical_knowledge": "Deep in queues, APIs, data modelling and the notification and payments services.",
       "participation": "Talks readily on technical topics; answers most architecture questions in her area.",
+      "verbosity": "high",
       "is_ai": false,
-      "voice_description": "British female, energetic and conversational"
+      "voice": "sarah",
+      "voice_description": "British female, energetic and conversational",
+      "voice_preview": "data/voices/sarah.mp3",
+      "voice_preview_text": "Okay, quick update from my side. I reviewed the proposal this morning, and overall I think we're in good shape.",
+      "enrolled": true
     },
     "arjun": {
       "id": "arjun",
       "name": "Arjun Mehta",
       "short_name": "Arjun",
+      "organization": "Fernbrook (fictional)",
       "role": "Site Reliability Engineer",
       "team": "Infrastructure",
       "seniority": "senior",
       "authority": "Can block launches on operational-readiness grounds; owns on-call for shared clusters.",
       "personality": "Careful, skeptical, analytical; worries about failure modes and on-call load.",
       "speaking_style": "Measured, precise, often starts with 'So,' or 'Let me think about this'; asks probing questions.",
+      "technical_knowledge": "Infrastructure capacity, reliability, monitoring, incident history.",
       "participation": "Speaks when reliability or operations are at stake; otherwise listens.",
+      "verbosity": "low",
       "is_ai": false,
-      "voice_description": "Indian English male, measured and analytical"
+      "voice": "arjun",
+      "voice_description": "Indian English male, measured and analytical",
+      "voice_preview": "data/voices/arjun.mp3",
+      "voice_preview_text": "Okay, quick update from my side. I reviewed the proposal this morning, and overall I think we're in good shape.",
+      "enrolled": true
     },
     "michelle": {
       "id": "michelle",
       "name": "Michelle Torres",
       "short_name": "Michelle",
+      "organization": "Fernbrook (fictional)",
       "role": "Product Manager",
       "team": "Product",
       "seniority": "manager",
       "authority": "Owns product priorities and customer commitments; cannot approve engineering architecture or legal matters.",
       "personality": "Warm, confident, customer-focused; pushes for features customers ask for.",
       "speaking_style": "Friendly and clear; 'from the customer side'; asks 'naive' questions on purpose.",
+      "technical_knowledge": "Customer feedback, roadmap, commercial commitments.",
       "participation": "Raises product topics proactively; asks for clarification in plain language.",
+      "verbosity": "mid",
       "is_ai": false,
-      "voice_description": "American female, warm and confidently spoken"
+      "voice": "michelle",
+      "voice_description": "American female, warm and confidently spoken",
+      "voice_preview": "data/voices/michelle.mp3",
+      "voice_preview_text": "Okay, quick update from my side. I reviewed the proposal this morning, and overall I think we're in good shape.",
+      "enrolled": true
     }
   },
   "assistants": [
@@ -560,6 +588,66 @@
       }
     },
     {
+      "id": "sid-main-0001",
+      "t": 3.017,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 1",
+        "trigger_seg": "t0001",
+        "segments": 1,
+        "speech_s": 1.84,
+        "scores": {
+          "arjun": 0.447,
+          "daniel": 0.688,
+          "michelle": 0.109,
+          "sarah": 0.084
+        },
+        "decisions": {
+          "all": {
+            "best": "daniel",
+            "confidence": 0.688,
+            "margin": 0.241,
+            "participant": "daniel",
+            "status": "matched"
+          },
+          "-arjun": {
+            "best": "daniel",
+            "confidence": 0.688,
+            "margin": 0.579,
+            "participant": "daniel",
+            "status": "matched"
+          },
+          "-daniel": {
+            "best": "arjun",
+            "confidence": 0.447,
+            "margin": 0.338,
+            "participant": null,
+            "status": "unknown"
+          },
+          "-michelle": {
+            "best": "daniel",
+            "confidence": 0.688,
+            "margin": 0.241,
+            "participant": "daniel",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "daniel",
+            "confidence": 0.688,
+            "margin": 0.241,
+            "participant": "daniel",
+            "status": "matched"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0552
+      }
+    },
+    {
       "id": "e000005",
       "t": 4.368,
       "room": "main",
@@ -685,6 +773,66 @@
       }
     },
     {
+      "id": "sid-main-0002",
+      "t": 8.509,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 1",
+        "trigger_seg": "t0002",
+        "segments": 2,
+        "speech_s": 6.68,
+        "scores": {
+          "arjun": 0.532,
+          "daniel": 0.834,
+          "michelle": 0.144,
+          "sarah": 0.087
+        },
+        "decisions": {
+          "all": {
+            "best": "daniel",
+            "confidence": 0.834,
+            "margin": 0.302,
+            "participant": "daniel",
+            "status": "matched"
+          },
+          "-arjun": {
+            "best": "daniel",
+            "confidence": 0.834,
+            "margin": 0.69,
+            "participant": "daniel",
+            "status": "matched"
+          },
+          "-daniel": {
+            "best": "arjun",
+            "confidence": 0.532,
+            "margin": 0.388,
+            "participant": null,
+            "status": "unknown"
+          },
+          "-michelle": {
+            "best": "daniel",
+            "confidence": 0.834,
+            "margin": 0.302,
+            "participant": "daniel",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "daniel",
+            "confidence": 0.834,
+            "margin": 0.302,
+            "participant": "daniel",
+            "status": "matched"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0194
+      }
+    },
+    {
       "id": "e000012",
       "t": 9.69,
       "room": "main",
@@ -739,6 +887,66 @@
       },
       "timing": {
         "measured_s": 0.016
+      }
+    },
+    {
+      "id": "sid-main-0003",
+      "t": 10.307,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 1",
+        "trigger_seg": "t0003",
+        "segments": 3,
+        "speech_s": 7.94,
+        "scores": {
+          "arjun": 0.542,
+          "daniel": 0.838,
+          "michelle": 0.151,
+          "sarah": 0.102
+        },
+        "decisions": {
+          "all": {
+            "best": "daniel",
+            "confidence": 0.838,
+            "margin": 0.296,
+            "participant": "daniel",
+            "status": "matched"
+          },
+          "-arjun": {
+            "best": "daniel",
+            "confidence": 0.838,
+            "margin": 0.687,
+            "participant": "daniel",
+            "status": "matched"
+          },
+          "-daniel": {
+            "best": "arjun",
+            "confidence": 0.542,
+            "margin": 0.391,
+            "participant": null,
+            "status": "unknown"
+          },
+          "-michelle": {
+            "best": "daniel",
+            "confidence": 0.838,
+            "margin": 0.296,
+            "participant": "daniel",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "daniel",
+            "confidence": 0.838,
+            "margin": 0.296,
+            "participant": "daniel",
+            "status": "matched"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0162
       }
     },
     {
@@ -1004,6 +1212,66 @@
       }
     },
     {
+      "id": "sid-main-0004",
+      "t": 19.193,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 2",
+        "trigger_seg": "t0006",
+        "segments": 2,
+        "speech_s": 6.0,
+        "scores": {
+          "arjun": 0.078,
+          "daniel": 0.138,
+          "michelle": 0.083,
+          "sarah": 0.88
+        },
+        "decisions": {
+          "all": {
+            "best": "sarah",
+            "confidence": 0.88,
+            "margin": 0.742,
+            "participant": "sarah",
+            "status": "matched"
+          },
+          "-arjun": {
+            "best": "sarah",
+            "confidence": 0.88,
+            "margin": 0.742,
+            "participant": "sarah",
+            "status": "matched"
+          },
+          "-daniel": {
+            "best": "sarah",
+            "confidence": 0.88,
+            "margin": 0.797,
+            "participant": "sarah",
+            "status": "matched"
+          },
+          "-michelle": {
+            "best": "sarah",
+            "confidence": 0.88,
+            "margin": 0.742,
+            "participant": "sarah",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "daniel",
+            "confidence": 0.138,
+            "margin": 0.055,
+            "participant": null,
+            "status": "unknown"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0162
+      }
+    },
+    {
       "id": "e000029",
       "t": 20.286,
       "room": "main",
@@ -1109,6 +1377,66 @@
       },
       "timing": {
         "measured_s": 0.024
+      }
+    },
+    {
+      "id": "sid-main-0005",
+      "t": 23.428,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 2",
+        "trigger_seg": "t0007",
+        "segments": 3,
+        "speech_s": 9.82,
+        "scores": {
+          "arjun": 0.114,
+          "daniel": 0.164,
+          "michelle": 0.089,
+          "sarah": 0.884
+        },
+        "decisions": {
+          "all": {
+            "best": "sarah",
+            "confidence": 0.884,
+            "margin": 0.72,
+            "participant": "sarah",
+            "status": "matched"
+          },
+          "-arjun": {
+            "best": "sarah",
+            "confidence": 0.884,
+            "margin": 0.72,
+            "participant": "sarah",
+            "status": "matched"
+          },
+          "-daniel": {
+            "best": "sarah",
+            "confidence": 0.884,
+            "margin": 0.77,
+            "participant": "sarah",
+            "status": "matched"
+          },
+          "-michelle": {
+            "best": "sarah",
+            "confidence": 0.884,
+            "margin": 0.72,
+            "participant": "sarah",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "daniel",
+            "confidence": 0.164,
+            "margin": 0.05,
+            "participant": null,
+            "status": "unknown"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0176
       }
     },
     {
@@ -1248,6 +1576,66 @@
       }
     },
     {
+      "id": "sid-main-0006",
+      "t": 27.035,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 3",
+        "trigger_seg": "t0008",
+        "segments": 1,
+        "speech_s": 3.06,
+        "scores": {
+          "arjun": 0.174,
+          "daniel": 0.112,
+          "michelle": 0.823,
+          "sarah": 0.1
+        },
+        "decisions": {
+          "all": {
+            "best": "michelle",
+            "confidence": 0.823,
+            "margin": 0.649,
+            "participant": "michelle",
+            "status": "matched"
+          },
+          "-arjun": {
+            "best": "michelle",
+            "confidence": 0.823,
+            "margin": 0.711,
+            "participant": "michelle",
+            "status": "matched"
+          },
+          "-daniel": {
+            "best": "michelle",
+            "confidence": 0.823,
+            "margin": 0.649,
+            "participant": "michelle",
+            "status": "matched"
+          },
+          "-michelle": {
+            "best": "arjun",
+            "confidence": 0.174,
+            "margin": 0.062,
+            "participant": null,
+            "status": "unknown"
+          },
+          "-sarah": {
+            "best": "michelle",
+            "confidence": 0.823,
+            "margin": 0.649,
+            "participant": "michelle",
+            "status": "matched"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0164
+      }
+    },
+    {
       "id": "e000042",
       "t": 28.083,
       "room": "main",
@@ -1319,6 +1707,66 @@
       },
       "timing": {
         "measured_s": 0.015
+      }
+    },
+    {
+      "id": "sid-main-0007",
+      "t": 30.36,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 3",
+        "trigger_seg": "t0009",
+        "segments": 2,
+        "speech_s": 5.76,
+        "scores": {
+          "arjun": 0.208,
+          "daniel": 0.132,
+          "michelle": 0.863,
+          "sarah": 0.083
+        },
+        "decisions": {
+          "all": {
+            "best": "michelle",
+            "confidence": 0.863,
+            "margin": 0.655,
+            "participant": "michelle",
+            "status": "matched"
+          },
+          "-arjun": {
+            "best": "michelle",
+            "confidence": 0.863,
+            "margin": 0.731,
+            "participant": "michelle",
+            "status": "matched"
+          },
+          "-daniel": {
+            "best": "michelle",
+            "confidence": 0.863,
+            "margin": 0.655,
+            "participant": "michelle",
+            "status": "matched"
+          },
+          "-michelle": {
+            "best": "arjun",
+            "confidence": 0.208,
+            "margin": 0.076,
+            "participant": null,
+            "status": "unknown"
+          },
+          "-sarah": {
+            "best": "michelle",
+            "confidence": 0.863,
+            "margin": 0.655,
+            "participant": "michelle",
+            "status": "matched"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0156
       }
     },
     {
@@ -1466,6 +1914,66 @@
       }
     },
     {
+      "id": "sid-main-0008",
+      "t": 35.349,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 1",
+        "trigger_seg": "t0011",
+        "segments": 6,
+        "speech_s": 13.06,
+        "scores": {
+          "arjun": 0.729,
+          "daniel": 0.793,
+          "michelle": 0.194,
+          "sarah": 0.134
+        },
+        "decisions": {
+          "all": {
+            "best": "daniel",
+            "confidence": 0.793,
+            "margin": 0.064,
+            "participant": null,
+            "status": "ambiguous"
+          },
+          "-arjun": {
+            "best": "daniel",
+            "confidence": 0.793,
+            "margin": 0.599,
+            "participant": "daniel",
+            "status": "matched"
+          },
+          "-daniel": {
+            "best": "arjun",
+            "confidence": 0.729,
+            "margin": 0.535,
+            "participant": "arjun",
+            "status": "matched"
+          },
+          "-michelle": {
+            "best": "daniel",
+            "confidence": 0.793,
+            "margin": 0.064,
+            "participant": null,
+            "status": "ambiguous"
+          },
+          "-sarah": {
+            "best": "daniel",
+            "confidence": 0.793,
+            "margin": 0.064,
+            "participant": null,
+            "status": "ambiguous"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0163
+      }
+    },
+    {
       "id": "e000054",
       "t": 36.166,
       "room": "main",
@@ -1533,6 +2041,66 @@
       },
       "timing": {
         "measured_s": 0.016
+      }
+    },
+    {
+      "id": "sid-main-0009",
+      "t": 37.848,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 1",
+        "trigger_seg": "t0012",
+        "segments": 7,
+        "speech_s": 15.32,
+        "scores": {
+          "arjun": 0.781,
+          "daniel": 0.775,
+          "michelle": 0.195,
+          "sarah": 0.128
+        },
+        "decisions": {
+          "all": {
+            "best": "arjun",
+            "confidence": 0.781,
+            "margin": 0.006,
+            "participant": null,
+            "status": "ambiguous"
+          },
+          "-arjun": {
+            "best": "daniel",
+            "confidence": 0.775,
+            "margin": 0.58,
+            "participant": "daniel",
+            "status": "matched"
+          },
+          "-daniel": {
+            "best": "arjun",
+            "confidence": 0.781,
+            "margin": 0.586,
+            "participant": "arjun",
+            "status": "matched"
+          },
+          "-michelle": {
+            "best": "arjun",
+            "confidence": 0.781,
+            "margin": 0.006,
+            "participant": null,
+            "status": "ambiguous"
+          },
+          "-sarah": {
+            "best": "arjun",
+            "confidence": 0.781,
+            "margin": 0.006,
+            "participant": null,
+            "status": "ambiguous"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0155
       }
     },
     {
@@ -1855,6 +2423,153 @@
       }
     },
     {
+      "id": "sid-main-0010",
+      "t": 48.844,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 2",
+        "trigger_seg": "t0013",
+        "segments": 4,
+        "speech_s": 19.94,
+        "scores": {
+          "arjun": 0.128,
+          "daniel": 0.178,
+          "michelle": 0.104,
+          "sarah": 0.921
+        },
+        "decisions": {
+          "all": {
+            "best": "sarah",
+            "confidence": 0.921,
+            "margin": 0.743,
+            "participant": "sarah",
+            "status": "matched"
+          },
+          "-arjun": {
+            "best": "sarah",
+            "confidence": 0.921,
+            "margin": 0.743,
+            "participant": "sarah",
+            "status": "matched"
+          },
+          "-daniel": {
+            "best": "sarah",
+            "confidence": 0.921,
+            "margin": 0.793,
+            "participant": "sarah",
+            "status": "matched"
+          },
+          "-michelle": {
+            "best": "sarah",
+            "confidence": 0.921,
+            "margin": 0.743,
+            "participant": "sarah",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "daniel",
+            "confidence": 0.178,
+            "margin": 0.05,
+            "participant": null,
+            "status": "unknown"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0159
+      }
+    },
+    {
+      "id": "ed-main-0001",
+      "t": 49.396,
+      "room": "main",
+      "type": "transcript.edit",
+      "level": 2,
+      "source": "editor",
+      "data": {
+        "action": "add",
+        "edit": {
+          "id": "ME1",
+          "seg": "t0010",
+          "original": "Write",
+          "start": 0,
+          "end": 5,
+          "replacement": "Right",
+          "category": "word",
+          "reason": "'Write' is a homophone; 'Right' fits as an acknowledgement.",
+          "evidence": "Responds to Michelle: 'same order update two or three times.'",
+          "confidence": "high",
+          "status": "applied",
+          "rev": 1,
+          "proposed_t": 49.396
+        }
+      },
+      "timing": {
+        "measured_s": 4.396
+      }
+    },
+    {
+      "id": "ed-main-0002",
+      "t": 49.396,
+      "room": "main",
+      "type": "transcript.edit",
+      "level": 2,
+      "source": "editor",
+      "data": {
+        "action": "add",
+        "edit": {
+          "id": "ME2",
+          "seg": "t0011",
+          "original": "onse",
+          "start": 26,
+          "end": 30,
+          "replacement": "once",
+          "category": "term",
+          "reason": "'At-least-once' and 'exactly-once' are standard delivery semantics terms.",
+          "evidence": "Next line: 'the duplicates depend heavily on that.'",
+          "confidence": "high",
+          "status": "applied",
+          "rev": 1,
+          "proposed_t": 49.396
+        }
+      },
+      "timing": {
+        "measured_s": 4.396
+      }
+    },
+    {
+      "id": "ed-main-0003",
+      "t": 49.396,
+      "room": "main",
+      "type": "transcript.edit",
+      "level": 2,
+      "source": "editor",
+      "data": {
+        "action": "add",
+        "edit": {
+          "id": "ME3",
+          "seg": "t0011",
+          "original": "onse",
+          "start": 42,
+          "end": 46,
+          "replacement": "once",
+          "category": "term",
+          "reason": "'At-least-once' and 'exactly-once' are standard delivery semantics terms.",
+          "evidence": "Next line: 'the duplicates depend heavily on that.'",
+          "confidence": "high",
+          "status": "applied",
+          "rev": 1,
+          "proposed_t": 49.396
+        }
+      },
+      "timing": {
+        "measured_s": 4.396
+      }
+    },
+    {
       "id": "e000074",
       "t": 50.173,
       "room": "main",
@@ -1998,6 +2713,126 @@
       }
     },
     {
+      "id": "sid-main-0011",
+      "t": 51.847,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 1",
+        "trigger_seg": "t0014",
+        "segments": 4,
+        "speech_s": 8.94,
+        "scores": {
+          "arjun": 0.542,
+          "daniel": 0.838,
+          "michelle": 0.151,
+          "sarah": 0.102
+        },
+        "decisions": {
+          "all": {
+            "best": "daniel",
+            "confidence": 0.838,
+            "margin": 0.296,
+            "participant": "daniel",
+            "status": "matched"
+          },
+          "-arjun": {
+            "best": "daniel",
+            "confidence": 0.838,
+            "margin": 0.687,
+            "participant": "daniel",
+            "status": "matched"
+          },
+          "-daniel": {
+            "best": "arjun",
+            "confidence": 0.542,
+            "margin": 0.391,
+            "participant": null,
+            "status": "unknown"
+          },
+          "-michelle": {
+            "best": "daniel",
+            "confidence": 0.838,
+            "margin": 0.296,
+            "participant": "daniel",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "daniel",
+            "confidence": 0.838,
+            "margin": 0.296,
+            "participant": "daniel",
+            "status": "matched"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0
+      }
+    },
+    {
+      "id": "sid-main-0012",
+      "t": 51.847,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 4",
+        "trigger_seg": "t0014",
+        "segments": 4,
+        "speech_s": 8.74,
+        "scores": {
+          "arjun": 0.9,
+          "daniel": 0.48,
+          "michelle": 0.233,
+          "sarah": 0.137
+        },
+        "decisions": {
+          "all": {
+            "best": "arjun",
+            "confidence": 0.9,
+            "margin": 0.42,
+            "participant": "arjun",
+            "status": "matched"
+          },
+          "-arjun": {
+            "best": "daniel",
+            "confidence": 0.48,
+            "margin": 0.247,
+            "participant": null,
+            "status": "unknown"
+          },
+          "-daniel": {
+            "best": "arjun",
+            "confidence": 0.9,
+            "margin": 0.667,
+            "participant": "arjun",
+            "status": "matched"
+          },
+          "-michelle": {
+            "best": "arjun",
+            "confidence": 0.9,
+            "margin": 0.42,
+            "participant": "arjun",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "arjun",
+            "confidence": 0.9,
+            "margin": 0.42,
+            "participant": "arjun",
+            "status": "matched"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0156
+      }
+    },
+    {
       "id": "e000081",
       "t": 52.884,
       "room": "main",
@@ -2083,6 +2918,66 @@
         },
         "corrected": false,
         "previous": null
+      },
+      "timing": {
+        "measured_s": 0.007
+      }
+    },
+    {
+      "id": "sid-main-0013",
+      "t": 55.313,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 4",
+        "trigger_seg": "t0015",
+        "segments": 5,
+        "speech_s": 11.8,
+        "scores": {
+          "arjun": 0.909,
+          "daniel": 0.479,
+          "michelle": 0.243,
+          "sarah": 0.127
+        },
+        "decisions": {
+          "all": {
+            "best": "arjun",
+            "confidence": 0.909,
+            "margin": 0.43,
+            "participant": "arjun",
+            "status": "matched"
+          },
+          "-arjun": {
+            "best": "daniel",
+            "confidence": 0.479,
+            "margin": 0.236,
+            "participant": null,
+            "status": "unknown"
+          },
+          "-daniel": {
+            "best": "arjun",
+            "confidence": 0.909,
+            "margin": 0.666,
+            "participant": "arjun",
+            "status": "matched"
+          },
+          "-michelle": {
+            "best": "arjun",
+            "confidence": 0.909,
+            "margin": 0.43,
+            "participant": "arjun",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "arjun",
+            "confidence": 0.909,
+            "margin": 0.43,
+            "participant": "arjun",
+            "status": "matched"
+          }
+        }
       },
       "timing": {
         "measured_s": 0.007
@@ -2231,6 +3126,66 @@
       }
     },
     {
+      "id": "sid-main-0014",
+      "t": 61.797,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 4",
+        "trigger_seg": "t0016",
+        "segments": 6,
+        "speech_s": 17.66,
+        "scores": {
+          "arjun": 0.912,
+          "daniel": 0.463,
+          "michelle": 0.235,
+          "sarah": 0.133
+        },
+        "decisions": {
+          "all": {
+            "best": "arjun",
+            "confidence": 0.912,
+            "margin": 0.449,
+            "participant": "arjun",
+            "status": "matched"
+          },
+          "-arjun": {
+            "best": "daniel",
+            "confidence": 0.463,
+            "margin": 0.228,
+            "participant": null,
+            "status": "unknown"
+          },
+          "-daniel": {
+            "best": "arjun",
+            "confidence": 0.912,
+            "margin": 0.677,
+            "participant": "arjun",
+            "status": "matched"
+          },
+          "-michelle": {
+            "best": "arjun",
+            "confidence": 0.912,
+            "margin": 0.449,
+            "participant": "arjun",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "arjun",
+            "confidence": 0.912,
+            "margin": 0.449,
+            "participant": "arjun",
+            "status": "matched"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0156
+      }
+    },
+    {
       "id": "e000094",
       "t": 62.671,
       "room": "main",
@@ -2322,6 +3277,66 @@
       }
     },
     {
+      "id": "sid-main-0015",
+      "t": 65.485,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 2",
+        "trigger_seg": "t0017",
+        "segments": 5,
+        "speech_s": 23.36,
+        "scores": {
+          "arjun": 0.115,
+          "daniel": 0.192,
+          "michelle": 0.12,
+          "sarah": 0.925
+        },
+        "decisions": {
+          "all": {
+            "best": "sarah",
+            "confidence": 0.925,
+            "margin": 0.733,
+            "participant": "sarah",
+            "status": "matched"
+          },
+          "-arjun": {
+            "best": "sarah",
+            "confidence": 0.925,
+            "margin": 0.733,
+            "participant": "sarah",
+            "status": "matched"
+          },
+          "-daniel": {
+            "best": "sarah",
+            "confidence": 0.925,
+            "margin": 0.805,
+            "participant": "sarah",
+            "status": "matched"
+          },
+          "-michelle": {
+            "best": "sarah",
+            "confidence": 0.925,
+            "margin": 0.733,
+            "participant": "sarah",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "daniel",
+            "confidence": 0.192,
+            "margin": 0.072,
+            "participant": null,
+            "status": "unknown"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0155
+      }
+    },
+    {
       "id": "e000099",
       "t": 66.783,
       "room": "main",
@@ -2336,6 +3351,64 @@
       },
       "timing": {
         "measured_s": 0.082
+      }
+    },
+    {
+      "id": "ed-main-0004",
+      "t": 66.878,
+      "room": "main",
+      "type": "transcript.edit",
+      "level": 2,
+      "source": "editor",
+      "data": {
+        "action": "add",
+        "edit": {
+          "id": "ME4",
+          "seg": "t0013",
+          "original": "onse",
+          "start": 9,
+          "end": 13,
+          "replacement": "once",
+          "category": "term",
+          "reason": "'At-least-once' is a standard delivery semantics term.",
+          "evidence": "Earlier: 'at least onse or exactly onse' question on delivery guarantees",
+          "confidence": "high",
+          "status": "applied",
+          "rev": 1,
+          "proposed_t": 66.878
+        }
+      },
+      "timing": {
+        "measured_s": 6.878
+      }
+    },
+    {
+      "id": "ed-main-0005",
+      "t": 66.878,
+      "room": "main",
+      "type": "transcript.edit",
+      "level": 2,
+      "source": "editor",
+      "data": {
+        "action": "add",
+        "edit": {
+          "id": "ME5",
+          "seg": "t0013",
+          "original": "onse",
+          "start": 23,
+          "end": 27,
+          "replacement": "once",
+          "category": "term",
+          "reason": "'Exactly-once' is a standard delivery semantics term.",
+          "evidence": "Context: 'exactly onse with email providers isn't really achievable'",
+          "confidence": "high",
+          "status": "applied",
+          "rev": 1,
+          "proposed_t": 66.878
+        }
+      },
+      "timing": {
+        "measured_s": 6.878
       }
     },
     {
@@ -2537,6 +3610,66 @@
       }
     },
     {
+      "id": "sid-main-0016",
+      "t": 68.809,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 1",
+        "trigger_seg": "t0018",
+        "segments": 5,
+        "speech_s": 11.58,
+        "scores": {
+          "arjun": 0.565,
+          "daniel": 0.882,
+          "michelle": 0.172,
+          "sarah": 0.133
+        },
+        "decisions": {
+          "all": {
+            "best": "daniel",
+            "confidence": 0.882,
+            "margin": 0.317,
+            "participant": "daniel",
+            "status": "matched"
+          },
+          "-arjun": {
+            "best": "daniel",
+            "confidence": 0.882,
+            "margin": 0.71,
+            "participant": "daniel",
+            "status": "matched"
+          },
+          "-daniel": {
+            "best": "arjun",
+            "confidence": 0.565,
+            "margin": 0.393,
+            "participant": "arjun",
+            "status": "matched"
+          },
+          "-michelle": {
+            "best": "daniel",
+            "confidence": 0.882,
+            "margin": 0.317,
+            "participant": "daniel",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "daniel",
+            "confidence": 0.882,
+            "margin": 0.317,
+            "participant": "daniel",
+            "status": "matched"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.015
+      }
+    },
+    {
       "id": "e000108",
       "t": 70.121,
       "room": "main",
@@ -2631,6 +3764,66 @@
       },
       "timing": {
         "measured_s": 0.016
+      }
+    },
+    {
+      "id": "sid-main-0017",
+      "t": 72.133,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 1",
+        "trigger_seg": "t0020",
+        "segments": 7,
+        "speech_s": 13.38,
+        "scores": {
+          "arjun": 0.558,
+          "daniel": 0.891,
+          "michelle": 0.174,
+          "sarah": 0.137
+        },
+        "decisions": {
+          "all": {
+            "best": "daniel",
+            "confidence": 0.891,
+            "margin": 0.333,
+            "participant": "daniel",
+            "status": "matched"
+          },
+          "-arjun": {
+            "best": "daniel",
+            "confidence": 0.891,
+            "margin": 0.717,
+            "participant": "daniel",
+            "status": "matched"
+          },
+          "-daniel": {
+            "best": "arjun",
+            "confidence": 0.558,
+            "margin": 0.384,
+            "participant": "arjun",
+            "status": "matched"
+          },
+          "-michelle": {
+            "best": "daniel",
+            "confidence": 0.891,
+            "margin": 0.333,
+            "participant": "daniel",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "daniel",
+            "confidence": 0.891,
+            "margin": 0.333,
+            "participant": "daniel",
+            "status": "matched"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0147
       }
     },
     {
@@ -2759,6 +3952,66 @@
       }
     },
     {
+      "id": "sid-main-0018",
+      "t": 78.363,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 2",
+        "trigger_seg": "t0021",
+        "segments": 6,
+        "speech_s": 28.92,
+        "scores": {
+          "arjun": 0.12,
+          "daniel": 0.193,
+          "michelle": 0.125,
+          "sarah": 0.929
+        },
+        "decisions": {
+          "all": {
+            "best": "sarah",
+            "confidence": 0.929,
+            "margin": 0.736,
+            "participant": "sarah",
+            "status": "matched"
+          },
+          "-arjun": {
+            "best": "sarah",
+            "confidence": 0.929,
+            "margin": 0.736,
+            "participant": "sarah",
+            "status": "matched"
+          },
+          "-daniel": {
+            "best": "sarah",
+            "confidence": 0.929,
+            "margin": 0.804,
+            "participant": "sarah",
+            "status": "matched"
+          },
+          "-michelle": {
+            "best": "sarah",
+            "confidence": 0.929,
+            "margin": 0.736,
+            "participant": "sarah",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "daniel",
+            "confidence": 0.193,
+            "margin": 0.068,
+            "participant": null,
+            "status": "unknown"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0151
+      }
+    },
+    {
       "id": "e000120",
       "t": 79.292,
       "room": "main",
@@ -2833,6 +4086,66 @@
       }
     },
     {
+      "id": "sid-main-0019",
+      "t": 80.749,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 4",
+        "trigger_seg": "t0022",
+        "segments": 7,
+        "speech_s": 19.78,
+        "scores": {
+          "arjun": 0.92,
+          "daniel": 0.471,
+          "michelle": 0.226,
+          "sarah": 0.139
+        },
+        "decisions": {
+          "all": {
+            "best": "arjun",
+            "confidence": 0.92,
+            "margin": 0.449,
+            "participant": "arjun",
+            "status": "matched"
+          },
+          "-arjun": {
+            "best": "daniel",
+            "confidence": 0.471,
+            "margin": 0.245,
+            "participant": null,
+            "status": "unknown"
+          },
+          "-daniel": {
+            "best": "arjun",
+            "confidence": 0.92,
+            "margin": 0.694,
+            "participant": "arjun",
+            "status": "matched"
+          },
+          "-michelle": {
+            "best": "arjun",
+            "confidence": 0.92,
+            "margin": 0.449,
+            "participant": "arjun",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "arjun",
+            "confidence": 0.92,
+            "margin": 0.449,
+            "participant": "arjun",
+            "status": "matched"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0147
+      }
+    },
+    {
       "id": "e000124",
       "t": 81.806,
       "room": "main",
@@ -2898,6 +4211,64 @@
       },
       "timing": {
         "measured_s": 0.127
+      }
+    },
+    {
+      "id": "ed-main-0006",
+      "t": 85.255,
+      "room": "main",
+      "type": "transcript.edit",
+      "level": 2,
+      "source": "editor",
+      "data": {
+        "action": "add",
+        "edit": {
+          "id": "ME6",
+          "seg": "t0020",
+          "original": "cue",
+          "start": 11,
+          "end": 14,
+          "replacement": "queue",
+          "category": "term",
+          "reason": "In a notification service design, 'queue' (message queue) fits; 'cue' is a homophone.",
+          "evidence": "Context: at-least-once delivery, dedupe, 2000 notifications a second",
+          "confidence": "high",
+          "status": "applied",
+          "rev": 1,
+          "proposed_t": 85.255
+        }
+      },
+      "timing": {
+        "measured_s": 10.255
+      }
+    },
+    {
+      "id": "ed-main-0007",
+      "t": 85.255,
+      "room": "main",
+      "type": "transcript.edit",
+      "level": 2,
+      "source": "editor",
+      "data": {
+        "action": "add",
+        "edit": {
+          "id": "ME7",
+          "seg": "t0016",
+          "original": "right",
+          "start": 97,
+          "end": 102,
+          "replacement": "write",
+          "category": "word",
+          "reason": "A unique-constraint insert means an extra database write on the hot path.",
+          "evidence": "Earlier: 'unique constraint in Postgres on the delivery log'",
+          "confidence": "medium",
+          "status": "applied",
+          "rev": 1,
+          "proposed_t": 85.255
+        }
+      },
+      "timing": {
+        "measured_s": 10.255
       }
     },
     {
@@ -3087,6 +4458,66 @@
       }
     },
     {
+      "id": "sid-main-0020",
+      "t": 87.853,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 4",
+        "trigger_seg": "t0023",
+        "segments": 8,
+        "speech_s": 26.44,
+        "scores": {
+          "arjun": 0.936,
+          "daniel": 0.454,
+          "michelle": 0.228,
+          "sarah": 0.117
+        },
+        "decisions": {
+          "all": {
+            "best": "arjun",
+            "confidence": 0.936,
+            "margin": 0.482,
+            "participant": "arjun",
+            "status": "matched"
+          },
+          "-arjun": {
+            "best": "daniel",
+            "confidence": 0.454,
+            "margin": 0.226,
+            "participant": null,
+            "status": "unknown"
+          },
+          "-daniel": {
+            "best": "arjun",
+            "confidence": 0.936,
+            "margin": 0.708,
+            "participant": "arjun",
+            "status": "matched"
+          },
+          "-michelle": {
+            "best": "arjun",
+            "confidence": 0.936,
+            "margin": 0.482,
+            "participant": "arjun",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "arjun",
+            "confidence": 0.936,
+            "margin": 0.482,
+            "participant": "arjun",
+            "status": "matched"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0148
+      }
+    },
+    {
       "id": "e000136",
       "t": 88.768,
       "room": "main",
@@ -3158,6 +4589,66 @@
       },
       "timing": {
         "measured_s": 0.007
+      }
+    },
+    {
+      "id": "sid-main-0021",
+      "t": 90.805,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 4",
+        "trigger_seg": "t0024",
+        "segments": 9,
+        "speech_s": 29.14,
+        "scores": {
+          "arjun": 0.934,
+          "daniel": 0.452,
+          "michelle": 0.223,
+          "sarah": 0.117
+        },
+        "decisions": {
+          "all": {
+            "best": "arjun",
+            "confidence": 0.934,
+            "margin": 0.482,
+            "participant": "arjun",
+            "status": "matched"
+          },
+          "-arjun": {
+            "best": "daniel",
+            "confidence": 0.452,
+            "margin": 0.229,
+            "participant": null,
+            "status": "unknown"
+          },
+          "-daniel": {
+            "best": "arjun",
+            "confidence": 0.934,
+            "margin": 0.711,
+            "participant": "arjun",
+            "status": "matched"
+          },
+          "-michelle": {
+            "best": "arjun",
+            "confidence": 0.934,
+            "margin": 0.482,
+            "participant": "arjun",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "arjun",
+            "confidence": 0.934,
+            "margin": 0.482,
+            "participant": "arjun",
+            "status": "matched"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0066
       }
     },
     {
@@ -3303,6 +4794,66 @@
       }
     },
     {
+      "id": "sid-main-0022",
+      "t": 97.998,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 4",
+        "trigger_seg": "t0025",
+        "segments": 10,
+        "speech_s": 35.78,
+        "scores": {
+          "arjun": 0.919,
+          "daniel": 0.46,
+          "michelle": 0.233,
+          "sarah": 0.137
+        },
+        "decisions": {
+          "all": {
+            "best": "arjun",
+            "confidence": 0.919,
+            "margin": 0.459,
+            "participant": "arjun",
+            "status": "matched"
+          },
+          "-arjun": {
+            "best": "daniel",
+            "confidence": 0.46,
+            "margin": 0.227,
+            "participant": null,
+            "status": "unknown"
+          },
+          "-daniel": {
+            "best": "arjun",
+            "confidence": 0.919,
+            "margin": 0.686,
+            "participant": "arjun",
+            "status": "matched"
+          },
+          "-michelle": {
+            "best": "arjun",
+            "confidence": 0.919,
+            "margin": 0.459,
+            "participant": "arjun",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "arjun",
+            "confidence": 0.919,
+            "margin": 0.459,
+            "participant": "arjun",
+            "status": "matched"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0154
+      }
+    },
+    {
       "id": "e000148",
       "t": 98.872,
       "room": "main",
@@ -3360,6 +4911,66 @@
       }
     },
     {
+      "id": "sid-main-0023",
+      "t": 99.418,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 2",
+        "trigger_seg": "t0026",
+        "segments": 7,
+        "speech_s": 30.12,
+        "scores": {
+          "arjun": 0.118,
+          "daniel": 0.195,
+          "michelle": 0.126,
+          "sarah": 0.931
+        },
+        "decisions": {
+          "all": {
+            "best": "sarah",
+            "confidence": 0.931,
+            "margin": 0.736,
+            "participant": "sarah",
+            "status": "matched"
+          },
+          "-arjun": {
+            "best": "sarah",
+            "confidence": 0.931,
+            "margin": 0.736,
+            "participant": "sarah",
+            "status": "matched"
+          },
+          "-daniel": {
+            "best": "sarah",
+            "confidence": 0.931,
+            "margin": 0.805,
+            "participant": "sarah",
+            "status": "matched"
+          },
+          "-michelle": {
+            "best": "sarah",
+            "confidence": 0.931,
+            "margin": 0.736,
+            "participant": "sarah",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "daniel",
+            "confidence": 0.195,
+            "margin": 0.069,
+            "participant": null,
+            "status": "unknown"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0131
+      }
+    },
+    {
       "id": "e000151",
       "t": 100.9,
       "room": "main",
@@ -3414,6 +5025,66 @@
       },
       "timing": {
         "measured_s": 0.016
+      }
+    },
+    {
+      "id": "sid-main-0024",
+      "t": 101.616,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 3",
+        "trigger_seg": "t0027",
+        "segments": 3,
+        "speech_s": 7.22,
+        "scores": {
+          "arjun": 0.197,
+          "daniel": 0.131,
+          "michelle": 0.883,
+          "sarah": 0.088
+        },
+        "decisions": {
+          "all": {
+            "best": "michelle",
+            "confidence": 0.883,
+            "margin": 0.686,
+            "participant": "michelle",
+            "status": "matched"
+          },
+          "-arjun": {
+            "best": "michelle",
+            "confidence": 0.883,
+            "margin": 0.752,
+            "participant": "michelle",
+            "status": "matched"
+          },
+          "-daniel": {
+            "best": "michelle",
+            "confidence": 0.883,
+            "margin": 0.686,
+            "participant": "michelle",
+            "status": "matched"
+          },
+          "-michelle": {
+            "best": "arjun",
+            "confidence": 0.197,
+            "margin": 0.066,
+            "participant": null,
+            "status": "unknown"
+          },
+          "-sarah": {
+            "best": "michelle",
+            "confidence": 0.883,
+            "margin": 0.686,
+            "participant": "michelle",
+            "status": "matched"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.02
       }
     },
     {
@@ -3558,6 +5229,66 @@
       }
     },
     {
+      "id": "sid-main-0025",
+      "t": 104.012,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 3",
+        "trigger_seg": "t0028",
+        "segments": 4,
+        "speech_s": 8.92,
+        "scores": {
+          "arjun": 0.202,
+          "daniel": 0.138,
+          "michelle": 0.889,
+          "sarah": 0.078
+        },
+        "decisions": {
+          "all": {
+            "best": "michelle",
+            "confidence": 0.889,
+            "margin": 0.687,
+            "participant": "michelle",
+            "status": "matched"
+          },
+          "-arjun": {
+            "best": "michelle",
+            "confidence": 0.889,
+            "margin": 0.751,
+            "participant": "michelle",
+            "status": "matched"
+          },
+          "-daniel": {
+            "best": "michelle",
+            "confidence": 0.889,
+            "margin": 0.687,
+            "participant": "michelle",
+            "status": "matched"
+          },
+          "-michelle": {
+            "best": "arjun",
+            "confidence": 0.202,
+            "margin": 0.064,
+            "participant": null,
+            "status": "unknown"
+          },
+          "-sarah": {
+            "best": "michelle",
+            "confidence": 0.889,
+            "margin": 0.687,
+            "participant": "michelle",
+            "status": "matched"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0156
+      }
+    },
+    {
       "id": "e000160",
       "t": 105.209,
       "room": "main",
@@ -3686,6 +5417,66 @@
       },
       "timing": {
         "measured_s": 0.023
+      }
+    },
+    {
+      "id": "sid-main-0026",
+      "t": 107.838,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 4",
+        "trigger_seg": "t0030",
+        "segments": 12,
+        "speech_s": 38.6,
+        "scores": {
+          "arjun": 0.924,
+          "daniel": 0.455,
+          "michelle": 0.236,
+          "sarah": 0.136
+        },
+        "decisions": {
+          "all": {
+            "best": "arjun",
+            "confidence": 0.924,
+            "margin": 0.469,
+            "participant": "arjun",
+            "status": "matched"
+          },
+          "-arjun": {
+            "best": "daniel",
+            "confidence": 0.455,
+            "margin": 0.219,
+            "participant": null,
+            "status": "unknown"
+          },
+          "-daniel": {
+            "best": "arjun",
+            "confidence": 0.924,
+            "margin": 0.688,
+            "participant": "arjun",
+            "status": "matched"
+          },
+          "-michelle": {
+            "best": "arjun",
+            "confidence": 0.924,
+            "margin": 0.469,
+            "participant": "arjun",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "arjun",
+            "confidence": 0.924,
+            "margin": 0.469,
+            "participant": "arjun",
+            "status": "matched"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0133
       }
     },
     {
@@ -3894,6 +5685,66 @@
       }
     },
     {
+      "id": "sid-main-0027",
+      "t": 114.929,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 1",
+        "trigger_seg": "t0033",
+        "segments": 10,
+        "speech_s": 18.7,
+        "scores": {
+          "arjun": 0.535,
+          "daniel": 0.906,
+          "michelle": 0.179,
+          "sarah": 0.131
+        },
+        "decisions": {
+          "all": {
+            "best": "daniel",
+            "confidence": 0.906,
+            "margin": 0.371,
+            "participant": "daniel",
+            "status": "matched"
+          },
+          "-arjun": {
+            "best": "daniel",
+            "confidence": 0.906,
+            "margin": 0.727,
+            "participant": "daniel",
+            "status": "matched"
+          },
+          "-daniel": {
+            "best": "arjun",
+            "confidence": 0.535,
+            "margin": 0.356,
+            "participant": null,
+            "status": "unknown"
+          },
+          "-michelle": {
+            "best": "daniel",
+            "confidence": 0.906,
+            "margin": 0.371,
+            "participant": "daniel",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "daniel",
+            "confidence": 0.906,
+            "margin": 0.371,
+            "participant": "daniel",
+            "status": "matched"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0149
+      }
+    },
+    {
       "id": "e000178",
       "t": 116.018,
       "room": "main",
@@ -3985,6 +5836,66 @@
       }
     },
     {
+      "id": "sid-main-0028",
+      "t": 118.22,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 1",
+        "trigger_seg": "t0034",
+        "segments": 11,
+        "speech_s": 21.58,
+        "scores": {
+          "arjun": 0.538,
+          "daniel": 0.915,
+          "michelle": 0.182,
+          "sarah": 0.143
+        },
+        "decisions": {
+          "all": {
+            "best": "daniel",
+            "confidence": 0.915,
+            "margin": 0.377,
+            "participant": "daniel",
+            "status": "matched"
+          },
+          "-arjun": {
+            "best": "daniel",
+            "confidence": 0.915,
+            "margin": 0.733,
+            "participant": "daniel",
+            "status": "matched"
+          },
+          "-daniel": {
+            "best": "arjun",
+            "confidence": 0.538,
+            "margin": 0.356,
+            "participant": null,
+            "status": "unknown"
+          },
+          "-michelle": {
+            "best": "daniel",
+            "confidence": 0.915,
+            "margin": 0.377,
+            "participant": "daniel",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "daniel",
+            "confidence": 0.915,
+            "margin": 0.377,
+            "participant": "daniel",
+            "status": "matched"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0137
+      }
+    },
+    {
       "id": "e000183",
       "t": 119.598,
       "room": "main",
@@ -4039,6 +5950,66 @@
       },
       "timing": {
         "measured_s": 0.016
+      }
+    },
+    {
+      "id": "sid-main-0029",
+      "t": 120.125,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 1",
+        "trigger_seg": "t0035",
+        "segments": 12,
+        "speech_s": 22.8,
+        "scores": {
+          "arjun": 0.548,
+          "daniel": 0.913,
+          "michelle": 0.18,
+          "sarah": 0.145
+        },
+        "decisions": {
+          "all": {
+            "best": "daniel",
+            "confidence": 0.913,
+            "margin": 0.365,
+            "participant": "daniel",
+            "status": "matched"
+          },
+          "-arjun": {
+            "best": "daniel",
+            "confidence": 0.913,
+            "margin": 0.733,
+            "participant": "daniel",
+            "status": "matched"
+          },
+          "-daniel": {
+            "best": "arjun",
+            "confidence": 0.548,
+            "margin": 0.368,
+            "participant": null,
+            "status": "unknown"
+          },
+          "-michelle": {
+            "best": "daniel",
+            "confidence": 0.913,
+            "margin": 0.365,
+            "participant": "daniel",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "daniel",
+            "confidence": 0.913,
+            "margin": 0.365,
+            "participant": "daniel",
+            "status": "matched"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.013
       }
     },
     {
@@ -4272,6 +6243,66 @@
       },
       "timing": {
         "measured_s": 0.017
+      }
+    },
+    {
+      "id": "sid-main-0030",
+      "t": 124.855,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 2",
+        "trigger_seg": "t0036",
+        "segments": 8,
+        "speech_s": 34.38,
+        "scores": {
+          "arjun": 0.112,
+          "daniel": 0.185,
+          "michelle": 0.123,
+          "sarah": 0.94
+        },
+        "decisions": {
+          "all": {
+            "best": "sarah",
+            "confidence": 0.94,
+            "margin": 0.755,
+            "participant": "sarah",
+            "status": "matched"
+          },
+          "-arjun": {
+            "best": "sarah",
+            "confidence": 0.94,
+            "margin": 0.755,
+            "participant": "sarah",
+            "status": "matched"
+          },
+          "-daniel": {
+            "best": "sarah",
+            "confidence": 0.94,
+            "margin": 0.817,
+            "participant": "sarah",
+            "status": "matched"
+          },
+          "-michelle": {
+            "best": "sarah",
+            "confidence": 0.94,
+            "margin": 0.755,
+            "participant": "sarah",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "daniel",
+            "confidence": 0.185,
+            "margin": 0.062,
+            "participant": null,
+            "status": "unknown"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0157
       }
     },
     {
@@ -4520,6 +6551,66 @@
       }
     },
     {
+      "id": "sid-main-0031",
+      "t": 133.135,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 1",
+        "trigger_seg": "t0040",
+        "segments": 14,
+        "speech_s": 27.5,
+        "scores": {
+          "arjun": 0.541,
+          "daniel": 0.916,
+          "michelle": 0.17,
+          "sarah": 0.145
+        },
+        "decisions": {
+          "all": {
+            "best": "daniel",
+            "confidence": 0.916,
+            "margin": 0.375,
+            "participant": "daniel",
+            "status": "matched"
+          },
+          "-arjun": {
+            "best": "daniel",
+            "confidence": 0.916,
+            "margin": 0.746,
+            "participant": "daniel",
+            "status": "matched"
+          },
+          "-daniel": {
+            "best": "arjun",
+            "confidence": 0.541,
+            "margin": 0.371,
+            "participant": null,
+            "status": "unknown"
+          },
+          "-michelle": {
+            "best": "daniel",
+            "confidence": 0.916,
+            "margin": 0.375,
+            "participant": "daniel",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "daniel",
+            "confidence": 0.916,
+            "margin": 0.375,
+            "participant": "daniel",
+            "status": "matched"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0154
+      }
+    },
+    {
       "id": "e000209",
       "t": 134.384,
       "room": "main",
@@ -4668,6 +6759,95 @@
       }
     },
     {
+      "id": "sid-main-0032",
+      "t": 138.625,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 3",
+        "trigger_seg": "t0042",
+        "segments": 6,
+        "speech_s": 13.18,
+        "scores": {
+          "arjun": 0.201,
+          "daniel": 0.124,
+          "michelle": 0.895,
+          "sarah": 0.069
+        },
+        "decisions": {
+          "all": {
+            "best": "michelle",
+            "confidence": 0.895,
+            "margin": 0.694,
+            "participant": "michelle",
+            "status": "matched"
+          },
+          "-arjun": {
+            "best": "michelle",
+            "confidence": 0.895,
+            "margin": 0.771,
+            "participant": "michelle",
+            "status": "matched"
+          },
+          "-daniel": {
+            "best": "michelle",
+            "confidence": 0.895,
+            "margin": 0.694,
+            "participant": "michelle",
+            "status": "matched"
+          },
+          "-michelle": {
+            "best": "arjun",
+            "confidence": 0.201,
+            "margin": 0.077,
+            "participant": null,
+            "status": "unknown"
+          },
+          "-sarah": {
+            "best": "michelle",
+            "confidence": 0.895,
+            "margin": 0.694,
+            "participant": "michelle",
+            "status": "matched"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.015
+      }
+    },
+    {
+      "id": "ed-main-0008",
+      "t": 138.713,
+      "room": "main",
+      "type": "transcript.edit",
+      "level": 2,
+      "source": "editor",
+      "data": {
+        "action": "add",
+        "edit": {
+          "id": "ME8",
+          "seg": "t0039",
+          "original": "Duke",
+          "start": 12,
+          "end": 16,
+          "replacement": "dedupe",
+          "category": "term",
+          "reason": "The Postgres approach was proposed for dedupe; 'Duke' is likely a mishearing.",
+          "evidence": "Earlier: 'we lose the dedupe window'; 'unique constraint in Postgres'",
+          "confidence": "medium",
+          "status": "applied",
+          "rev": 1,
+          "proposed_t": 138.713
+        }
+      },
+      "timing": {
+        "measured_s": 3.713
+      }
+    },
+    {
       "id": "e000217",
       "t": 139.634,
       "room": "main",
@@ -4739,6 +6919,66 @@
       },
       "timing": {
         "measured_s": 0.009
+      }
+    },
+    {
+      "id": "sid-main-0033",
+      "t": 141.199,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 3",
+        "trigger_seg": "t0043",
+        "segments": 7,
+        "speech_s": 15.44,
+        "scores": {
+          "arjun": 0.211,
+          "daniel": 0.136,
+          "michelle": 0.903,
+          "sarah": 0.075
+        },
+        "decisions": {
+          "all": {
+            "best": "michelle",
+            "confidence": 0.903,
+            "margin": 0.692,
+            "participant": "michelle",
+            "status": "matched"
+          },
+          "-arjun": {
+            "best": "michelle",
+            "confidence": 0.903,
+            "margin": 0.767,
+            "participant": "michelle",
+            "status": "matched"
+          },
+          "-daniel": {
+            "best": "michelle",
+            "confidence": 0.903,
+            "margin": 0.692,
+            "participant": "michelle",
+            "status": "matched"
+          },
+          "-michelle": {
+            "best": "arjun",
+            "confidence": 0.211,
+            "margin": 0.075,
+            "participant": null,
+            "status": "unknown"
+          },
+          "-sarah": {
+            "best": "michelle",
+            "confidence": 0.903,
+            "margin": 0.692,
+            "participant": "michelle",
+            "status": "matched"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0066
       }
     },
     {
@@ -4870,6 +7110,66 @@
       },
       "timing": {
         "measured_s": 0.023
+      }
+    },
+    {
+      "id": "sid-main-0034",
+      "t": 146.427,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 2",
+        "trigger_seg": "t0045",
+        "segments": 10,
+        "speech_s": 38.44,
+        "scores": {
+          "arjun": 0.113,
+          "daniel": 0.182,
+          "michelle": 0.119,
+          "sarah": 0.942
+        },
+        "decisions": {
+          "all": {
+            "best": "sarah",
+            "confidence": 0.942,
+            "margin": 0.76,
+            "participant": "sarah",
+            "status": "matched"
+          },
+          "-arjun": {
+            "best": "sarah",
+            "confidence": 0.942,
+            "margin": 0.76,
+            "participant": "sarah",
+            "status": "matched"
+          },
+          "-daniel": {
+            "best": "sarah",
+            "confidence": 0.942,
+            "margin": 0.823,
+            "participant": "sarah",
+            "status": "matched"
+          },
+          "-michelle": {
+            "best": "sarah",
+            "confidence": 0.942,
+            "margin": 0.76,
+            "participant": "sarah",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "daniel",
+            "confidence": 0.182,
+            "margin": 0.063,
+            "participant": null,
+            "status": "unknown"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0181
       }
     },
     {
@@ -5268,6 +7568,66 @@
       }
     },
     {
+      "id": "sid-main-0035",
+      "t": 148.113,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 2",
+        "trigger_seg": "t0046",
+        "segments": 11,
+        "speech_s": 39.8,
+        "scores": {
+          "arjun": 0.118,
+          "daniel": 0.182,
+          "michelle": 0.12,
+          "sarah": 0.941
+        },
+        "decisions": {
+          "all": {
+            "best": "sarah",
+            "confidence": 0.941,
+            "margin": 0.759,
+            "participant": "sarah",
+            "status": "matched"
+          },
+          "-arjun": {
+            "best": "sarah",
+            "confidence": 0.941,
+            "margin": 0.759,
+            "participant": "sarah",
+            "status": "matched"
+          },
+          "-daniel": {
+            "best": "sarah",
+            "confidence": 0.941,
+            "margin": 0.821,
+            "participant": "sarah",
+            "status": "matched"
+          },
+          "-michelle": {
+            "best": "sarah",
+            "confidence": 0.941,
+            "margin": 0.759,
+            "participant": "sarah",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "daniel",
+            "confidence": 0.182,
+            "margin": 0.062,
+            "participant": null,
+            "status": "unknown"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0065
+      }
+    },
+    {
       "id": "e000241",
       "t": 149.342,
       "room": "main",
@@ -5339,6 +7699,66 @@
       },
       "timing": {
         "measured_s": 0.016
+      }
+    },
+    {
+      "id": "sid-main-0036",
+      "t": 151.389,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 1",
+        "trigger_seg": "t0047",
+        "segments": 15,
+        "speech_s": 30.18,
+        "scores": {
+          "arjun": 0.539,
+          "daniel": 0.921,
+          "michelle": 0.179,
+          "sarah": 0.154
+        },
+        "decisions": {
+          "all": {
+            "best": "daniel",
+            "confidence": 0.921,
+            "margin": 0.382,
+            "participant": "daniel",
+            "status": "matched"
+          },
+          "-arjun": {
+            "best": "daniel",
+            "confidence": 0.921,
+            "margin": 0.742,
+            "participant": "daniel",
+            "status": "matched"
+          },
+          "-daniel": {
+            "best": "arjun",
+            "confidence": 0.539,
+            "margin": 0.36,
+            "participant": null,
+            "status": "unknown"
+          },
+          "-michelle": {
+            "best": "daniel",
+            "confidence": 0.921,
+            "margin": 0.382,
+            "participant": "daniel",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "daniel",
+            "confidence": 0.921,
+            "margin": 0.382,
+            "participant": "daniel",
+            "status": "matched"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0145
       }
     },
     {
@@ -5504,6 +7924,66 @@
       },
       "timing": {
         "measured_s": 0.0
+      }
+    },
+    {
+      "id": "sid-main-0037",
+      "t": 158.265,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 1",
+        "trigger_seg": "t0048",
+        "segments": 17,
+        "speech_s": 36.48,
+        "scores": {
+          "arjun": 0.556,
+          "daniel": 0.919,
+          "michelle": 0.185,
+          "sarah": 0.164
+        },
+        "decisions": {
+          "all": {
+            "best": "daniel",
+            "confidence": 0.919,
+            "margin": 0.363,
+            "participant": "daniel",
+            "status": "matched"
+          },
+          "-arjun": {
+            "best": "daniel",
+            "confidence": 0.919,
+            "margin": 0.734,
+            "participant": "daniel",
+            "status": "matched"
+          },
+          "-daniel": {
+            "best": "arjun",
+            "confidence": 0.556,
+            "margin": 0.371,
+            "participant": "arjun",
+            "status": "matched"
+          },
+          "-michelle": {
+            "best": "daniel",
+            "confidence": 0.919,
+            "margin": 0.363,
+            "participant": "daniel",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "daniel",
+            "confidence": 0.919,
+            "margin": 0.363,
+            "participant": "daniel",
+            "status": "matched"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0138
       }
     },
     {
@@ -5730,6 +8210,66 @@
       }
     },
     {
+      "id": "sid-main-0038",
+      "t": 161.868,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 3",
+        "trigger_seg": "t0050",
+        "segments": 9,
+        "speech_s": 18.1,
+        "scores": {
+          "arjun": 0.221,
+          "daniel": 0.14,
+          "michelle": 0.9,
+          "sarah": 0.066
+        },
+        "decisions": {
+          "all": {
+            "best": "michelle",
+            "confidence": 0.9,
+            "margin": 0.679,
+            "participant": "michelle",
+            "status": "matched"
+          },
+          "-arjun": {
+            "best": "michelle",
+            "confidence": 0.9,
+            "margin": 0.76,
+            "participant": "michelle",
+            "status": "matched"
+          },
+          "-daniel": {
+            "best": "michelle",
+            "confidence": 0.9,
+            "margin": 0.679,
+            "participant": "michelle",
+            "status": "matched"
+          },
+          "-michelle": {
+            "best": "arjun",
+            "confidence": 0.221,
+            "margin": 0.081,
+            "participant": null,
+            "status": "unknown"
+          },
+          "-sarah": {
+            "best": "michelle",
+            "confidence": 0.9,
+            "margin": 0.679,
+            "participant": "michelle",
+            "status": "matched"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0145
+      }
+    },
+    {
       "id": "e000264",
       "t": 163.314,
       "room": "main",
@@ -5875,6 +8415,66 @@
       },
       "timing": {
         "measured_s": 0.016
+      }
+    },
+    {
+      "id": "sid-main-0039",
+      "t": 167.529,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 3",
+        "trigger_seg": "t0052",
+        "segments": 11,
+        "speech_s": 22.74,
+        "scores": {
+          "arjun": 0.223,
+          "daniel": 0.145,
+          "michelle": 0.9,
+          "sarah": 0.068
+        },
+        "decisions": {
+          "all": {
+            "best": "michelle",
+            "confidence": 0.9,
+            "margin": 0.677,
+            "participant": "michelle",
+            "status": "matched"
+          },
+          "-arjun": {
+            "best": "michelle",
+            "confidence": 0.9,
+            "margin": 0.755,
+            "participant": "michelle",
+            "status": "matched"
+          },
+          "-daniel": {
+            "best": "michelle",
+            "confidence": 0.9,
+            "margin": 0.677,
+            "participant": "michelle",
+            "status": "matched"
+          },
+          "-michelle": {
+            "best": "arjun",
+            "confidence": 0.223,
+            "margin": 0.078,
+            "participant": null,
+            "status": "unknown"
+          },
+          "-sarah": {
+            "best": "michelle",
+            "confidence": 0.9,
+            "margin": 0.677,
+            "participant": "michelle",
+            "status": "matched"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0152
       }
     },
     {
@@ -6057,6 +8657,66 @@
       },
       "timing": {
         "measured_s": 0.017
+      }
+    },
+    {
+      "id": "sid-main-0040",
+      "t": 174.651,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 2",
+        "trigger_seg": "t0054",
+        "segments": 13,
+        "speech_s": 46.12,
+        "scores": {
+          "arjun": 0.124,
+          "daniel": 0.187,
+          "michelle": 0.117,
+          "sarah": 0.943
+        },
+        "decisions": {
+          "all": {
+            "best": "sarah",
+            "confidence": 0.943,
+            "margin": 0.756,
+            "participant": "sarah",
+            "status": "matched"
+          },
+          "-arjun": {
+            "best": "sarah",
+            "confidence": 0.943,
+            "margin": 0.756,
+            "participant": "sarah",
+            "status": "matched"
+          },
+          "-daniel": {
+            "best": "sarah",
+            "confidence": 0.943,
+            "margin": 0.819,
+            "participant": "sarah",
+            "status": "matched"
+          },
+          "-michelle": {
+            "best": "sarah",
+            "confidence": 0.943,
+            "margin": 0.756,
+            "participant": "sarah",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "daniel",
+            "confidence": 0.187,
+            "margin": 0.063,
+            "participant": null,
+            "status": "unknown"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.015
       }
     },
     {
@@ -6311,6 +8971,66 @@
       }
     },
     {
+      "id": "sid-main-0041",
+      "t": 179.085,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 4",
+        "trigger_seg": "t0056",
+        "segments": 15,
+        "speech_s": 43.08,
+        "scores": {
+          "arjun": 0.929,
+          "daniel": 0.458,
+          "michelle": 0.233,
+          "sarah": 0.131
+        },
+        "decisions": {
+          "all": {
+            "best": "arjun",
+            "confidence": 0.929,
+            "margin": 0.471,
+            "participant": "arjun",
+            "status": "matched"
+          },
+          "-arjun": {
+            "best": "daniel",
+            "confidence": 0.458,
+            "margin": 0.225,
+            "participant": null,
+            "status": "unknown"
+          },
+          "-daniel": {
+            "best": "arjun",
+            "confidence": 0.929,
+            "margin": 0.696,
+            "participant": "arjun",
+            "status": "matched"
+          },
+          "-michelle": {
+            "best": "arjun",
+            "confidence": 0.929,
+            "margin": 0.471,
+            "participant": "arjun",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "arjun",
+            "confidence": 0.929,
+            "margin": 0.471,
+            "participant": "arjun",
+            "status": "matched"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0152
+      }
+    },
+    {
       "id": "e000293",
       "t": 180.459,
       "room": "main",
@@ -6459,6 +9179,95 @@
       }
     },
     {
+      "id": "sid-main-0042",
+      "t": 184.535,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 2",
+        "trigger_seg": "t0058",
+        "segments": 15,
+        "speech_s": 50.68,
+        "scores": {
+          "arjun": 0.128,
+          "daniel": 0.188,
+          "michelle": 0.115,
+          "sarah": 0.946
+        },
+        "decisions": {
+          "all": {
+            "best": "sarah",
+            "confidence": 0.946,
+            "margin": 0.758,
+            "participant": "sarah",
+            "status": "matched"
+          },
+          "-arjun": {
+            "best": "sarah",
+            "confidence": 0.946,
+            "margin": 0.758,
+            "participant": "sarah",
+            "status": "matched"
+          },
+          "-daniel": {
+            "best": "sarah",
+            "confidence": 0.946,
+            "margin": 0.818,
+            "participant": "sarah",
+            "status": "matched"
+          },
+          "-michelle": {
+            "best": "sarah",
+            "confidence": 0.946,
+            "margin": 0.758,
+            "participant": "sarah",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "daniel",
+            "confidence": 0.188,
+            "margin": 0.06,
+            "participant": null,
+            "status": "unknown"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0149
+      }
+    },
+    {
+      "id": "ed-main-0009",
+      "t": 184.844,
+      "room": "main",
+      "type": "transcript.edit",
+      "level": 2,
+      "source": "editor",
+      "data": {
+        "action": "add",
+        "edit": {
+          "id": "ME9",
+          "seg": "t0053",
+          "original": "dark",
+          "start": 7,
+          "end": 11,
+          "replacement": "draft",
+          "category": "word",
+          "reason": "Sarah is likely referring to her design draft; 'In the dark' makes little sense here.",
+          "evidence": "Earlier: 'Sarah, you wrote the doc?'; 'The doc says email and push for V1'",
+          "confidence": "low",
+          "status": "suggestion",
+          "rev": 1,
+          "proposed_t": 184.844
+        }
+      },
+      "timing": {
+        "measured_s": 4.844
+      }
+    },
+    {
       "id": "e000301",
       "t": 186.159,
       "room": "main",
@@ -6530,6 +9339,66 @@
       },
       "timing": {
         "measured_s": 0.016
+      }
+    },
+    {
+      "id": "sid-main-0043",
+      "t": 187.871,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 3",
+        "trigger_seg": "t0059",
+        "segments": 12,
+        "speech_s": 25.14,
+        "scores": {
+          "arjun": 0.213,
+          "daniel": 0.142,
+          "michelle": 0.897,
+          "sarah": 0.084
+        },
+        "decisions": {
+          "all": {
+            "best": "michelle",
+            "confidence": 0.897,
+            "margin": 0.684,
+            "participant": "michelle",
+            "status": "matched"
+          },
+          "-arjun": {
+            "best": "michelle",
+            "confidence": 0.897,
+            "margin": 0.755,
+            "participant": "michelle",
+            "status": "matched"
+          },
+          "-daniel": {
+            "best": "michelle",
+            "confidence": 0.897,
+            "margin": 0.684,
+            "participant": "michelle",
+            "status": "matched"
+          },
+          "-michelle": {
+            "best": "arjun",
+            "confidence": 0.213,
+            "margin": 0.071,
+            "participant": null,
+            "status": "unknown"
+          },
+          "-sarah": {
+            "best": "michelle",
+            "confidence": 0.897,
+            "margin": 0.684,
+            "participant": "michelle",
+            "status": "matched"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0148
       }
     },
     {
@@ -6647,6 +9516,66 @@
       }
     },
     {
+      "id": "sid-main-0044",
+      "t": 190.995,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 4",
+        "trigger_seg": "t0061",
+        "segments": 17,
+        "speech_s": 45.54,
+        "scores": {
+          "arjun": 0.934,
+          "daniel": 0.461,
+          "michelle": 0.229,
+          "sarah": 0.128
+        },
+        "decisions": {
+          "all": {
+            "best": "arjun",
+            "confidence": 0.934,
+            "margin": 0.473,
+            "participant": "arjun",
+            "status": "matched"
+          },
+          "-arjun": {
+            "best": "daniel",
+            "confidence": 0.461,
+            "margin": 0.232,
+            "participant": null,
+            "status": "unknown"
+          },
+          "-daniel": {
+            "best": "arjun",
+            "confidence": 0.934,
+            "margin": 0.705,
+            "participant": "arjun",
+            "status": "matched"
+          },
+          "-michelle": {
+            "best": "arjun",
+            "confidence": 0.934,
+            "margin": 0.473,
+            "participant": "arjun",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "arjun",
+            "confidence": 0.934,
+            "margin": 0.473,
+            "participant": "arjun",
+            "status": "matched"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0148
+      }
+    },
+    {
       "id": "e000311",
       "t": 192.004,
       "room": "main",
@@ -6735,6 +9664,66 @@
       },
       "timing": {
         "measured_s": 0.008
+      }
+    },
+    {
+      "id": "sid-main-0045",
+      "t": 194.418,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 4",
+        "trigger_seg": "t0062",
+        "segments": 18,
+        "speech_s": 48.6,
+        "scores": {
+          "arjun": 0.936,
+          "daniel": 0.458,
+          "michelle": 0.227,
+          "sarah": 0.127
+        },
+        "decisions": {
+          "all": {
+            "best": "arjun",
+            "confidence": 0.936,
+            "margin": 0.478,
+            "participant": "arjun",
+            "status": "matched"
+          },
+          "-arjun": {
+            "best": "daniel",
+            "confidence": 0.458,
+            "margin": 0.231,
+            "participant": null,
+            "status": "unknown"
+          },
+          "-daniel": {
+            "best": "arjun",
+            "confidence": 0.936,
+            "margin": 0.709,
+            "participant": "arjun",
+            "status": "matched"
+          },
+          "-michelle": {
+            "best": "arjun",
+            "confidence": 0.936,
+            "margin": 0.478,
+            "participant": "arjun",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "arjun",
+            "confidence": 0.936,
+            "margin": 0.478,
+            "participant": "arjun",
+            "status": "matched"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0067
       }
     },
     {
@@ -7062,6 +10051,66 @@
       }
     },
     {
+      "id": "sid-main-0046",
+      "t": 201.949,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 1",
+        "trigger_seg": "t0065",
+        "segments": 20,
+        "speech_s": 41.88,
+        "scores": {
+          "arjun": 0.555,
+          "daniel": 0.918,
+          "michelle": 0.191,
+          "sarah": 0.16
+        },
+        "decisions": {
+          "all": {
+            "best": "daniel",
+            "confidence": 0.918,
+            "margin": 0.363,
+            "participant": "daniel",
+            "status": "matched"
+          },
+          "-arjun": {
+            "best": "daniel",
+            "confidence": 0.918,
+            "margin": 0.727,
+            "participant": "daniel",
+            "status": "matched"
+          },
+          "-daniel": {
+            "best": "arjun",
+            "confidence": 0.555,
+            "margin": 0.364,
+            "participant": "arjun",
+            "status": "matched"
+          },
+          "-michelle": {
+            "best": "daniel",
+            "confidence": 0.918,
+            "margin": 0.363,
+            "participant": "daniel",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "daniel",
+            "confidence": 0.918,
+            "margin": 0.363,
+            "participant": "daniel",
+            "status": "matched"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0151
+      }
+    },
+    {
       "id": "e000331",
       "t": 203.062,
       "room": "main",
@@ -7116,6 +10165,66 @@
       },
       "timing": {
         "measured_s": 0.015
+      }
+    },
+    {
+      "id": "sid-main-0047",
+      "t": 203.94,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 2",
+        "trigger_seg": "t0066",
+        "segments": 16,
+        "speech_s": 52.16,
+        "scores": {
+          "arjun": 0.125,
+          "daniel": 0.187,
+          "michelle": 0.117,
+          "sarah": 0.946
+        },
+        "decisions": {
+          "all": {
+            "best": "sarah",
+            "confidence": 0.946,
+            "margin": 0.759,
+            "participant": "sarah",
+            "status": "matched"
+          },
+          "-arjun": {
+            "best": "sarah",
+            "confidence": 0.946,
+            "margin": 0.759,
+            "participant": "sarah",
+            "status": "matched"
+          },
+          "-daniel": {
+            "best": "sarah",
+            "confidence": 0.946,
+            "margin": 0.821,
+            "participant": "sarah",
+            "status": "matched"
+          },
+          "-michelle": {
+            "best": "sarah",
+            "confidence": 0.946,
+            "margin": 0.759,
+            "participant": "sarah",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "daniel",
+            "confidence": 0.187,
+            "margin": 0.062,
+            "participant": null,
+            "status": "unknown"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0146
       }
     },
     {
@@ -7199,6 +10308,66 @@
       }
     },
     {
+      "id": "sid-main-0048",
+      "t": 206.347,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 4",
+        "trigger_seg": "t0067",
+        "segments": 20,
+        "speech_s": 50.46,
+        "scores": {
+          "arjun": 0.936,
+          "daniel": 0.457,
+          "michelle": 0.229,
+          "sarah": 0.124
+        },
+        "decisions": {
+          "all": {
+            "best": "arjun",
+            "confidence": 0.936,
+            "margin": 0.479,
+            "participant": "arjun",
+            "status": "matched"
+          },
+          "-arjun": {
+            "best": "daniel",
+            "confidence": 0.457,
+            "margin": 0.228,
+            "participant": null,
+            "status": "unknown"
+          },
+          "-daniel": {
+            "best": "arjun",
+            "confidence": 0.936,
+            "margin": 0.707,
+            "participant": "arjun",
+            "status": "matched"
+          },
+          "-michelle": {
+            "best": "arjun",
+            "confidence": 0.936,
+            "margin": 0.479,
+            "participant": "arjun",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "arjun",
+            "confidence": 0.936,
+            "margin": 0.479,
+            "participant": "arjun",
+            "status": "matched"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0063
+      }
+    },
+    {
       "id": "e000338",
       "t": 207.648,
       "room": "main",
@@ -7273,6 +10442,66 @@
       }
     },
     {
+      "id": "sid-main-0049",
+      "t": 208.804,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 4",
+        "trigger_seg": "t0068",
+        "segments": 21,
+        "speech_s": 52.48,
+        "scores": {
+          "arjun": 0.938,
+          "daniel": 0.456,
+          "michelle": 0.229,
+          "sarah": 0.121
+        },
+        "decisions": {
+          "all": {
+            "best": "arjun",
+            "confidence": 0.938,
+            "margin": 0.482,
+            "participant": "arjun",
+            "status": "matched"
+          },
+          "-arjun": {
+            "best": "daniel",
+            "confidence": 0.456,
+            "margin": 0.227,
+            "participant": null,
+            "status": "unknown"
+          },
+          "-daniel": {
+            "best": "arjun",
+            "confidence": 0.938,
+            "margin": 0.709,
+            "participant": "arjun",
+            "status": "matched"
+          },
+          "-michelle": {
+            "best": "arjun",
+            "confidence": 0.938,
+            "margin": 0.482,
+            "participant": "arjun",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "arjun",
+            "confidence": 0.938,
+            "margin": 0.482,
+            "participant": "arjun",
+            "status": "matched"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0135
+      }
+    },
+    {
       "id": "e000342",
       "t": 209.911,
       "room": "main",
@@ -7344,6 +10573,66 @@
       },
       "timing": {
         "measured_s": 0.016
+      }
+    },
+    {
+      "id": "sid-main-0050",
+      "t": 211.123,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 4",
+        "trigger_seg": "t0069",
+        "segments": 22,
+        "speech_s": 54.24,
+        "scores": {
+          "arjun": 0.938,
+          "daniel": 0.454,
+          "michelle": 0.23,
+          "sarah": 0.117
+        },
+        "decisions": {
+          "all": {
+            "best": "arjun",
+            "confidence": 0.938,
+            "margin": 0.484,
+            "participant": "arjun",
+            "status": "matched"
+          },
+          "-arjun": {
+            "best": "daniel",
+            "confidence": 0.454,
+            "margin": 0.224,
+            "participant": null,
+            "status": "unknown"
+          },
+          "-daniel": {
+            "best": "arjun",
+            "confidence": 0.938,
+            "margin": 0.708,
+            "participant": "arjun",
+            "status": "matched"
+          },
+          "-michelle": {
+            "best": "arjun",
+            "confidence": 0.938,
+            "margin": 0.484,
+            "participant": "arjun",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "arjun",
+            "confidence": 0.938,
+            "margin": 0.484,
+            "participant": "arjun",
+            "status": "matched"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0146
       }
     },
     {
@@ -7553,6 +10842,66 @@
       }
     },
     {
+      "id": "sid-main-0051",
+      "t": 214.131,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 2",
+        "trigger_seg": "t0070",
+        "segments": 17,
+        "speech_s": 54.78,
+        "scores": {
+          "arjun": 0.125,
+          "daniel": 0.186,
+          "michelle": 0.113,
+          "sarah": 0.946
+        },
+        "decisions": {
+          "all": {
+            "best": "sarah",
+            "confidence": 0.946,
+            "margin": 0.76,
+            "participant": "sarah",
+            "status": "matched"
+          },
+          "-arjun": {
+            "best": "sarah",
+            "confidence": 0.946,
+            "margin": 0.76,
+            "participant": "sarah",
+            "status": "matched"
+          },
+          "-daniel": {
+            "best": "sarah",
+            "confidence": 0.946,
+            "margin": 0.821,
+            "participant": "sarah",
+            "status": "matched"
+          },
+          "-michelle": {
+            "best": "sarah",
+            "confidence": 0.946,
+            "margin": 0.76,
+            "participant": "sarah",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "daniel",
+            "confidence": 0.186,
+            "margin": 0.061,
+            "participant": null,
+            "status": "unknown"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0148
+      }
+    },
+    {
       "id": "e000354",
       "t": 215.25,
       "room": "main",
@@ -7610,6 +10959,66 @@
       }
     },
     {
+      "id": "sid-main-0052",
+      "t": 215.992,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 2",
+        "trigger_seg": "t0071",
+        "segments": 18,
+        "speech_s": 56.22,
+        "scores": {
+          "arjun": 0.126,
+          "daniel": 0.185,
+          "michelle": 0.115,
+          "sarah": 0.946
+        },
+        "decisions": {
+          "all": {
+            "best": "sarah",
+            "confidence": 0.946,
+            "margin": 0.761,
+            "participant": "sarah",
+            "status": "matched"
+          },
+          "-arjun": {
+            "best": "sarah",
+            "confidence": 0.946,
+            "margin": 0.761,
+            "participant": "sarah",
+            "status": "matched"
+          },
+          "-daniel": {
+            "best": "sarah",
+            "confidence": 0.946,
+            "margin": 0.82,
+            "participant": "sarah",
+            "status": "matched"
+          },
+          "-michelle": {
+            "best": "sarah",
+            "confidence": 0.946,
+            "margin": 0.761,
+            "participant": "sarah",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "daniel",
+            "confidence": 0.185,
+            "margin": 0.059,
+            "participant": null,
+            "status": "unknown"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0149
+      }
+    },
+    {
       "id": "e000357",
       "t": 217.497,
       "room": "main",
@@ -7641,6 +11050,35 @@
       },
       "timing": {
         "measured_s": 0.072
+      }
+    },
+    {
+      "id": "ed-main-0010",
+      "t": 218.699,
+      "room": "main",
+      "type": "transcript.edit",
+      "level": 2,
+      "source": "editor",
+      "data": {
+        "action": "revise",
+        "edit": {
+          "id": "ME9",
+          "seg": "t0053",
+          "original": "dark",
+          "start": 7,
+          "end": 11,
+          "replacement": "doc",
+          "category": "word",
+          "reason": "Sarah is likely confirming what her design doc says; 'dark' sounds like 'doc'.",
+          "evidence": "Earlier: 'Sarah, you wrote the doc?', 'The doc says email and push for V1'",
+          "confidence": "low",
+          "status": "suggestion",
+          "rev": 2,
+          "proposed_t": 184.844
+        }
+      },
+      "timing": {
+        "measured_s": 8.699
       }
     },
     {
@@ -7698,6 +11136,66 @@
       },
       "timing": {
         "measured_s": 0.025
+      }
+    },
+    {
+      "id": "sid-main-0053",
+      "t": 219.552,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 4",
+        "trigger_seg": "t0072",
+        "segments": 23,
+        "speech_s": 57.04,
+        "scores": {
+          "arjun": 0.939,
+          "daniel": 0.459,
+          "michelle": 0.232,
+          "sarah": 0.116
+        },
+        "decisions": {
+          "all": {
+            "best": "arjun",
+            "confidence": 0.939,
+            "margin": 0.48,
+            "participant": "arjun",
+            "status": "matched"
+          },
+          "-arjun": {
+            "best": "daniel",
+            "confidence": 0.459,
+            "margin": 0.227,
+            "participant": null,
+            "status": "unknown"
+          },
+          "-daniel": {
+            "best": "arjun",
+            "confidence": 0.939,
+            "margin": 0.707,
+            "participant": "arjun",
+            "status": "matched"
+          },
+          "-michelle": {
+            "best": "arjun",
+            "confidence": 0.939,
+            "margin": 0.48,
+            "participant": "arjun",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "arjun",
+            "confidence": 0.939,
+            "margin": 0.48,
+            "participant": "arjun",
+            "status": "matched"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0147
       }
     },
     {
@@ -7792,6 +11290,66 @@
       }
     },
     {
+      "id": "sid-main-0054",
+      "t": 222.725,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 4",
+        "trigger_seg": "t0073",
+        "segments": 24,
+        "speech_s": 59.9,
+        "scores": {
+          "arjun": 0.941,
+          "daniel": 0.454,
+          "michelle": 0.23,
+          "sarah": 0.116
+        },
+        "decisions": {
+          "all": {
+            "best": "arjun",
+            "confidence": 0.941,
+            "margin": 0.487,
+            "participant": "arjun",
+            "status": "matched"
+          },
+          "-arjun": {
+            "best": "daniel",
+            "confidence": 0.454,
+            "margin": 0.224,
+            "participant": null,
+            "status": "unknown"
+          },
+          "-daniel": {
+            "best": "arjun",
+            "confidence": 0.941,
+            "margin": 0.711,
+            "participant": "arjun",
+            "status": "matched"
+          },
+          "-michelle": {
+            "best": "arjun",
+            "confidence": 0.941,
+            "margin": 0.487,
+            "participant": "arjun",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "arjun",
+            "confidence": 0.941,
+            "margin": 0.487,
+            "participant": "arjun",
+            "status": "matched"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0149
+      }
+    },
+    {
       "id": "e000367",
       "t": 223.764,
       "room": "main",
@@ -7880,6 +11438,66 @@
       },
       "timing": {
         "measured_s": 0.018
+      }
+    },
+    {
+      "id": "sid-main-0055",
+      "t": 226.731,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 4",
+        "trigger_seg": "t0074",
+        "segments": 25,
+        "speech_s": 63.5,
+        "scores": {
+          "arjun": 0.941,
+          "daniel": 0.449,
+          "michelle": 0.228,
+          "sarah": 0.111
+        },
+        "decisions": {
+          "all": {
+            "best": "arjun",
+            "confidence": 0.941,
+            "margin": 0.492,
+            "participant": "arjun",
+            "status": "matched"
+          },
+          "-arjun": {
+            "best": "daniel",
+            "confidence": 0.449,
+            "margin": 0.221,
+            "participant": null,
+            "status": "unknown"
+          },
+          "-daniel": {
+            "best": "arjun",
+            "confidence": 0.941,
+            "margin": 0.713,
+            "participant": "arjun",
+            "status": "matched"
+          },
+          "-michelle": {
+            "best": "arjun",
+            "confidence": 0.941,
+            "margin": 0.492,
+            "participant": "arjun",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "arjun",
+            "confidence": 0.941,
+            "margin": 0.492,
+            "participant": "arjun",
+            "status": "matched"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.015
       }
     },
     {
@@ -7977,6 +11595,66 @@
       },
       "timing": {
         "measured_s": 0.016
+      }
+    },
+    {
+      "id": "sid-main-0056",
+      "t": 230.095,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 1",
+        "trigger_seg": "t0076",
+        "segments": 21,
+        "speech_s": 43.64,
+        "scores": {
+          "arjun": 0.548,
+          "daniel": 0.92,
+          "michelle": 0.191,
+          "sarah": 0.16
+        },
+        "decisions": {
+          "all": {
+            "best": "daniel",
+            "confidence": 0.92,
+            "margin": 0.372,
+            "participant": "daniel",
+            "status": "matched"
+          },
+          "-arjun": {
+            "best": "daniel",
+            "confidence": 0.92,
+            "margin": 0.729,
+            "participant": "daniel",
+            "status": "matched"
+          },
+          "-daniel": {
+            "best": "arjun",
+            "confidence": 0.548,
+            "margin": 0.357,
+            "participant": null,
+            "status": "unknown"
+          },
+          "-michelle": {
+            "best": "daniel",
+            "confidence": 0.92,
+            "margin": 0.372,
+            "participant": "daniel",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "daniel",
+            "confidence": 0.92,
+            "margin": 0.372,
+            "participant": "daniel",
+            "status": "matched"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0147
       }
     },
     {
@@ -8176,6 +11854,66 @@
       }
     },
     {
+      "id": "sid-main-0057",
+      "t": 234.027,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 1",
+        "trigger_seg": "t0077",
+        "segments": 22,
+        "speech_s": 47.08,
+        "scores": {
+          "arjun": 0.542,
+          "daniel": 0.921,
+          "michelle": 0.189,
+          "sarah": 0.156
+        },
+        "decisions": {
+          "all": {
+            "best": "daniel",
+            "confidence": 0.921,
+            "margin": 0.379,
+            "participant": "daniel",
+            "status": "matched"
+          },
+          "-arjun": {
+            "best": "daniel",
+            "confidence": 0.921,
+            "margin": 0.732,
+            "participant": "daniel",
+            "status": "matched"
+          },
+          "-daniel": {
+            "best": "arjun",
+            "confidence": 0.542,
+            "margin": 0.353,
+            "participant": null,
+            "status": "unknown"
+          },
+          "-michelle": {
+            "best": "daniel",
+            "confidence": 0.921,
+            "margin": 0.379,
+            "participant": "daniel",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "daniel",
+            "confidence": 0.921,
+            "margin": 0.379,
+            "participant": "daniel",
+            "status": "matched"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.015
+      }
+    },
+    {
       "id": "e000385",
       "t": 235.289,
       "room": "main",
@@ -8287,6 +12025,66 @@
       },
       "timing": {
         "measured_s": 0.016
+      }
+    },
+    {
+      "id": "sid-main-0058",
+      "t": 237.603,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 1",
+        "trigger_seg": "t0079",
+        "segments": 24,
+        "speech_s": 49.48,
+        "scores": {
+          "arjun": 0.538,
+          "daniel": 0.919,
+          "michelle": 0.188,
+          "sarah": 0.153
+        },
+        "decisions": {
+          "all": {
+            "best": "daniel",
+            "confidence": 0.919,
+            "margin": 0.381,
+            "participant": "daniel",
+            "status": "matched"
+          },
+          "-arjun": {
+            "best": "daniel",
+            "confidence": 0.919,
+            "margin": 0.731,
+            "participant": "daniel",
+            "status": "matched"
+          },
+          "-daniel": {
+            "best": "arjun",
+            "confidence": 0.538,
+            "margin": 0.35,
+            "participant": null,
+            "status": "unknown"
+          },
+          "-michelle": {
+            "best": "daniel",
+            "confidence": 0.919,
+            "margin": 0.381,
+            "participant": "daniel",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "daniel",
+            "confidence": 0.919,
+            "margin": 0.381,
+            "participant": "daniel",
+            "status": "matched"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0147
       }
     },
     {
@@ -8438,6 +12236,66 @@
       }
     },
     {
+      "id": "sid-main-0059",
+      "t": 242.96,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 4",
+        "trigger_seg": "t0081",
+        "segments": 27,
+        "speech_s": 68.14,
+        "scores": {
+          "arjun": 0.944,
+          "daniel": 0.452,
+          "michelle": 0.225,
+          "sarah": 0.113
+        },
+        "decisions": {
+          "all": {
+            "best": "arjun",
+            "confidence": 0.944,
+            "margin": 0.492,
+            "participant": "arjun",
+            "status": "matched"
+          },
+          "-arjun": {
+            "best": "daniel",
+            "confidence": 0.452,
+            "margin": 0.227,
+            "participant": null,
+            "status": "unknown"
+          },
+          "-daniel": {
+            "best": "arjun",
+            "confidence": 0.944,
+            "margin": 0.719,
+            "participant": "arjun",
+            "status": "matched"
+          },
+          "-michelle": {
+            "best": "arjun",
+            "confidence": 0.944,
+            "margin": 0.492,
+            "participant": "arjun",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "arjun",
+            "confidence": 0.944,
+            "margin": 0.492,
+            "participant": "arjun",
+            "status": "matched"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0067
+      }
+    },
+    {
       "id": "e000399",
       "t": 244.307,
       "room": "main",
@@ -8560,6 +12418,66 @@
       },
       "timing": {
         "measured_s": 0.016
+      }
+    },
+    {
+      "id": "sid-main-0060",
+      "t": 248.983,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 3",
+        "trigger_seg": "t0082",
+        "segments": 13,
+        "speech_s": 30.46,
+        "scores": {
+          "arjun": 0.219,
+          "daniel": 0.135,
+          "michelle": 0.902,
+          "sarah": 0.074
+        },
+        "decisions": {
+          "all": {
+            "best": "michelle",
+            "confidence": 0.902,
+            "margin": 0.683,
+            "participant": "michelle",
+            "status": "matched"
+          },
+          "-arjun": {
+            "best": "michelle",
+            "confidence": 0.902,
+            "margin": 0.767,
+            "participant": "michelle",
+            "status": "matched"
+          },
+          "-daniel": {
+            "best": "michelle",
+            "confidence": 0.902,
+            "margin": 0.683,
+            "participant": "michelle",
+            "status": "matched"
+          },
+          "-michelle": {
+            "best": "arjun",
+            "confidence": 0.219,
+            "margin": 0.084,
+            "participant": null,
+            "status": "unknown"
+          },
+          "-sarah": {
+            "best": "michelle",
+            "confidence": 0.902,
+            "margin": 0.683,
+            "participant": "michelle",
+            "status": "matched"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.015
       }
     },
     {
@@ -8924,6 +12842,66 @@
       }
     },
     {
+      "id": "sid-main-0061",
+      "t": 253.559,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 2",
+        "trigger_seg": "t0084",
+        "segments": 19,
+        "speech_s": 58.86,
+        "scores": {
+          "arjun": 0.124,
+          "daniel": 0.186,
+          "michelle": 0.115,
+          "sarah": 0.947
+        },
+        "decisions": {
+          "all": {
+            "best": "sarah",
+            "confidence": 0.947,
+            "margin": 0.761,
+            "participant": "sarah",
+            "status": "matched"
+          },
+          "-arjun": {
+            "best": "sarah",
+            "confidence": 0.947,
+            "margin": 0.761,
+            "participant": "sarah",
+            "status": "matched"
+          },
+          "-daniel": {
+            "best": "sarah",
+            "confidence": 0.947,
+            "margin": 0.823,
+            "participant": "sarah",
+            "status": "matched"
+          },
+          "-michelle": {
+            "best": "sarah",
+            "confidence": 0.947,
+            "margin": 0.761,
+            "participant": "sarah",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "daniel",
+            "confidence": 0.186,
+            "margin": 0.062,
+            "participant": null,
+            "status": "unknown"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.007
+      }
+    },
+    {
       "id": "e000420",
       "t": 254.615,
       "room": "main",
@@ -9015,6 +12993,66 @@
       }
     },
     {
+      "id": "sid-main-0062",
+      "t": 257.211,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 2",
+        "trigger_seg": "t0085",
+        "segments": 20,
+        "speech_s": 62.12,
+        "scores": {
+          "arjun": 0.12,
+          "daniel": 0.185,
+          "michelle": 0.117,
+          "sarah": 0.947
+        },
+        "decisions": {
+          "all": {
+            "best": "sarah",
+            "confidence": 0.947,
+            "margin": 0.762,
+            "participant": "sarah",
+            "status": "matched"
+          },
+          "-arjun": {
+            "best": "sarah",
+            "confidence": 0.947,
+            "margin": 0.762,
+            "participant": "sarah",
+            "status": "matched"
+          },
+          "-daniel": {
+            "best": "sarah",
+            "confidence": 0.947,
+            "margin": 0.827,
+            "participant": "sarah",
+            "status": "matched"
+          },
+          "-michelle": {
+            "best": "sarah",
+            "confidence": 0.947,
+            "margin": 0.762,
+            "participant": "sarah",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "daniel",
+            "confidence": 0.185,
+            "margin": 0.065,
+            "participant": null,
+            "status": "unknown"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0198
+      }
+    },
+    {
       "id": "e000425",
       "t": 258.403,
       "room": "main",
@@ -9089,6 +13127,66 @@
       }
     },
     {
+      "id": "sid-main-0063",
+      "t": 260.123,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 1",
+        "trigger_seg": "t0086",
+        "segments": 25,
+        "speech_s": 51.8,
+        "scores": {
+          "arjun": 0.538,
+          "daniel": 0.924,
+          "michelle": 0.189,
+          "sarah": 0.154
+        },
+        "decisions": {
+          "all": {
+            "best": "daniel",
+            "confidence": 0.924,
+            "margin": 0.386,
+            "participant": "daniel",
+            "status": "matched"
+          },
+          "-arjun": {
+            "best": "daniel",
+            "confidence": 0.924,
+            "margin": 0.735,
+            "participant": "daniel",
+            "status": "matched"
+          },
+          "-daniel": {
+            "best": "arjun",
+            "confidence": 0.538,
+            "margin": 0.349,
+            "participant": null,
+            "status": "unknown"
+          },
+          "-michelle": {
+            "best": "daniel",
+            "confidence": 0.924,
+            "margin": 0.386,
+            "participant": "daniel",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "daniel",
+            "confidence": 0.924,
+            "margin": 0.386,
+            "participant": "daniel",
+            "status": "matched"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0159
+      }
+    },
+    {
       "id": "e000429",
       "t": 261.567,
       "room": "main",
@@ -9103,6 +13201,35 @@
       },
       "timing": {
         "measured_s": 0.166
+      }
+    },
+    {
+      "id": "ed-main-0011",
+      "t": 261.582,
+      "room": "main",
+      "type": "transcript.edit",
+      "level": 2,
+      "source": "editor",
+      "data": {
+        "action": "add",
+        "edit": {
+          "id": "ME10",
+          "seg": "t0044",
+          "original": "SMSs",
+          "start": 0,
+          "end": 4,
+          "replacement": "SMS, yes",
+          "category": "word",
+          "reason": "Sarah seems to agree before raising concerns; 'SMSs' may be 'SMS, yes' run together.",
+          "evidence": "Next line: 'It's the expensive one though'",
+          "confidence": "low",
+          "status": "suggestion",
+          "rev": 1,
+          "proposed_t": 261.582
+        }
+      },
+      "timing": {
+        "measured_s": 6.582
       }
     },
     {
@@ -9234,6 +13361,66 @@
       },
       "timing": {
         "measured_s": 0.017
+      }
+    },
+    {
+      "id": "sid-main-0064",
+      "t": 265.702,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 1",
+        "trigger_seg": "t0088",
+        "segments": 27,
+        "speech_s": 56.06,
+        "scores": {
+          "arjun": 0.547,
+          "daniel": 0.922,
+          "michelle": 0.192,
+          "sarah": 0.152
+        },
+        "decisions": {
+          "all": {
+            "best": "daniel",
+            "confidence": 0.922,
+            "margin": 0.375,
+            "participant": "daniel",
+            "status": "matched"
+          },
+          "-arjun": {
+            "best": "daniel",
+            "confidence": 0.922,
+            "margin": 0.73,
+            "participant": "daniel",
+            "status": "matched"
+          },
+          "-daniel": {
+            "best": "arjun",
+            "confidence": 0.547,
+            "margin": 0.355,
+            "participant": null,
+            "status": "unknown"
+          },
+          "-michelle": {
+            "best": "daniel",
+            "confidence": 0.922,
+            "margin": 0.375,
+            "participant": "daniel",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "daniel",
+            "confidence": 0.922,
+            "margin": 0.375,
+            "participant": "daniel",
+            "status": "matched"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0151
       }
     },
     {
@@ -9553,6 +13740,66 @@
       }
     },
     {
+      "id": "sid-main-0065",
+      "t": 272.317,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 1",
+        "trigger_seg": "t0093",
+        "segments": 30,
+        "speech_s": 58.84,
+        "scores": {
+          "arjun": 0.546,
+          "daniel": 0.923,
+          "michelle": 0.197,
+          "sarah": 0.153
+        },
+        "decisions": {
+          "all": {
+            "best": "daniel",
+            "confidence": 0.923,
+            "margin": 0.377,
+            "participant": "daniel",
+            "status": "matched"
+          },
+          "-arjun": {
+            "best": "daniel",
+            "confidence": 0.923,
+            "margin": 0.726,
+            "participant": "daniel",
+            "status": "matched"
+          },
+          "-daniel": {
+            "best": "arjun",
+            "confidence": 0.546,
+            "margin": 0.349,
+            "participant": null,
+            "status": "unknown"
+          },
+          "-michelle": {
+            "best": "daniel",
+            "confidence": 0.923,
+            "margin": 0.377,
+            "participant": "daniel",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "daniel",
+            "confidence": 0.923,
+            "margin": 0.377,
+            "participant": "daniel",
+            "status": "matched"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.015
+      }
+    },
+    {
       "id": "e000452",
       "t": 273.282,
       "room": "main",
@@ -9627,6 +13874,66 @@
       }
     },
     {
+      "id": "sid-main-0066",
+      "t": 274.858,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 1",
+        "trigger_seg": "t0094",
+        "segments": 31,
+        "speech_s": 61.08,
+        "scores": {
+          "arjun": 0.545,
+          "daniel": 0.922,
+          "michelle": 0.198,
+          "sarah": 0.153
+        },
+        "decisions": {
+          "all": {
+            "best": "daniel",
+            "confidence": 0.922,
+            "margin": 0.377,
+            "participant": "daniel",
+            "status": "matched"
+          },
+          "-arjun": {
+            "best": "daniel",
+            "confidence": 0.922,
+            "margin": 0.724,
+            "participant": "daniel",
+            "status": "matched"
+          },
+          "-daniel": {
+            "best": "arjun",
+            "confidence": 0.545,
+            "margin": 0.347,
+            "participant": null,
+            "status": "unknown"
+          },
+          "-michelle": {
+            "best": "daniel",
+            "confidence": 0.922,
+            "margin": 0.377,
+            "participant": "daniel",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "daniel",
+            "confidence": 0.922,
+            "margin": 0.377,
+            "participant": "daniel",
+            "status": "matched"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0155
+      }
+    },
+    {
       "id": "e000456",
       "t": 275.891,
       "room": "main",
@@ -9681,6 +13988,66 @@
       },
       "timing": {
         "measured_s": 0.015
+      }
+    },
+    {
+      "id": "sid-main-0067",
+      "t": 276.879,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 1",
+        "trigger_seg": "t0095",
+        "segments": 32,
+        "speech_s": 62.6,
+        "scores": {
+          "arjun": 0.545,
+          "daniel": 0.921,
+          "michelle": 0.2,
+          "sarah": 0.152
+        },
+        "decisions": {
+          "all": {
+            "best": "daniel",
+            "confidence": 0.921,
+            "margin": 0.376,
+            "participant": "daniel",
+            "status": "matched"
+          },
+          "-arjun": {
+            "best": "daniel",
+            "confidence": 0.921,
+            "margin": 0.721,
+            "participant": "daniel",
+            "status": "matched"
+          },
+          "-daniel": {
+            "best": "arjun",
+            "confidence": 0.545,
+            "margin": 0.345,
+            "participant": null,
+            "status": "unknown"
+          },
+          "-michelle": {
+            "best": "daniel",
+            "confidence": 0.921,
+            "margin": 0.376,
+            "participant": "daniel",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "daniel",
+            "confidence": 0.921,
+            "margin": 0.376,
+            "participant": "daniel",
+            "status": "matched"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0154
       }
     },
     {
@@ -9806,6 +14173,66 @@
       },
       "timing": {
         "measured_s": 0.017
+      }
+    },
+    {
+      "id": "sid-main-0068",
+      "t": 281.911,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 1",
+        "trigger_seg": "t0096",
+        "segments": 33,
+        "speech_s": 67.38,
+        "scores": {
+          "arjun": 0.551,
+          "daniel": 0.918,
+          "michelle": 0.197,
+          "sarah": 0.161
+        },
+        "decisions": {
+          "all": {
+            "best": "daniel",
+            "confidence": 0.918,
+            "margin": 0.367,
+            "participant": "daniel",
+            "status": "matched"
+          },
+          "-arjun": {
+            "best": "daniel",
+            "confidence": 0.918,
+            "margin": 0.721,
+            "participant": "daniel",
+            "status": "matched"
+          },
+          "-daniel": {
+            "best": "arjun",
+            "confidence": 0.551,
+            "margin": 0.354,
+            "participant": "arjun",
+            "status": "matched"
+          },
+          "-michelle": {
+            "best": "daniel",
+            "confidence": 0.918,
+            "margin": 0.367,
+            "participant": "daniel",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "daniel",
+            "confidence": 0.918,
+            "margin": 0.367,
+            "participant": "daniel",
+            "status": "matched"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0136
       }
     },
     {
@@ -10142,6 +14569,66 @@
       }
     },
     {
+      "id": "sid-main-0069",
+      "t": 287.093,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 1",
+        "trigger_seg": "t0099",
+        "segments": 36,
+        "speech_s": 71.3,
+        "scores": {
+          "arjun": 0.549,
+          "daniel": 0.918,
+          "michelle": 0.195,
+          "sarah": 0.159
+        },
+        "decisions": {
+          "all": {
+            "best": "daniel",
+            "confidence": 0.918,
+            "margin": 0.369,
+            "participant": "daniel",
+            "status": "matched"
+          },
+          "-arjun": {
+            "best": "daniel",
+            "confidence": 0.918,
+            "margin": 0.723,
+            "participant": "daniel",
+            "status": "matched"
+          },
+          "-daniel": {
+            "best": "arjun",
+            "confidence": 0.549,
+            "margin": 0.354,
+            "participant": null,
+            "status": "unknown"
+          },
+          "-michelle": {
+            "best": "daniel",
+            "confidence": 0.918,
+            "margin": 0.369,
+            "participant": "daniel",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "daniel",
+            "confidence": 0.918,
+            "margin": 0.369,
+            "participant": "daniel",
+            "status": "matched"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0061
+      }
+    },
+    {
       "id": "e000480",
       "t": 288.075,
       "room": "main",
@@ -10273,6 +14760,124 @@
       }
     },
     {
+      "id": "sid-main-0070",
+      "t": 291.334,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 1",
+        "trigger_seg": "t0101",
+        "segments": 38,
+        "speech_s": 74.54,
+        "scores": {
+          "arjun": 0.544,
+          "daniel": 0.917,
+          "michelle": 0.193,
+          "sarah": 0.157
+        },
+        "decisions": {
+          "all": {
+            "best": "daniel",
+            "confidence": 0.917,
+            "margin": 0.373,
+            "participant": "daniel",
+            "status": "matched"
+          },
+          "-arjun": {
+            "best": "daniel",
+            "confidence": 0.917,
+            "margin": 0.724,
+            "participant": "daniel",
+            "status": "matched"
+          },
+          "-daniel": {
+            "best": "arjun",
+            "confidence": 0.544,
+            "margin": 0.351,
+            "participant": null,
+            "status": "unknown"
+          },
+          "-michelle": {
+            "best": "daniel",
+            "confidence": 0.917,
+            "margin": 0.373,
+            "participant": "daniel",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "daniel",
+            "confidence": 0.917,
+            "margin": 0.373,
+            "participant": "daniel",
+            "status": "matched"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0134
+      }
+    },
+    {
+      "id": "ed-main-0012",
+      "t": 291.589,
+      "room": "main",
+      "type": "transcript.edit",
+      "level": 2,
+      "source": "editor",
+      "data": {
+        "action": "add",
+        "edit": {
+          "id": "ME11",
+          "seg": "t0095",
+          "original": "push it launch",
+          "start": 10,
+          "end": 24,
+          "replacement": "push at launch",
+          "category": "word",
+          "reason": "Recap of channels for V1; 'it' is likely a mishearing of 'at'.",
+          "evidence": "Earlier: 'The doc says email and push for V1'",
+          "confidence": "high",
+          "status": "applied",
+          "rev": 1,
+          "proposed_t": 291.589
+        }
+      },
+      "timing": {
+        "measured_s": 6.589
+      }
+    },
+    {
+      "id": "ed-main-0013",
+      "t": 291.589,
+      "room": "main",
+      "type": "transcript.edit",
+      "level": 2,
+      "source": "editor",
+      "data": {
+        "action": "add",
+        "edit": {
+          "id": "ME12",
+          "seg": "t0096",
+          "original": "accept",
+          "start": 12,
+          "end": 18,
+          "replacement": "except",
+          "category": "word",
+          "reason": "Security alerts are exempt from quiet hours; 'accept' is a homophone of 'except'.",
+          "evidence": "Earlier: 'except security alerts like password resets'",
+          "confidence": "high",
+          "status": "applied",
+          "rev": 1,
+          "proposed_t": 291.589
+        }
+      },
+      "timing": {
+        "measured_s": 6.589
+      }
+    },
+    {
       "id": "e000487",
       "t": 292.584,
       "room": "main",
@@ -10327,6 +14932,66 @@
       },
       "timing": {
         "measured_s": 0.008
+      }
+    },
+    {
+      "id": "sid-main-0071",
+      "t": 293.31,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 1",
+        "trigger_seg": "t0102",
+        "segments": 39,
+        "speech_s": 75.9,
+        "scores": {
+          "arjun": 0.543,
+          "daniel": 0.917,
+          "michelle": 0.191,
+          "sarah": 0.157
+        },
+        "decisions": {
+          "all": {
+            "best": "daniel",
+            "confidence": 0.917,
+            "margin": 0.374,
+            "participant": "daniel",
+            "status": "matched"
+          },
+          "-arjun": {
+            "best": "daniel",
+            "confidence": 0.917,
+            "margin": 0.726,
+            "participant": "daniel",
+            "status": "matched"
+          },
+          "-daniel": {
+            "best": "arjun",
+            "confidence": 0.543,
+            "margin": 0.352,
+            "participant": null,
+            "status": "unknown"
+          },
+          "-michelle": {
+            "best": "daniel",
+            "confidence": 0.917,
+            "margin": 0.374,
+            "participant": "daniel",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "daniel",
+            "confidence": 0.917,
+            "margin": 0.374,
+            "participant": "daniel",
+            "status": "matched"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0061
       }
     },
     {
@@ -10387,6 +15052,66 @@
       }
     },
     {
+      "id": "sid-main-0072",
+      "t": 294.942,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 1",
+        "trigger_seg": "t0103",
+        "segments": 40,
+        "speech_s": 77.22,
+        "scores": {
+          "arjun": 0.54,
+          "daniel": 0.917,
+          "michelle": 0.191,
+          "sarah": 0.159
+        },
+        "decisions": {
+          "all": {
+            "best": "daniel",
+            "confidence": 0.917,
+            "margin": 0.377,
+            "participant": "daniel",
+            "status": "matched"
+          },
+          "-arjun": {
+            "best": "daniel",
+            "confidence": 0.917,
+            "margin": 0.726,
+            "participant": "daniel",
+            "status": "matched"
+          },
+          "-daniel": {
+            "best": "arjun",
+            "confidence": 0.54,
+            "margin": 0.349,
+            "participant": null,
+            "status": "unknown"
+          },
+          "-michelle": {
+            "best": "daniel",
+            "confidence": 0.917,
+            "margin": 0.377,
+            "participant": "daniel",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "daniel",
+            "confidence": 0.917,
+            "margin": 0.377,
+            "participant": "daniel",
+            "status": "matched"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0133
+      }
+    },
+    {
       "id": "e000493",
       "t": 296.265,
       "room": "main",
@@ -10441,6 +15166,66 @@
       },
       "timing": {
         "measured_s": 0.007
+      }
+    },
+    {
+      "id": "sid-main-0073",
+      "t": 296.598,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 1",
+        "trigger_seg": "t0104",
+        "segments": 41,
+        "speech_s": 78.48,
+        "scores": {
+          "arjun": 0.537,
+          "daniel": 0.917,
+          "michelle": 0.19,
+          "sarah": 0.16
+        },
+        "decisions": {
+          "all": {
+            "best": "daniel",
+            "confidence": 0.917,
+            "margin": 0.38,
+            "participant": "daniel",
+            "status": "matched"
+          },
+          "-arjun": {
+            "best": "daniel",
+            "confidence": 0.917,
+            "margin": 0.727,
+            "participant": "daniel",
+            "status": "matched"
+          },
+          "-daniel": {
+            "best": "arjun",
+            "confidence": 0.537,
+            "margin": 0.347,
+            "participant": null,
+            "status": "unknown"
+          },
+          "-michelle": {
+            "best": "daniel",
+            "confidence": 0.917,
+            "margin": 0.38,
+            "participant": "daniel",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "daniel",
+            "confidence": 0.917,
+            "margin": 0.38,
+            "participant": "daniel",
+            "status": "matched"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0063
       }
     },
     {
@@ -10518,6 +15303,66 @@
       }
     },
     {
+      "id": "sid-main-0074",
+      "t": 299.841,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 4",
+        "trigger_seg": "t0105",
+        "segments": 28,
+        "speech_s": 70.74,
+        "scores": {
+          "arjun": 0.945,
+          "daniel": 0.451,
+          "michelle": 0.226,
+          "sarah": 0.111
+        },
+        "decisions": {
+          "all": {
+            "best": "arjun",
+            "confidence": 0.945,
+            "margin": 0.494,
+            "participant": "arjun",
+            "status": "matched"
+          },
+          "-arjun": {
+            "best": "daniel",
+            "confidence": 0.451,
+            "margin": 0.225,
+            "participant": null,
+            "status": "unknown"
+          },
+          "-daniel": {
+            "best": "arjun",
+            "confidence": 0.945,
+            "margin": 0.719,
+            "participant": "arjun",
+            "status": "matched"
+          },
+          "-michelle": {
+            "best": "arjun",
+            "confidence": 0.945,
+            "margin": 0.494,
+            "participant": "arjun",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "arjun",
+            "confidence": 0.945,
+            "margin": 0.494,
+            "participant": "arjun",
+            "status": "matched"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0141
+      }
+    },
+    {
       "id": "e000500",
       "t": 300.998,
       "room": "main",
@@ -10592,6 +15437,66 @@
       }
     },
     {
+      "id": "sid-main-0075",
+      "t": 302.488,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 4",
+        "trigger_seg": "t0106",
+        "segments": 29,
+        "speech_s": 72.98,
+        "scores": {
+          "arjun": 0.946,
+          "daniel": 0.451,
+          "michelle": 0.224,
+          "sarah": 0.113
+        },
+        "decisions": {
+          "all": {
+            "best": "arjun",
+            "confidence": 0.946,
+            "margin": 0.495,
+            "participant": "arjun",
+            "status": "matched"
+          },
+          "-arjun": {
+            "best": "daniel",
+            "confidence": 0.451,
+            "margin": 0.227,
+            "participant": null,
+            "status": "unknown"
+          },
+          "-daniel": {
+            "best": "arjun",
+            "confidence": 0.946,
+            "margin": 0.722,
+            "participant": "arjun",
+            "status": "matched"
+          },
+          "-michelle": {
+            "best": "arjun",
+            "confidence": 0.946,
+            "margin": 0.495,
+            "participant": "arjun",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "arjun",
+            "confidence": 0.946,
+            "margin": 0.495,
+            "participant": "arjun",
+            "status": "matched"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0071
+      }
+    },
+    {
       "id": "e000504",
       "t": 303.668,
       "room": "main",
@@ -10646,6 +15551,66 @@
       },
       "timing": {
         "measured_s": 0.008
+      }
+    },
+    {
+      "id": "sid-main-0076",
+      "t": 304.54,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 4",
+        "trigger_seg": "t0107",
+        "segments": 30,
+        "speech_s": 74.5,
+        "scores": {
+          "arjun": 0.946,
+          "daniel": 0.452,
+          "michelle": 0.225,
+          "sarah": 0.114
+        },
+        "decisions": {
+          "all": {
+            "best": "arjun",
+            "confidence": 0.946,
+            "margin": 0.494,
+            "participant": "arjun",
+            "status": "matched"
+          },
+          "-arjun": {
+            "best": "daniel",
+            "confidence": 0.452,
+            "margin": 0.227,
+            "participant": null,
+            "status": "unknown"
+          },
+          "-daniel": {
+            "best": "arjun",
+            "confidence": 0.946,
+            "margin": 0.721,
+            "participant": "arjun",
+            "status": "matched"
+          },
+          "-michelle": {
+            "best": "arjun",
+            "confidence": 0.946,
+            "margin": 0.494,
+            "participant": "arjun",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "arjun",
+            "confidence": 0.946,
+            "margin": 0.494,
+            "participant": "arjun",
+            "status": "matched"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0071
       }
     },
     {
@@ -10977,6 +15942,66 @@
       }
     },
     {
+      "id": "sid-main-0077",
+      "t": 307.784,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 1",
+        "trigger_seg": "t0109",
+        "segments": 43,
+        "speech_s": 80.42,
+        "scores": {
+          "arjun": 0.538,
+          "daniel": 0.916,
+          "michelle": 0.189,
+          "sarah": 0.158
+        },
+        "decisions": {
+          "all": {
+            "best": "daniel",
+            "confidence": 0.916,
+            "margin": 0.378,
+            "participant": "daniel",
+            "status": "matched"
+          },
+          "-arjun": {
+            "best": "daniel",
+            "confidence": 0.916,
+            "margin": 0.727,
+            "participant": "daniel",
+            "status": "matched"
+          },
+          "-daniel": {
+            "best": "arjun",
+            "confidence": 0.538,
+            "margin": 0.349,
+            "participant": null,
+            "status": "unknown"
+          },
+          "-michelle": {
+            "best": "daniel",
+            "confidence": 0.916,
+            "margin": 0.378,
+            "participant": "daniel",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "daniel",
+            "confidence": 0.916,
+            "margin": 0.378,
+            "participant": "daniel",
+            "status": "matched"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0152
+      }
+    },
+    {
       "id": "e000519",
       "t": 309.338,
       "room": "main",
@@ -11048,6 +16073,66 @@
       },
       "timing": {
         "measured_s": 0.017
+      }
+    },
+    {
+      "id": "sid-main-0078",
+      "t": 310.842,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 1",
+        "trigger_seg": "t0110",
+        "segments": 44,
+        "speech_s": 82.6,
+        "scores": {
+          "arjun": 0.538,
+          "daniel": 0.916,
+          "michelle": 0.187,
+          "sarah": 0.157
+        },
+        "decisions": {
+          "all": {
+            "best": "daniel",
+            "confidence": 0.916,
+            "margin": 0.378,
+            "participant": "daniel",
+            "status": "matched"
+          },
+          "-arjun": {
+            "best": "daniel",
+            "confidence": 0.916,
+            "margin": 0.729,
+            "participant": "daniel",
+            "status": "matched"
+          },
+          "-daniel": {
+            "best": "arjun",
+            "confidence": 0.538,
+            "margin": 0.351,
+            "participant": null,
+            "status": "unknown"
+          },
+          "-michelle": {
+            "best": "daniel",
+            "confidence": 0.916,
+            "margin": 0.378,
+            "participant": "daniel",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "daniel",
+            "confidence": 0.916,
+            "margin": 0.378,
+            "participant": "daniel",
+            "status": "matched"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0152
       }
     },
     {
@@ -11282,6 +16367,66 @@
       },
       "timing": {
         "measured_s": 0.008
+      }
+    },
+    {
+      "id": "sid-main-0079",
+      "t": 317.424,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 1",
+        "trigger_seg": "t0115",
+        "segments": 48,
+        "speech_s": 86.0,
+        "scores": {
+          "arjun": 0.539,
+          "daniel": 0.916,
+          "michelle": 0.187,
+          "sarah": 0.157
+        },
+        "decisions": {
+          "all": {
+            "best": "daniel",
+            "confidence": 0.916,
+            "margin": 0.377,
+            "participant": "daniel",
+            "status": "matched"
+          },
+          "-arjun": {
+            "best": "daniel",
+            "confidence": 0.916,
+            "margin": 0.729,
+            "participant": "daniel",
+            "status": "matched"
+          },
+          "-daniel": {
+            "best": "arjun",
+            "confidence": 0.539,
+            "margin": 0.352,
+            "participant": null,
+            "status": "unknown"
+          },
+          "-michelle": {
+            "best": "daniel",
+            "confidence": 0.916,
+            "margin": 0.377,
+            "participant": "daniel",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "daniel",
+            "confidence": 0.916,
+            "margin": 0.377,
+            "participant": "daniel",
+            "status": "matched"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0062
       }
     },
     {
@@ -12094,6 +17239,254 @@
             ]
           ]
         }
+      },
+      {
+        "id": "speaker-id",
+        "title": "Speaker identification by enrollment condition",
+        "type": "measured",
+        "description": "Anonymous diarization clusters were matched to enrolled voice samples (acoustic similarity only). Scores are shares of reference speech time, against the simulator's speaker timing. Leave-one-out rows remove one person's enrollment to test whether an unknown voice stays unknown.",
+        "metrics": [
+          {
+            "label": "Correct name, everyone enrolled (end of meeting)",
+            "value": 0.9738,
+            "format": "percent",
+            "note": null
+          }
+        ],
+        "table": {
+          "columns": [
+            "Enrolled",
+            "Correct name (as first shown)",
+            "Correct name (end of meeting)",
+            "Wrong name",
+            "Left unknown",
+            "Unenrolled voice kept unknown",
+            "Unenrolled voice misnamed"
+          ],
+          "rows": [
+            [
+              "everyone",
+              0.9459,
+              0.9738,
+              0.0262,
+              0.0,
+              null,
+              null
+            ],
+            [
+              "all but Arjun",
+              0.9602,
+              0.9643,
+              0.0,
+              0.0357,
+              1.0,
+              0.0
+            ],
+            [
+              "all but Daniel",
+              0.9558,
+              0.9627,
+              0.0373,
+              0.0,
+              0.9956,
+              0.0044
+            ],
+            [
+              "all but Michelle",
+              0.9381,
+              0.97,
+              0.03,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              "all but Sarah",
+              0.9639,
+              0.998,
+              0.002,
+              0.0,
+              0.9082,
+              0.0918
+            ]
+          ],
+          "formats": [
+            "text",
+            "percent",
+            "percent",
+            "percent",
+            "percent",
+            "percent",
+            "percent"
+          ]
+        }
+      },
+      {
+        "id": "transcript-enhancement",
+        "title": "AI transcript enhancement",
+        "type": "measured",
+        "description": "Contextual corrections by opus compared with the reference transcript, using the same Whisper English normalizer for both versions. Suggestions (low confidence) are not applied.",
+        "metrics": [
+          {
+            "label": "Word error rate: original ASR",
+            "value": 0.0387,
+            "format": "percent",
+            "note": "33 errors / 852 words"
+          },
+          {
+            "label": "Word error rate: enhanced",
+            "value": 0.027,
+            "format": "percent",
+            "note": "23 errors"
+          },
+          {
+            "label": "Relative change",
+            "value": -0.303,
+            "format": "percent"
+          },
+          {
+            "label": "Applied corrections that fixed an error",
+            "value": 10,
+            "format": "count",
+            "note": "of 10 applied"
+          },
+          {
+            "label": "Applied corrections that introduced an error",
+            "value": 0,
+            "format": "count"
+          },
+          {
+            "label": "Suggestions (not applied)",
+            "value": 2,
+            "format": "count"
+          },
+          {
+            "label": "Correction latency after the segment was final (median)",
+            "value": 16.1,
+            "format": "seconds"
+          }
+        ],
+        "table": {
+          "columns": [
+            "Edit",
+            "Original",
+            "Correction",
+            "Category",
+            "Confidence",
+            "Status",
+            "Effect vs reference"
+          ],
+          "rows": [
+            [
+              "ME1",
+              "Write",
+              "Right",
+              "word",
+              "high",
+              "applied",
+              "fixed 1 error(s)"
+            ],
+            [
+              "ME2",
+              "onse",
+              "once",
+              "term",
+              "high",
+              "applied",
+              "fixed 1 error(s)"
+            ],
+            [
+              "ME3",
+              "onse",
+              "once",
+              "term",
+              "high",
+              "applied",
+              "fixed 1 error(s)"
+            ],
+            [
+              "ME4",
+              "onse",
+              "once",
+              "term",
+              "high",
+              "applied",
+              "fixed 1 error(s)"
+            ],
+            [
+              "ME5",
+              "onse",
+              "once",
+              "term",
+              "high",
+              "applied",
+              "fixed 1 error(s)"
+            ],
+            [
+              "ME6",
+              "cue",
+              "queue",
+              "term",
+              "high",
+              "applied",
+              "fixed 1 error(s)"
+            ],
+            [
+              "ME7",
+              "right",
+              "write",
+              "word",
+              "medium",
+              "applied",
+              "fixed 1 error(s)"
+            ],
+            [
+              "ME8",
+              "Duke",
+              "dedupe",
+              "term",
+              "medium",
+              "applied",
+              "fixed 1 error(s)"
+            ],
+            [
+              "ME9",
+              "dark",
+              "doc",
+              "word",
+              "low",
+              "suggestion",
+              "fixed 1 error(s)"
+            ],
+            [
+              "ME10",
+              "SMSs",
+              "SMS, yes",
+              "word",
+              "low",
+              "suggestion",
+              "fixed 1 error(s)"
+            ],
+            [
+              "ME11",
+              "push it launch",
+              "push at launch",
+              "word",
+              "high",
+              "applied",
+              "fixed 1 error(s)"
+            ],
+            [
+              "ME12",
+              "accept",
+              "except",
+              "word",
+              "high",
+              "applied",
+              "fixed 1 error(s)"
+            ]
+          ]
+        }
       }
     ],
     "summary": {
@@ -12105,5 +17498,822 @@
       "notes_recall": "General note-taker: items captured"
     },
     "judge_model": "opus"
-  }
+  },
+  "speaker_id": {
+    "method": {
+      "embedding_model": "speechbrain/spkrec-ecapa-voxceleb (ECAPA-TDNN, 192-d)",
+      "diarization": "online agglomerative clustering of segment embeddings (cosine, threshold 0.45)",
+      "identification": "cosine similarity of each cluster centroid to each enrolled voice; a name is assigned only if the best similarity >= 0.55 and it beats the runner-up by >= 0.08",
+      "threshold": 0.55,
+      "margin": 0.08,
+      "inputs": "meeting audio + enrollment recordings only (no transcript text, names or ground truth)",
+      "timing": "replay of the recorded segments; each result is stamped when the live run published the diarization result of the triggering segment"
+    },
+    "rooms": [
+      {
+        "room": "main",
+        "enrolled": [
+          "arjun",
+          "daniel",
+          "michelle",
+          "sarah"
+        ],
+        "enrollment_sources": {
+          "arjun": [
+            {
+              "file": "reference.wav",
+              "seconds": 15.6
+            },
+            {
+              "file": "consistency_sample.wav",
+              "seconds": 6.3
+            }
+          ],
+          "daniel": [
+            {
+              "file": "reference.wav",
+              "seconds": 14.4
+            },
+            {
+              "file": "consistency_sample.wav",
+              "seconds": 6.3
+            }
+          ],
+          "michelle": [
+            {
+              "file": "reference.wav",
+              "seconds": 14.0
+            },
+            {
+              "file": "consistency_sample.wav",
+              "seconds": 5.8
+            }
+          ],
+          "sarah": [
+            {
+              "file": "reference.wav",
+              "seconds": 12.5
+            },
+            {
+              "file": "consistency_sample.wav",
+              "seconds": 4.9
+            }
+          ]
+        },
+        "conditions": {
+          "all": {
+            "enrolled": [
+              "arjun",
+              "daniel",
+              "michelle",
+              "sarah"
+            ],
+            "withheld": null
+          },
+          "-arjun": {
+            "enrolled": [
+              "daniel",
+              "michelle",
+              "sarah"
+            ],
+            "withheld": "arjun"
+          },
+          "-daniel": {
+            "enrolled": [
+              "arjun",
+              "michelle",
+              "sarah"
+            ],
+            "withheld": "daniel"
+          },
+          "-michelle": {
+            "enrolled": [
+              "arjun",
+              "daniel",
+              "sarah"
+            ],
+            "withheld": "michelle"
+          },
+          "-sarah": {
+            "enrolled": [
+              "arjun",
+              "daniel",
+              "michelle"
+            ],
+            "withheld": "sarah"
+          }
+        },
+        "replay_check": {
+          "segments": 116,
+          "same_cluster_as_live": 116
+        },
+        "evaluation": {
+          "all": {
+            "display": {
+              "accuracy": 0.9459,
+              "wrong_name": 0.0307,
+              "unknown": 0.0234,
+              "speech_s": 256.0
+            },
+            "final": {
+              "accuracy": 0.9738,
+              "wrong_name": 0.0262,
+              "unknown": 0.0,
+              "speech_s": 256.0
+            },
+            "time_to_first_correct_s": {
+              "daniel": 2.3,
+              "sarah": 7.1,
+              "michelle": 3.5,
+              "arjun": 21.8
+            }
+          },
+          "-arjun": {
+            "display": {
+              "accuracy": 0.9602,
+              "wrong_name": 0.004,
+              "unknown": 0.0357,
+              "speech_s": 256.0,
+              "withheld_kept_unknown": 0.9065,
+              "withheld_misnamed": 0.0935,
+              "withheld_speech_s": 68.2
+            },
+            "final": {
+              "accuracy": 0.9643,
+              "wrong_name": 0.0,
+              "unknown": 0.0357,
+              "speech_s": 256.0,
+              "withheld_kept_unknown": 1.0,
+              "withheld_misnamed": 0.0,
+              "withheld_speech_s": 68.2
+            },
+            "time_to_first_correct_s": {
+              "daniel": 2.3,
+              "sarah": 7.1,
+              "michelle": 3.5
+            }
+          },
+          "-daniel": {
+            "display": {
+              "accuracy": 0.9558,
+              "wrong_name": 0.0373,
+              "unknown": 0.0068,
+              "speech_s": 256.0,
+              "withheld_kept_unknown": 0.7238,
+              "withheld_misnamed": 0.2762,
+              "withheld_speech_s": 86.4
+            },
+            "final": {
+              "accuracy": 0.9627,
+              "wrong_name": 0.0373,
+              "unknown": 0.0,
+              "speech_s": 256.0,
+              "withheld_kept_unknown": 0.9956,
+              "withheld_misnamed": 0.0044,
+              "withheld_speech_s": 86.4
+            },
+            "time_to_first_correct_s": {
+              "sarah": 7.1,
+              "michelle": 3.5,
+              "arjun": 5.3
+            }
+          },
+          "-michelle": {
+            "display": {
+              "accuracy": 0.9381,
+              "wrong_name": 0.0352,
+              "unknown": 0.0267,
+              "speech_s": 256.0,
+              "withheld_kept_unknown": 1.0,
+              "withheld_misnamed": 0.0,
+              "withheld_speech_s": 32.4
+            },
+            "final": {
+              "accuracy": 0.97,
+              "wrong_name": 0.03,
+              "unknown": 0.0,
+              "speech_s": 256.0,
+              "withheld_kept_unknown": 1.0,
+              "withheld_misnamed": 0.0,
+              "withheld_speech_s": 32.4
+            },
+            "time_to_first_correct_s": {
+              "daniel": 2.3,
+              "sarah": 7.1,
+              "arjun": 21.8
+            }
+          },
+          "-sarah": {
+            "display": {
+              "accuracy": 0.9639,
+              "wrong_name": 0.0042,
+              "unknown": 0.032,
+              "speech_s": 256.0,
+              "withheld_kept_unknown": 0.8972,
+              "withheld_misnamed": 0.1028,
+              "withheld_speech_s": 68.9
+            },
+            "final": {
+              "accuracy": 0.998,
+              "wrong_name": 0.002,
+              "unknown": 0.0,
+              "speech_s": 256.0,
+              "withheld_kept_unknown": 0.9082,
+              "withheld_misnamed": 0.0918,
+              "withheld_speech_s": 68.9
+            },
+            "time_to_first_correct_s": {
+              "daniel": 2.3,
+              "michelle": 3.5,
+              "arjun": 21.8
+            }
+          }
+        }
+      }
+    ]
+  },
+  "transcript_edits": {
+    "method": {
+      "model": "opus",
+      "tier": "best",
+      "interval_s": 15.0,
+      "first_call_s": 15.0,
+      "context": [
+        "meeting invite (attendee names and roles)",
+        "agenda",
+        "public background (agent-driven meetings)",
+        null,
+        "transcript finalized so far, with live speaker labels"
+      ],
+      "documents": [],
+      "excluded": [
+        "reference transcript",
+        "meeting script",
+        "future dialogue",
+        "private briefings",
+        "evaluation answers"
+      ],
+      "timing": "replay of the recorded transcript stream; results stamped at call time + measured model latency",
+      "system_prompt": "You are a transcript editor for a live meeting transcript produced by automatic speech recognition (ASR).\nYour only job is to find words the ASR probably MISHEARD and propose minimal corrections, using context: the attendee list (names), the agenda, background, supporting documents and the conversation so far.\n\nTypical ASR errors you should fix:\n- names heard as ordinary words or other names (e.g. an attendee \"Mei\" transcribed as \"May\")\n- homophones that make no sense in context (\"Wright\" for \"right\", \"there\" vs \"their\" only when clearly wrong)\n- technical terms, product names, acronyms or identifiers replaced by similar-sounding words or wrongly split/merged (e.g. ticket ids, service names that appear in the documents)\n\nNever change:\n- what the speaker actually said: factual mistakes, wrong numbers they stated, contradictions, opinions\n- disfluencies, fillers, false starts, repetitions, incomplete or ungrammatical sentences, informal wording\n- punctuation, capitalization or formatting alone (unless the word itself is wrong, e.g. a name or acronym)\n\nRules:\n- Edit the smallest span possible (usually 1-3 words). \"original\" must be copied EXACTLY from the segment text.\n- If \"original\" occurs more than once in the segment, give \"occurrence\" (1 = first).\n- Only propose an edit you can justify from the context. When the evidence is weak, use confidence \"low\" (it will be shown as a suggestion, not applied) or do nothing. Doing nothing is usually correct.\n- You may revise or withdraw your earlier edits when later conversation shows they were wrong or can be improved.\n- reason: one short sentence for a meeting viewer (max 20 words), e.g. \"Mei Chen is an attendee; 'May' is a likely mishearing.\"\n- evidence: the context that supports it, quoted briefly (e.g. \"Attendee list: Mei Chen\", \"Document: FLAG-212\", \"Earlier: 'the Kafka cluster'\").\n- Do not explain your reasoning process beyond reason and evidence.\n- Only the transcript so far exists; do not guess what will be said later."
+    },
+    "rooms": [
+      {
+        "room": "main",
+        "calls": [
+          {
+            "t_call": 15.0,
+            "t_result": 17.849,
+            "latency_s": 2.849,
+            "segments_visible": 5,
+            "ops": 0,
+            "final": false,
+            "model": "claude-opus-5-5",
+            "cached": false
+          },
+          {
+            "t_call": 30.0,
+            "t_result": 31.911,
+            "latency_s": 1.911,
+            "segments_visible": 8,
+            "ops": 0,
+            "final": false,
+            "model": "claude-opus-5-5",
+            "cached": false
+          },
+          {
+            "t_call": 45.0,
+            "t_result": 49.396,
+            "latency_s": 4.396,
+            "segments_visible": 12,
+            "ops": 3,
+            "final": false,
+            "model": "claude-opus-5-5",
+            "cached": false
+          },
+          {
+            "t_call": 60.0,
+            "t_result": 66.878,
+            "latency_s": 6.878,
+            "segments_visible": 15,
+            "ops": 2,
+            "final": false,
+            "model": "claude-opus-5-5",
+            "cached": false
+          },
+          {
+            "t_call": 75.0,
+            "t_result": 85.255,
+            "latency_s": 10.255,
+            "segments_visible": 20,
+            "ops": 2,
+            "final": false,
+            "model": "claude-opus-5-5",
+            "cached": false
+          },
+          {
+            "t_call": 90.0,
+            "t_result": 94.652,
+            "latency_s": 4.652,
+            "segments_visible": 23,
+            "ops": 0,
+            "final": false,
+            "model": "claude-opus-5-5",
+            "cached": false
+          },
+          {
+            "t_call": 105.0,
+            "t_result": 109.161,
+            "latency_s": 4.161,
+            "segments_visible": 28,
+            "ops": 0,
+            "final": false,
+            "model": "claude-opus-5-5",
+            "cached": false
+          },
+          {
+            "t_call": 120.0,
+            "t_result": 124.954,
+            "latency_s": 4.954,
+            "segments_visible": 34,
+            "ops": 0,
+            "final": false,
+            "model": "claude-opus-5-5",
+            "cached": false
+          },
+          {
+            "t_call": 135.0,
+            "t_result": 138.713,
+            "latency_s": 3.713,
+            "segments_visible": 41,
+            "ops": 1,
+            "final": false,
+            "model": "claude-opus-5-5",
+            "cached": false
+          },
+          {
+            "t_call": 150.0,
+            "t_result": 155.552,
+            "latency_s": 5.552,
+            "segments_visible": 46,
+            "ops": 0,
+            "final": false,
+            "model": "claude-opus-5-5",
+            "cached": false
+          },
+          {
+            "t_call": 165.0,
+            "t_result": 170.344,
+            "latency_s": 5.344,
+            "segments_visible": 51,
+            "ops": 0,
+            "final": false,
+            "model": "claude-opus-5-5",
+            "cached": false
+          },
+          {
+            "t_call": 180.0,
+            "t_result": 184.844,
+            "latency_s": 4.844,
+            "segments_visible": 56,
+            "ops": 1,
+            "final": false,
+            "model": "claude-opus-5-5",
+            "cached": false
+          },
+          {
+            "t_call": 195.0,
+            "t_result": 201.103,
+            "latency_s": 6.103,
+            "segments_visible": 62,
+            "ops": 0,
+            "final": false,
+            "model": "claude-opus-5-5",
+            "cached": false
+          },
+          {
+            "t_call": 210.0,
+            "t_result": 218.699,
+            "latency_s": 8.699,
+            "segments_visible": 68,
+            "ops": 1,
+            "final": false,
+            "model": "claude-opus-5-5",
+            "cached": false
+          },
+          {
+            "t_call": 225.0,
+            "t_result": 231.451,
+            "latency_s": 6.451,
+            "segments_visible": 73,
+            "ops": 0,
+            "final": false,
+            "model": "claude-opus-5-5",
+            "cached": false
+          },
+          {
+            "t_call": 240.0,
+            "t_result": 244.539,
+            "latency_s": 4.539,
+            "segments_visible": 80,
+            "ops": 0,
+            "final": false,
+            "model": "claude-opus-5-5",
+            "cached": false
+          },
+          {
+            "t_call": 255.0,
+            "t_result": 261.582,
+            "latency_s": 6.582,
+            "segments_visible": 84,
+            "ops": 1,
+            "final": false,
+            "model": "claude-opus-5-5",
+            "cached": false
+          },
+          {
+            "t_call": 270.0,
+            "t_result": 276.621,
+            "latency_s": 6.621,
+            "segments_visible": 92,
+            "ops": 0,
+            "final": false,
+            "model": "claude-opus-5-5",
+            "cached": false
+          },
+          {
+            "t_call": 285.0,
+            "t_result": 291.589,
+            "latency_s": 6.589,
+            "segments_visible": 98,
+            "ops": 2,
+            "final": false,
+            "model": "claude-opus-5-5",
+            "cached": false
+          },
+          {
+            "t_call": 300.0,
+            "t_result": 304.918,
+            "latency_s": 4.918,
+            "segments_visible": 105,
+            "ops": 0,
+            "final": false,
+            "model": "claude-opus-5-5",
+            "cached": false
+          },
+          {
+            "t_call": 315.0,
+            "t_result": 319.999,
+            "latency_s": 4.999,
+            "segments_visible": 113,
+            "ops": 0,
+            "final": false,
+            "model": "claude-opus-5-5",
+            "cached": false
+          },
+          {
+            "t_call": 330.0,
+            "t_result": 336.951,
+            "latency_s": 6.951,
+            "segments_visible": 116,
+            "ops": 0,
+            "final": true,
+            "model": "claude-opus-5-5",
+            "cached": false
+          }
+        ],
+        "evaluation": {
+          "room": "main",
+          "original": {
+            "errors": 33,
+            "substitutions": 23,
+            "deletions": 1,
+            "insertions": 9,
+            "ref_words": 852,
+            "wer": 0.0387
+          },
+          "enhanced": {
+            "errors": 23,
+            "substitutions": 13,
+            "deletions": 1,
+            "insertions": 9,
+            "ref_words": 852,
+            "wer": 0.027
+          },
+          "enhanced_with_suggestions": {
+            "errors": 21,
+            "substitutions": 12,
+            "deletions": 0,
+            "insertions": 9,
+            "ref_words": 852,
+            "wer": 0.0246
+          },
+          "absolute_wer_change": -0.0117,
+          "relative_wer_change": -0.3023,
+          "applied_edits": 10,
+          "suggestions": 2,
+          "withdrawn": 0,
+          "applied_fixed": 10,
+          "applied_introduced": 0,
+          "applied_neutral": 0,
+          "errors_removed": 10,
+          "errors_added": 0,
+          "net_error_change": -10,
+          "name_accuracy": {
+            "original": {
+              "occurrences": 12,
+              "correct": 12,
+              "accuracy": 1.0
+            },
+            "enhanced": {
+              "occurrences": 12,
+              "correct": 12,
+              "accuracy": 1.0
+            }
+          },
+          "term_accuracy": {
+            "original": {
+              "occurrences": 66,
+              "correct": 64,
+              "accuracy": 0.9697
+            },
+            "enhanced": {
+              "occurrences": 66,
+              "correct": 64,
+              "accuracy": 0.9697
+            }
+          },
+          "term_vocabulary": {
+            "names": [
+              "arjun",
+              "daniel",
+              "mehta",
+              "michelle",
+              "novak",
+              "sarah",
+              "torres",
+              "whitlock"
+            ],
+            "terms": [
+              "friday",
+              "is",
+              "kafka",
+              "one",
+              "postgres",
+              "priya",
+              "redis",
+              "slos",
+              "sms",
+              "sqs",
+              "thursday",
+              "v",
+              "wednesday"
+            ]
+          },
+          "latency_after_final_s": {
+            "median": 15.4,
+            "max": 119.1
+          },
+          "per_edit": [
+            {
+              "id": "ME1",
+              "seg": "t0010",
+              "original": "Write",
+              "replacement": "Right",
+              "category": "word",
+              "confidence": "high",
+              "status": "applied",
+              "effect": 1,
+              "verdict": "fixed",
+              "latency_after_final_s": 18.5,
+              "latency_after_speech_s": 19.0
+            },
+            {
+              "id": "ME2",
+              "seg": "t0011",
+              "original": "onse",
+              "replacement": "once",
+              "category": "term",
+              "confidence": "high",
+              "status": "applied",
+              "effect": 1,
+              "verdict": "fixed",
+              "latency_after_final_s": 14.0,
+              "latency_after_speech_s": 14.7
+            },
+            {
+              "id": "ME3",
+              "seg": "t0011",
+              "original": "onse",
+              "replacement": "once",
+              "category": "term",
+              "confidence": "high",
+              "status": "applied",
+              "effect": 1,
+              "verdict": "fixed",
+              "latency_after_final_s": 14.0,
+              "latency_after_speech_s": 14.7
+            },
+            {
+              "id": "ME4",
+              "seg": "t0013",
+              "original": "onse",
+              "replacement": "once",
+              "category": "term",
+              "confidence": "high",
+              "status": "applied",
+              "effect": 1,
+              "verdict": "fixed",
+              "latency_after_final_s": 18.0,
+              "latency_after_speech_s": 18.6
+            },
+            {
+              "id": "ME5",
+              "seg": "t0013",
+              "original": "onse",
+              "replacement": "once",
+              "category": "term",
+              "confidence": "high",
+              "status": "applied",
+              "effect": 1,
+              "verdict": "fixed",
+              "latency_after_final_s": 18.0,
+              "latency_after_speech_s": 18.6
+            },
+            {
+              "id": "ME6",
+              "seg": "t0020",
+              "original": "cue",
+              "replacement": "queue",
+              "category": "term",
+              "confidence": "high",
+              "status": "applied",
+              "effect": 1,
+              "verdict": "fixed",
+              "latency_after_final_s": 13.1,
+              "latency_after_speech_s": 13.6
+            },
+            {
+              "id": "ME7",
+              "seg": "t0016",
+              "original": "right",
+              "replacement": "write",
+              "category": "word",
+              "confidence": "medium",
+              "status": "applied",
+              "effect": 1,
+              "verdict": "fixed",
+              "latency_after_final_s": 23.5,
+              "latency_after_speech_s": 24.0
+            },
+            {
+              "id": "ME8",
+              "seg": "t0039",
+              "original": "Duke",
+              "replacement": "dedupe",
+              "category": "term",
+              "confidence": "medium",
+              "status": "applied",
+              "effect": 1,
+              "verdict": "fixed",
+              "latency_after_final_s": 9.9,
+              "latency_after_speech_s": 10.5
+            },
+            {
+              "id": "ME9",
+              "seg": "t0053",
+              "original": "dark",
+              "replacement": "doc",
+              "category": "word",
+              "confidence": "low",
+              "status": "suggestion",
+              "effect": 1,
+              "verdict": "fixed",
+              "latency_after_final_s": 16.1,
+              "latency_after_speech_s": 16.6
+            },
+            {
+              "id": "ME10",
+              "seg": "t0044",
+              "original": "SMSs",
+              "replacement": "SMS, yes",
+              "category": "word",
+              "confidence": "low",
+              "status": "suggestion",
+              "effect": 1,
+              "verdict": "fixed",
+              "latency_after_final_s": 119.1,
+              "latency_after_speech_s": 119.5
+            },
+            {
+              "id": "ME11",
+              "seg": "t0095",
+              "original": "push it launch",
+              "replacement": "push at launch",
+              "category": "word",
+              "confidence": "high",
+              "status": "applied",
+              "effect": 1,
+              "verdict": "fixed",
+              "latency_after_final_s": 14.7,
+              "latency_after_speech_s": 15.3
+            },
+            {
+              "id": "ME12",
+              "seg": "t0096",
+              "original": "accept",
+              "replacement": "except",
+              "category": "word",
+              "confidence": "high",
+              "status": "applied",
+              "effect": 1,
+              "verdict": "fixed",
+              "latency_after_final_s": 9.7,
+              "latency_after_speech_s": 10.3
+            }
+          ],
+          "calls": 22,
+          "rejected_ops": []
+        }
+      }
+    ],
+    "comparison": {
+      "model": "sonnet",
+      "rooms": [
+        {
+          "room": "main",
+          "original": {
+            "errors": 33,
+            "substitutions": 23,
+            "deletions": 1,
+            "insertions": 9,
+            "ref_words": 852,
+            "wer": 0.0387
+          },
+          "enhanced": {
+            "errors": 24,
+            "substitutions": 14,
+            "deletions": 1,
+            "insertions": 9,
+            "ref_words": 852,
+            "wer": 0.0282
+          },
+          "applied_edits": 9,
+          "suggestions": 1,
+          "applied_fixed": 9,
+          "applied_introduced": 0,
+          "net_error_change": -9,
+          "latency_after_final_s": {
+            "median": 13.9,
+            "max": 105.7
+          }
+        }
+      ]
+    }
+  },
+  "inspector": {
+    "generation_mode": "scripted",
+    "generation_description": "Scripted: an LLM drafted the dialogue from a brief and the character profiles; a person reviewed it; the lines were then synthesized with each character's cloned voice. The conversation is fixed, so the AI levels 1-6 all observe the same recording.",
+    "agenda": "Review Sarah's design document for a centralized notification service (email, push, SMS).",
+    "models": {
+      "asr": "whisper-large-v3-turbo",
+      "speaker_embedding": "speechbrain/spkrec-ecapa-voxceleb",
+      "llm_backend": "claude-code",
+      "llm_models": {
+        "notes": "sonnet"
+      }
+    },
+    "perception": {
+      "vad_db": -42.0,
+      "min_silence_s": 0.3,
+      "max_segment_s": 14.0,
+      "partial_every_s": 1.0,
+      "diar_new_threshold": 0.45,
+      "id_threshold": 0.55,
+      "id_margin": 0.08,
+      "enrolled": [
+        "arjun",
+        "daniel",
+        "michelle",
+        "sarah"
+      ]
+    },
+    "clock": {
+      "type": "playback",
+      "speed": 1.0,
+      "description": "Audio was streamed to the pipeline at actual playback speed; event times are wall-clock seconds since playback start (measured)."
+    },
+    "evaluation_method": {
+      "decision_question": null,
+      "has_key_facts": false,
+      "has_dependencies": false,
+      "expected_outcomes": true
+    },
+    "private": {
+      "informed_best": null,
+      "key_facts": null,
+      "constraints": null,
+      "dependencies": null
+    }
+  },
+  "discovery": null
 }

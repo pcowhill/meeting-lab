@@ -36,57 +36,85 @@
       "id": "rosa",
       "name": "Rosa Delgado",
       "short_name": "Rosa",
+      "organization": "Fernbrook (fictional)",
       "role": "Scrum Master",
       "team": "Payments Squad",
       "seniority": "mid",
       "authority": "Runs the team's ceremonies; can reprioritize the board with the tech lead; cannot change sprint scope alone.",
       "personality": "Upbeat, brisk, organized; keeps things moving and time-boxed.",
       "speaking_style": "Cheerful and quick; 'okay, next', 'let's take that offline'.",
+      "technical_knowledge": "Sprint board, dependencies, team calendar.",
       "participation": "Leads stand-up and calls on each person in turn; cuts long discussions short.",
+      "verbosity": "mid",
       "is_ai": false,
-      "voice_description": "American female, upbeat, brisk"
+      "voice": "rosa",
+      "voice_description": "American female, upbeat, brisk",
+      "voice_preview": "data/voices/rosa.mp3",
+      "voice_preview_text": "Okay, quick update from my side. I reviewed the proposal this morning, and overall I think we're in good shape.",
+      "enrolled": true
     },
     "sarah": {
       "id": "sarah",
       "name": "Sarah Whitlock",
       "short_name": "Sarah",
+      "organization": "Fernbrook (fictional)",
       "role": "Senior Backend Engineer / Tech Lead",
       "team": "Platform Engineering",
       "seniority": "senior",
       "authority": "Owns backend design choices for her services; can approve technical approaches within the team.",
       "personality": "Energetic, opinionated, enthusiastic; concedes gracefully when outvoted but wants it written down.",
       "speaking_style": "Fast, expressive, British phrasing ('honestly', 'I mean'); jumps in with ideas.",
+      "technical_knowledge": "Deep in queues, APIs, data modelling and the notification and payments services.",
       "participation": "Talks readily on technical topics; answers most architecture questions in her area.",
+      "verbosity": "high",
       "is_ai": false,
-      "voice_description": "British female, energetic and conversational"
+      "voice": "sarah",
+      "voice_description": "British female, energetic and conversational",
+      "voice_preview": "data/voices/sarah.mp3",
+      "voice_preview_text": "Okay, quick update from my side. I reviewed the proposal this morning, and overall I think we're in good shape.",
+      "enrolled": true
     },
     "omar": {
       "id": "omar",
       "name": "Omar Haddad",
       "short_name": "Omar",
+      "organization": "Fernbrook (fictional)",
       "role": "Backend Developer",
       "team": "Payments Squad",
       "seniority": "mid",
       "authority": "Decides implementation details of his tickets.",
       "personality": "Friendly, chatty, enthusiastic; goes on tangents.",
       "speaking_style": "Rambling with asides ('and this is kind of funny actually'); over-explains.",
+      "technical_knowledge": "Payments API, background jobs, exports, staging environment quirks.",
       "participation": "Speaks at length when called on; occasionally needs to be cut off.",
+      "verbosity": "high",
       "is_ai": false,
-      "voice_description": "Male, chatty, warm, mid-low pitch"
+      "voice": "omar",
+      "voice_description": "Male, chatty, warm, mid-low pitch",
+      "voice_preview": "data/voices/omar.mp3",
+      "voice_preview_text": "Okay, quick update from my side. I reviewed the proposal this morning, and overall I think we're in good shape.",
+      "enrolled": true
     },
     "liam": {
       "id": "liam",
       "name": "Liam Foster",
       "short_name": "Liam",
+      "organization": "Fernbrook (fictional)",
       "role": "Junior Developer",
       "team": "Payments Squad",
       "seniority": "junior",
       "authority": "None beyond his own tickets.",
       "personality": "Nervous, under-confident, reluctant to admit being stuck.",
       "speaking_style": "Mumbly, many fillers ('uh, yeah, so'), trails off, understates problems.",
+      "technical_knowledge": "Frontend and login flows; still learning the codebase.",
       "participation": "Speaks only when called on; tends to bury blockers.",
+      "verbosity": "low",
       "is_ai": false,
-      "voice_description": "Young male, mumbly, hesitant"
+      "voice": "liam",
+      "voice_description": "Young male, mumbly, hesitant",
+      "voice_preview": "data/voices/liam.mp3",
+      "voice_preview_text": "Okay, quick update from my side. I reviewed the proposal this morning, and overall I think we're in good shape.",
+      "enrolled": true
     }
   },
   "assistants": [
@@ -377,6 +405,66 @@
       }
     },
     {
+      "id": "sid-main-0001",
+      "t": 2.205,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 1",
+        "trigger_seg": "t0001",
+        "segments": 1,
+        "speech_s": 1.08,
+        "scores": {
+          "liam": 0.137,
+          "omar": 0.082,
+          "rosa": 0.652,
+          "sarah": 0.56
+        },
+        "decisions": {
+          "all": {
+            "best": "rosa",
+            "confidence": 0.652,
+            "margin": 0.092,
+            "participant": "rosa",
+            "status": "matched"
+          },
+          "-liam": {
+            "best": "rosa",
+            "confidence": 0.652,
+            "margin": 0.092,
+            "participant": "rosa",
+            "status": "matched"
+          },
+          "-omar": {
+            "best": "rosa",
+            "confidence": 0.652,
+            "margin": 0.092,
+            "participant": "rosa",
+            "status": "matched"
+          },
+          "-rosa": {
+            "best": "sarah",
+            "confidence": 0.56,
+            "margin": 0.423,
+            "participant": "sarah",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "rosa",
+            "confidence": 0.652,
+            "margin": 0.515,
+            "participant": "rosa",
+            "status": "matched"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0063
+      }
+    },
+    {
       "id": "e000004",
       "t": 3.177,
       "room": "main",
@@ -457,6 +545,66 @@
       }
     },
     {
+      "id": "sid-main-0002",
+      "t": 4.103,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 2",
+        "trigger_seg": "t0002",
+        "segments": 2,
+        "speech_s": 2.7,
+        "scores": {
+          "liam": 0.132,
+          "omar": 0.043,
+          "rosa": 0.797,
+          "sarah": 0.649
+        },
+        "decisions": {
+          "all": {
+            "best": "rosa",
+            "confidence": 0.797,
+            "margin": 0.148,
+            "participant": "rosa",
+            "status": "matched"
+          },
+          "-liam": {
+            "best": "rosa",
+            "confidence": 0.797,
+            "margin": 0.148,
+            "participant": "rosa",
+            "status": "matched"
+          },
+          "-omar": {
+            "best": "rosa",
+            "confidence": 0.797,
+            "margin": 0.148,
+            "participant": "rosa",
+            "status": "matched"
+          },
+          "-rosa": {
+            "best": "sarah",
+            "confidence": 0.649,
+            "margin": 0.517,
+            "participant": "sarah",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "rosa",
+            "confidence": 0.797,
+            "margin": 0.665,
+            "participant": "rosa",
+            "status": "matched"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0149
+      }
+    },
+    {
       "id": "e000008",
       "t": 5.197,
       "room": "main",
@@ -514,6 +662,66 @@
       }
     },
     {
+      "id": "sid-main-0003",
+      "t": 5.727,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 2",
+        "trigger_seg": "t0003",
+        "segments": 3,
+        "speech_s": 3.9,
+        "scores": {
+          "liam": 0.137,
+          "omar": 0.084,
+          "rosa": 0.823,
+          "sarah": 0.692
+        },
+        "decisions": {
+          "all": {
+            "best": "rosa",
+            "confidence": 0.823,
+            "margin": 0.131,
+            "participant": "rosa",
+            "status": "matched"
+          },
+          "-liam": {
+            "best": "rosa",
+            "confidence": 0.823,
+            "margin": 0.131,
+            "participant": "rosa",
+            "status": "matched"
+          },
+          "-omar": {
+            "best": "rosa",
+            "confidence": 0.823,
+            "margin": 0.131,
+            "participant": "rosa",
+            "status": "matched"
+          },
+          "-rosa": {
+            "best": "sarah",
+            "confidence": 0.692,
+            "margin": 0.555,
+            "participant": "sarah",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "rosa",
+            "confidence": 0.823,
+            "margin": 0.686,
+            "participant": "rosa",
+            "status": "matched"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.007
+      }
+    },
+    {
       "id": "e000011",
       "t": 6.793,
       "room": "main",
@@ -568,6 +776,66 @@
       },
       "timing": {
         "measured_s": 0.023
+      }
+    },
+    {
+      "id": "sid-main-0004",
+      "t": 7.43,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 2",
+        "trigger_seg": "t0004",
+        "segments": 4,
+        "speech_s": 5.22,
+        "scores": {
+          "liam": 0.182,
+          "omar": 0.096,
+          "rosa": 0.877,
+          "sarah": 0.682
+        },
+        "decisions": {
+          "all": {
+            "best": "rosa",
+            "confidence": 0.877,
+            "margin": 0.195,
+            "participant": "rosa",
+            "status": "matched"
+          },
+          "-liam": {
+            "best": "rosa",
+            "confidence": 0.877,
+            "margin": 0.195,
+            "participant": "rosa",
+            "status": "matched"
+          },
+          "-omar": {
+            "best": "rosa",
+            "confidence": 0.877,
+            "margin": 0.195,
+            "participant": "rosa",
+            "status": "matched"
+          },
+          "-rosa": {
+            "best": "sarah",
+            "confidence": 0.682,
+            "margin": 0.5,
+            "participant": "sarah",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "rosa",
+            "confidence": 0.877,
+            "margin": 0.695,
+            "participant": "rosa",
+            "status": "matched"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0072
       }
     },
     {
@@ -696,6 +964,66 @@
       }
     },
     {
+      "id": "sid-main-0005",
+      "t": 12.718,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 2",
+        "trigger_seg": "t0005",
+        "segments": 5,
+        "speech_s": 10.06,
+        "scores": {
+          "liam": 0.214,
+          "omar": 0.099,
+          "rosa": 0.899,
+          "sarah": 0.715
+        },
+        "decisions": {
+          "all": {
+            "best": "rosa",
+            "confidence": 0.899,
+            "margin": 0.184,
+            "participant": "rosa",
+            "status": "matched"
+          },
+          "-liam": {
+            "best": "rosa",
+            "confidence": 0.899,
+            "margin": 0.184,
+            "participant": "rosa",
+            "status": "matched"
+          },
+          "-omar": {
+            "best": "rosa",
+            "confidence": 0.899,
+            "margin": 0.184,
+            "participant": "rosa",
+            "status": "matched"
+          },
+          "-rosa": {
+            "best": "sarah",
+            "confidence": 0.715,
+            "margin": 0.501,
+            "participant": "sarah",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "rosa",
+            "confidence": 0.899,
+            "margin": 0.685,
+            "participant": "rosa",
+            "status": "matched"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0059
+      }
+    },
+    {
       "id": "e000021",
       "t": 13.774,
       "room": "main",
@@ -767,6 +1095,66 @@
       },
       "timing": {
         "measured_s": 0.015
+      }
+    },
+    {
+      "id": "sid-main-0006",
+      "t": 15.141,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 2",
+        "trigger_seg": "t0006",
+        "segments": 6,
+        "speech_s": 12.04,
+        "scores": {
+          "liam": 0.205,
+          "omar": 0.109,
+          "rosa": 0.909,
+          "sarah": 0.724
+        },
+        "decisions": {
+          "all": {
+            "best": "rosa",
+            "confidence": 0.909,
+            "margin": 0.185,
+            "participant": "rosa",
+            "status": "matched"
+          },
+          "-liam": {
+            "best": "rosa",
+            "confidence": 0.909,
+            "margin": 0.185,
+            "participant": "rosa",
+            "status": "matched"
+          },
+          "-omar": {
+            "best": "rosa",
+            "confidence": 0.909,
+            "margin": 0.185,
+            "participant": "rosa",
+            "status": "matched"
+          },
+          "-rosa": {
+            "best": "sarah",
+            "confidence": 0.724,
+            "margin": 0.519,
+            "participant": "sarah",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "rosa",
+            "confidence": 0.909,
+            "margin": 0.704,
+            "participant": "rosa",
+            "status": "matched"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0155
       }
     },
     {
@@ -915,6 +1303,35 @@
       },
       "timing": {
         "measured_s": 0.095
+      }
+    },
+    {
+      "id": "ed-main-0001",
+      "t": 21.082,
+      "room": "main",
+      "type": "transcript.edit",
+      "level": 2,
+      "source": "editor",
+      "data": {
+        "action": "add",
+        "edit": {
+          "id": "ME1",
+          "seg": "t0003",
+          "original": "Mays",
+          "start": 12,
+          "end": 16,
+          "replacement": "Mei's",
+          "category": "name",
+          "reason": "Mei Chen owns the reconciliation alerting work described next; 'Mays' is likely a mishearing.",
+          "evidence": "Board: PAY-429 Reconciliation job: alert on mismatches — Mei Chen; depends on PAY-418 export format",
+          "confidence": "high",
+          "status": "applied",
+          "rev": 1,
+          "proposed_t": 21.082
+        }
+      },
+      "timing": {
+        "measured_s": 6.082
       }
     },
     {
@@ -1107,6 +1524,66 @@
       }
     },
     {
+      "id": "sid-main-0007",
+      "t": 21.665,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 3",
+        "trigger_seg": "t0009",
+        "segments": 3,
+        "speech_s": 5.0,
+        "scores": {
+          "liam": 0.598,
+          "omar": 0.81,
+          "rosa": 0.126,
+          "sarah": 0.119
+        },
+        "decisions": {
+          "all": {
+            "best": "omar",
+            "confidence": 0.81,
+            "margin": 0.212,
+            "participant": "omar",
+            "status": "matched"
+          },
+          "-liam": {
+            "best": "omar",
+            "confidence": 0.81,
+            "margin": 0.684,
+            "participant": "omar",
+            "status": "matched"
+          },
+          "-omar": {
+            "best": "liam",
+            "confidence": 0.598,
+            "margin": 0.472,
+            "participant": "liam",
+            "status": "matched"
+          },
+          "-rosa": {
+            "best": "omar",
+            "confidence": 0.81,
+            "margin": 0.212,
+            "participant": "omar",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "omar",
+            "confidence": 0.81,
+            "margin": 0.212,
+            "participant": "omar",
+            "status": "matched"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0154
+      }
+    },
+    {
       "id": "e000041",
       "t": 22.61,
       "room": "main",
@@ -1263,6 +1740,66 @@
       }
     },
     {
+      "id": "sid-main-0008",
+      "t": 26.318,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 3",
+        "trigger_seg": "t0010",
+        "segments": 4,
+        "speech_s": 9.32,
+        "scores": {
+          "liam": 0.607,
+          "omar": 0.854,
+          "rosa": 0.108,
+          "sarah": 0.062
+        },
+        "decisions": {
+          "all": {
+            "best": "omar",
+            "confidence": 0.854,
+            "margin": 0.247,
+            "participant": "omar",
+            "status": "matched"
+          },
+          "-liam": {
+            "best": "omar",
+            "confidence": 0.854,
+            "margin": 0.746,
+            "participant": "omar",
+            "status": "matched"
+          },
+          "-omar": {
+            "best": "liam",
+            "confidence": 0.607,
+            "margin": 0.499,
+            "participant": "liam",
+            "status": "matched"
+          },
+          "-rosa": {
+            "best": "omar",
+            "confidence": 0.854,
+            "margin": 0.247,
+            "participant": "omar",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "omar",
+            "confidence": 0.854,
+            "margin": 0.247,
+            "participant": "omar",
+            "status": "matched"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0155
+      }
+    },
+    {
       "id": "e000049",
       "t": 27.446,
       "room": "main",
@@ -1334,6 +1871,66 @@
       },
       "timing": {
         "measured_s": 0.017
+      }
+    },
+    {
+      "id": "sid-main-0009",
+      "t": 29.447,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 3",
+        "trigger_seg": "t0011",
+        "segments": 5,
+        "speech_s": 11.82,
+        "scores": {
+          "liam": 0.602,
+          "omar": 0.882,
+          "rosa": 0.096,
+          "sarah": 0.054
+        },
+        "decisions": {
+          "all": {
+            "best": "omar",
+            "confidence": 0.882,
+            "margin": 0.28,
+            "participant": "omar",
+            "status": "matched"
+          },
+          "-liam": {
+            "best": "omar",
+            "confidence": 0.882,
+            "margin": 0.786,
+            "participant": "omar",
+            "status": "matched"
+          },
+          "-omar": {
+            "best": "liam",
+            "confidence": 0.602,
+            "margin": 0.506,
+            "participant": "liam",
+            "status": "matched"
+          },
+          "-rosa": {
+            "best": "omar",
+            "confidence": 0.882,
+            "margin": 0.28,
+            "participant": "omar",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "omar",
+            "confidence": 0.882,
+            "margin": 0.28,
+            "participant": "omar",
+            "status": "matched"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0152
       }
     },
     {
@@ -1444,6 +2041,66 @@
       }
     },
     {
+      "id": "sid-main-0010",
+      "t": 31.369,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 3",
+        "trigger_seg": "t0012",
+        "segments": 6,
+        "speech_s": 13.22,
+        "scores": {
+          "liam": 0.597,
+          "omar": 0.887,
+          "rosa": 0.096,
+          "sarah": 0.05
+        },
+        "decisions": {
+          "all": {
+            "best": "omar",
+            "confidence": 0.887,
+            "margin": 0.29,
+            "participant": "omar",
+            "status": "matched"
+          },
+          "-liam": {
+            "best": "omar",
+            "confidence": 0.887,
+            "margin": 0.791,
+            "participant": "omar",
+            "status": "matched"
+          },
+          "-omar": {
+            "best": "liam",
+            "confidence": 0.597,
+            "margin": 0.501,
+            "participant": "liam",
+            "status": "matched"
+          },
+          "-rosa": {
+            "best": "omar",
+            "confidence": 0.887,
+            "margin": 0.29,
+            "participant": "omar",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "omar",
+            "confidence": 0.887,
+            "margin": 0.29,
+            "participant": "omar",
+            "status": "matched"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0148
+      }
+    },
+    {
       "id": "e000058",
       "t": 32.407,
       "room": "main",
@@ -1498,6 +2155,66 @@
       },
       "timing": {
         "measured_s": 0.028
+      }
+    },
+    {
+      "id": "sid-main-0011",
+      "t": 32.934,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 3",
+        "trigger_seg": "t0013",
+        "segments": 7,
+        "speech_s": 14.5,
+        "scores": {
+          "liam": 0.597,
+          "omar": 0.895,
+          "rosa": 0.101,
+          "sarah": 0.05
+        },
+        "decisions": {
+          "all": {
+            "best": "omar",
+            "confidence": 0.895,
+            "margin": 0.298,
+            "participant": "omar",
+            "status": "matched"
+          },
+          "-liam": {
+            "best": "omar",
+            "confidence": 0.895,
+            "margin": 0.794,
+            "participant": "omar",
+            "status": "matched"
+          },
+          "-omar": {
+            "best": "liam",
+            "confidence": 0.597,
+            "margin": 0.496,
+            "participant": "liam",
+            "status": "matched"
+          },
+          "-rosa": {
+            "best": "omar",
+            "confidence": 0.895,
+            "margin": 0.298,
+            "participant": "omar",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "omar",
+            "confidence": 0.895,
+            "margin": 0.298,
+            "participant": "omar",
+            "status": "matched"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0072
       }
     },
     {
@@ -1592,6 +2309,66 @@
       }
     },
     {
+      "id": "sid-main-0012",
+      "t": 36.327,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 3",
+        "trigger_seg": "t0014",
+        "segments": 8,
+        "speech_s": 17.56,
+        "scores": {
+          "liam": 0.587,
+          "omar": 0.909,
+          "rosa": 0.099,
+          "sarah": 0.043
+        },
+        "decisions": {
+          "all": {
+            "best": "omar",
+            "confidence": 0.909,
+            "margin": 0.322,
+            "participant": "omar",
+            "status": "matched"
+          },
+          "-liam": {
+            "best": "omar",
+            "confidence": 0.909,
+            "margin": 0.81,
+            "participant": "omar",
+            "status": "matched"
+          },
+          "-omar": {
+            "best": "liam",
+            "confidence": 0.587,
+            "margin": 0.488,
+            "participant": "liam",
+            "status": "matched"
+          },
+          "-rosa": {
+            "best": "omar",
+            "confidence": 0.909,
+            "margin": 0.322,
+            "participant": "omar",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "omar",
+            "confidence": 0.909,
+            "margin": 0.322,
+            "participant": "omar",
+            "status": "matched"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0066
+      }
+    },
+    {
       "id": "e000066",
       "t": 37.377,
       "room": "main",
@@ -1623,6 +2400,35 @@
       },
       "timing": {
         "measured_s": 0.136
+      }
+    },
+    {
+      "id": "ed-main-0002",
+      "t": 38.626,
+      "room": "main",
+      "type": "transcript.edit",
+      "level": 2,
+      "source": "editor",
+      "data": {
+        "action": "add",
+        "edit": {
+          "id": "ME2",
+          "seg": "t0009",
+          "original": "for 12",
+          "start": 54,
+          "end": 60,
+          "replacement": "412",
+          "category": "identifier",
+          "reason": "Payout webhook retries is ticket PAY-412; 'for 12' is likely 'four-twelve' misheard.",
+          "evidence": "Sprint board: PAY-412 Retry failed payout webhooks with backoff (Omar Haddad)",
+          "confidence": "medium",
+          "status": "applied",
+          "rev": 1,
+          "proposed_t": 38.626
+        }
+      },
+      "timing": {
+        "measured_s": 8.626
       }
     },
     {
@@ -1680,6 +2486,66 @@
       },
       "timing": {
         "measured_s": 0.025
+      }
+    },
+    {
+      "id": "sid-main-0013",
+      "t": 39.994,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 3",
+        "trigger_seg": "t0015",
+        "segments": 9,
+        "speech_s": 20.8,
+        "scores": {
+          "liam": 0.587,
+          "omar": 0.916,
+          "rosa": 0.099,
+          "sarah": 0.042
+        },
+        "decisions": {
+          "all": {
+            "best": "omar",
+            "confidence": 0.916,
+            "margin": 0.329,
+            "participant": "omar",
+            "status": "matched"
+          },
+          "-liam": {
+            "best": "omar",
+            "confidence": 0.916,
+            "margin": 0.817,
+            "participant": "omar",
+            "status": "matched"
+          },
+          "-omar": {
+            "best": "liam",
+            "confidence": 0.587,
+            "margin": 0.488,
+            "participant": "liam",
+            "status": "matched"
+          },
+          "-rosa": {
+            "best": "omar",
+            "confidence": 0.916,
+            "margin": 0.329,
+            "participant": "omar",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "omar",
+            "confidence": 0.916,
+            "margin": 0.329,
+            "participant": "omar",
+            "status": "matched"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0069
       }
     },
     {
@@ -1754,6 +2620,66 @@
       },
       "timing": {
         "measured_s": 0.014
+      }
+    },
+    {
+      "id": "sid-main-0014",
+      "t": 42.451,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 3",
+        "trigger_seg": "t0016",
+        "segments": 10,
+        "speech_s": 22.88,
+        "scores": {
+          "liam": 0.576,
+          "omar": 0.919,
+          "rosa": 0.098,
+          "sarah": 0.033
+        },
+        "decisions": {
+          "all": {
+            "best": "omar",
+            "confidence": 0.919,
+            "margin": 0.343,
+            "participant": "omar",
+            "status": "matched"
+          },
+          "-liam": {
+            "best": "omar",
+            "confidence": 0.919,
+            "margin": 0.821,
+            "participant": "omar",
+            "status": "matched"
+          },
+          "-omar": {
+            "best": "liam",
+            "confidence": 0.576,
+            "margin": 0.478,
+            "participant": "liam",
+            "status": "matched"
+          },
+          "-rosa": {
+            "best": "omar",
+            "confidence": 0.919,
+            "margin": 0.343,
+            "participant": "omar",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "omar",
+            "confidence": 0.919,
+            "margin": 0.343,
+            "participant": "omar",
+            "status": "matched"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.015
       }
     },
     {
@@ -1876,6 +2802,66 @@
       },
       "timing": {
         "measured_s": 0.018
+      }
+    },
+    {
+      "id": "sid-main-0015",
+      "t": 44.938,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 3",
+        "trigger_seg": "t0017",
+        "segments": 11,
+        "speech_s": 24.94,
+        "scores": {
+          "liam": 0.561,
+          "omar": 0.919,
+          "rosa": 0.094,
+          "sarah": 0.026
+        },
+        "decisions": {
+          "all": {
+            "best": "omar",
+            "confidence": 0.919,
+            "margin": 0.358,
+            "participant": "omar",
+            "status": "matched"
+          },
+          "-liam": {
+            "best": "omar",
+            "confidence": 0.919,
+            "margin": 0.825,
+            "participant": "omar",
+            "status": "matched"
+          },
+          "-omar": {
+            "best": "liam",
+            "confidence": 0.561,
+            "margin": 0.467,
+            "participant": "liam",
+            "status": "matched"
+          },
+          "-rosa": {
+            "best": "omar",
+            "confidence": 0.919,
+            "margin": 0.358,
+            "participant": "omar",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "omar",
+            "confidence": 0.919,
+            "margin": 0.358,
+            "participant": "omar",
+            "status": "matched"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0065
       }
     },
     {
@@ -2115,6 +3101,66 @@
       }
     },
     {
+      "id": "sid-main-0016",
+      "t": 50.485,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 3",
+        "trigger_seg": "t0019",
+        "segments": 13,
+        "speech_s": 29.48,
+        "scores": {
+          "liam": 0.552,
+          "omar": 0.922,
+          "rosa": 0.091,
+          "sarah": 0.027
+        },
+        "decisions": {
+          "all": {
+            "best": "omar",
+            "confidence": 0.922,
+            "margin": 0.37,
+            "participant": "omar",
+            "status": "matched"
+          },
+          "-liam": {
+            "best": "omar",
+            "confidence": 0.922,
+            "margin": 0.831,
+            "participant": "omar",
+            "status": "matched"
+          },
+          "-omar": {
+            "best": "liam",
+            "confidence": 0.552,
+            "margin": 0.461,
+            "participant": "liam",
+            "status": "matched"
+          },
+          "-rosa": {
+            "best": "omar",
+            "confidence": 0.922,
+            "margin": 0.37,
+            "participant": "omar",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "omar",
+            "confidence": 0.922,
+            "margin": 0.37,
+            "participant": "omar",
+            "status": "matched"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0151
+      }
+    },
+    {
       "id": "e000092",
       "t": 51.448,
       "room": "main",
@@ -2229,6 +3275,66 @@
       }
     },
     {
+      "id": "sid-main-0017",
+      "t": 54.038,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 3",
+        "trigger_seg": "t0021",
+        "segments": 15,
+        "speech_s": 32.3,
+        "scores": {
+          "liam": 0.551,
+          "omar": 0.924,
+          "rosa": 0.088,
+          "sarah": 0.028
+        },
+        "decisions": {
+          "all": {
+            "best": "omar",
+            "confidence": 0.924,
+            "margin": 0.373,
+            "participant": "omar",
+            "status": "matched"
+          },
+          "-liam": {
+            "best": "omar",
+            "confidence": 0.924,
+            "margin": 0.836,
+            "participant": "omar",
+            "status": "matched"
+          },
+          "-omar": {
+            "best": "liam",
+            "confidence": 0.551,
+            "margin": 0.463,
+            "participant": "liam",
+            "status": "matched"
+          },
+          "-rosa": {
+            "best": "omar",
+            "confidence": 0.924,
+            "margin": 0.373,
+            "participant": "omar",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "omar",
+            "confidence": 0.924,
+            "margin": 0.373,
+            "participant": "omar",
+            "status": "matched"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0061
+      }
+    },
+    {
       "id": "e000098",
       "t": 55.221,
       "room": "main",
@@ -2300,6 +3406,66 @@
       },
       "timing": {
         "measured_s": 0.007
+      }
+    },
+    {
+      "id": "sid-main-0018",
+      "t": 56.61,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 3",
+        "trigger_seg": "t0022",
+        "segments": 16,
+        "speech_s": 34.46,
+        "scores": {
+          "liam": 0.551,
+          "omar": 0.924,
+          "rosa": 0.085,
+          "sarah": 0.025
+        },
+        "decisions": {
+          "all": {
+            "best": "omar",
+            "confidence": 0.924,
+            "margin": 0.373,
+            "participant": "omar",
+            "status": "matched"
+          },
+          "-liam": {
+            "best": "omar",
+            "confidence": 0.924,
+            "margin": 0.839,
+            "participant": "omar",
+            "status": "matched"
+          },
+          "-omar": {
+            "best": "liam",
+            "confidence": 0.551,
+            "margin": 0.466,
+            "participant": "liam",
+            "status": "matched"
+          },
+          "-rosa": {
+            "best": "omar",
+            "confidence": 0.924,
+            "margin": 0.373,
+            "participant": "omar",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "omar",
+            "confidence": 0.924,
+            "margin": 0.373,
+            "participant": "omar",
+            "status": "matched"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0065
       }
     },
     {
@@ -2520,6 +3686,66 @@
       }
     },
     {
+      "id": "sid-main-0019",
+      "t": 60.624,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 3",
+        "trigger_seg": "t0023",
+        "segments": 17,
+        "speech_s": 38.06,
+        "scores": {
+          "liam": 0.548,
+          "omar": 0.923,
+          "rosa": 0.078,
+          "sarah": 0.022
+        },
+        "decisions": {
+          "all": {
+            "best": "omar",
+            "confidence": 0.923,
+            "margin": 0.375,
+            "participant": "omar",
+            "status": "matched"
+          },
+          "-liam": {
+            "best": "omar",
+            "confidence": 0.923,
+            "margin": 0.845,
+            "participant": "omar",
+            "status": "matched"
+          },
+          "-omar": {
+            "best": "liam",
+            "confidence": 0.548,
+            "margin": 0.47,
+            "participant": null,
+            "status": "unknown"
+          },
+          "-rosa": {
+            "best": "omar",
+            "confidence": 0.923,
+            "margin": 0.375,
+            "participant": "omar",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "omar",
+            "confidence": 0.923,
+            "margin": 0.375,
+            "participant": "omar",
+            "status": "matched"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0067
+      }
+    },
+    {
       "id": "e000111",
       "t": 61.09,
       "room": "main",
@@ -2737,6 +3963,66 @@
       }
     },
     {
+      "id": "sid-main-0020",
+      "t": 62.829,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 2",
+        "trigger_seg": "t0025",
+        "segments": 8,
+        "speech_s": 13.66,
+        "scores": {
+          "liam": 0.202,
+          "omar": 0.106,
+          "rosa": 0.908,
+          "sarah": 0.721
+        },
+        "decisions": {
+          "all": {
+            "best": "rosa",
+            "confidence": 0.908,
+            "margin": 0.187,
+            "participant": "rosa",
+            "status": "matched"
+          },
+          "-liam": {
+            "best": "rosa",
+            "confidence": 0.908,
+            "margin": 0.187,
+            "participant": "rosa",
+            "status": "matched"
+          },
+          "-omar": {
+            "best": "rosa",
+            "confidence": 0.908,
+            "margin": 0.187,
+            "participant": "rosa",
+            "status": "matched"
+          },
+          "-rosa": {
+            "best": "sarah",
+            "confidence": 0.721,
+            "margin": 0.519,
+            "participant": "sarah",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "rosa",
+            "confidence": 0.908,
+            "margin": 0.706,
+            "participant": "rosa",
+            "status": "matched"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0066
+      }
+    },
+    {
       "id": "e000120",
       "t": 64.355,
       "room": "main",
@@ -2811,6 +4097,66 @@
       }
     },
     {
+      "id": "sid-main-0021",
+      "t": 65.524,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 2",
+        "trigger_seg": "t0026",
+        "segments": 9,
+        "speech_s": 15.38,
+        "scores": {
+          "liam": 0.206,
+          "omar": 0.102,
+          "rosa": 0.914,
+          "sarah": 0.719
+        },
+        "decisions": {
+          "all": {
+            "best": "rosa",
+            "confidence": 0.914,
+            "margin": 0.195,
+            "participant": "rosa",
+            "status": "matched"
+          },
+          "-liam": {
+            "best": "rosa",
+            "confidence": 0.914,
+            "margin": 0.195,
+            "participant": "rosa",
+            "status": "matched"
+          },
+          "-omar": {
+            "best": "rosa",
+            "confidence": 0.914,
+            "margin": 0.195,
+            "participant": "rosa",
+            "status": "matched"
+          },
+          "-rosa": {
+            "best": "sarah",
+            "confidence": 0.719,
+            "margin": 0.513,
+            "participant": "sarah",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "rosa",
+            "confidence": 0.914,
+            "margin": 0.708,
+            "participant": "rosa",
+            "status": "matched"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0149
+      }
+    },
+    {
       "id": "e000124",
       "t": 66.473,
       "room": "main",
@@ -2882,6 +4228,66 @@
       },
       "timing": {
         "measured_s": 0.017
+      }
+    },
+    {
+      "id": "sid-main-0022",
+      "t": 68.246,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 2",
+        "trigger_seg": "t0027",
+        "segments": 10,
+        "speech_s": 17.82,
+        "scores": {
+          "liam": 0.201,
+          "omar": 0.098,
+          "rosa": 0.901,
+          "sarah": 0.774
+        },
+        "decisions": {
+          "all": {
+            "best": "rosa",
+            "confidence": 0.901,
+            "margin": 0.127,
+            "participant": "rosa",
+            "status": "matched"
+          },
+          "-liam": {
+            "best": "rosa",
+            "confidence": 0.901,
+            "margin": 0.127,
+            "participant": "rosa",
+            "status": "matched"
+          },
+          "-omar": {
+            "best": "rosa",
+            "confidence": 0.901,
+            "margin": 0.127,
+            "participant": "rosa",
+            "status": "matched"
+          },
+          "-rosa": {
+            "best": "sarah",
+            "confidence": 0.774,
+            "margin": 0.573,
+            "participant": "sarah",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "rosa",
+            "confidence": 0.901,
+            "margin": 0.7,
+            "participant": "rosa",
+            "status": "matched"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0145
       }
     },
     {
@@ -3073,6 +4479,66 @@
       },
       "timing": {
         "measured_s": 0.007
+      }
+    },
+    {
+      "id": "sid-main-0023",
+      "t": 71.048,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 2",
+        "trigger_seg": "t0028",
+        "segments": 11,
+        "speech_s": 20.26,
+        "scores": {
+          "liam": 0.198,
+          "omar": 0.106,
+          "rosa": 0.881,
+          "sarah": 0.812
+        },
+        "decisions": {
+          "all": {
+            "best": "rosa",
+            "confidence": 0.881,
+            "margin": 0.069,
+            "participant": null,
+            "status": "ambiguous"
+          },
+          "-liam": {
+            "best": "rosa",
+            "confidence": 0.881,
+            "margin": 0.069,
+            "participant": null,
+            "status": "ambiguous"
+          },
+          "-omar": {
+            "best": "rosa",
+            "confidence": 0.881,
+            "margin": 0.069,
+            "participant": null,
+            "status": "ambiguous"
+          },
+          "-rosa": {
+            "best": "sarah",
+            "confidence": 0.812,
+            "margin": 0.614,
+            "participant": "sarah",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "rosa",
+            "confidence": 0.881,
+            "margin": 0.683,
+            "participant": "rosa",
+            "status": "matched"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0067
       }
     },
     {
@@ -3281,6 +4747,66 @@
       }
     },
     {
+      "id": "sid-main-0024",
+      "t": 76.577,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 4",
+        "trigger_seg": "t0032",
+        "segments": 2,
+        "speech_s": 2.58,
+        "scores": {
+          "liam": 0.759,
+          "omar": 0.434,
+          "rosa": 0.155,
+          "sarah": 0.06
+        },
+        "decisions": {
+          "all": {
+            "best": "liam",
+            "confidence": 0.759,
+            "margin": 0.325,
+            "participant": "liam",
+            "status": "matched"
+          },
+          "-liam": {
+            "best": "omar",
+            "confidence": 0.434,
+            "margin": 0.279,
+            "participant": null,
+            "status": "unknown"
+          },
+          "-omar": {
+            "best": "liam",
+            "confidence": 0.759,
+            "margin": 0.604,
+            "participant": "liam",
+            "status": "matched"
+          },
+          "-rosa": {
+            "best": "liam",
+            "confidence": 0.759,
+            "margin": 0.325,
+            "participant": "liam",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "liam",
+            "confidence": 0.759,
+            "margin": 0.325,
+            "participant": "liam",
+            "status": "matched"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0154
+      }
+    },
+    {
       "id": "e000147",
       "t": 77.602,
       "room": "main",
@@ -3420,6 +4946,66 @@
       },
       "timing": {
         "measured_s": 0.016
+      }
+    },
+    {
+      "id": "sid-main-0025",
+      "t": 82.961,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 4",
+        "trigger_seg": "t0033",
+        "segments": 3,
+        "speech_s": 8.44,
+        "scores": {
+          "liam": 0.898,
+          "omar": 0.534,
+          "rosa": 0.201,
+          "sarah": 0.057
+        },
+        "decisions": {
+          "all": {
+            "best": "liam",
+            "confidence": 0.898,
+            "margin": 0.364,
+            "participant": "liam",
+            "status": "matched"
+          },
+          "-liam": {
+            "best": "omar",
+            "confidence": 0.534,
+            "margin": 0.333,
+            "participant": null,
+            "status": "unknown"
+          },
+          "-omar": {
+            "best": "liam",
+            "confidence": 0.898,
+            "margin": 0.697,
+            "participant": "liam",
+            "status": "matched"
+          },
+          "-rosa": {
+            "best": "liam",
+            "confidence": 0.898,
+            "margin": 0.364,
+            "participant": "liam",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "liam",
+            "confidence": 0.898,
+            "margin": 0.364,
+            "participant": "liam",
+            "status": "matched"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0069
       }
     },
     {
@@ -3588,6 +5174,66 @@
       }
     },
     {
+      "id": "sid-main-0026",
+      "t": 85.044,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 4",
+        "trigger_seg": "t0034",
+        "segments": 4,
+        "speech_s": 10.18,
+        "scores": {
+          "liam": 0.909,
+          "omar": 0.542,
+          "rosa": 0.205,
+          "sarah": 0.057
+        },
+        "decisions": {
+          "all": {
+            "best": "liam",
+            "confidence": 0.909,
+            "margin": 0.367,
+            "participant": "liam",
+            "status": "matched"
+          },
+          "-liam": {
+            "best": "omar",
+            "confidence": 0.542,
+            "margin": 0.337,
+            "participant": null,
+            "status": "unknown"
+          },
+          "-omar": {
+            "best": "liam",
+            "confidence": 0.909,
+            "margin": 0.704,
+            "participant": "liam",
+            "status": "matched"
+          },
+          "-rosa": {
+            "best": "liam",
+            "confidence": 0.909,
+            "margin": 0.367,
+            "participant": "liam",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "liam",
+            "confidence": 0.909,
+            "margin": 0.367,
+            "participant": "liam",
+            "status": "matched"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0068
+      }
+    },
+    {
       "id": "e000162",
       "t": 86.28,
       "room": "main",
@@ -3745,6 +5391,66 @@
       },
       "timing": {
         "measured_s": 0.016
+      }
+    },
+    {
+      "id": "sid-main-0027",
+      "t": 87.622,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 2",
+        "trigger_seg": "t0035",
+        "segments": 15,
+        "speech_s": 23.36,
+        "scores": {
+          "liam": 0.192,
+          "omar": 0.097,
+          "rosa": 0.87,
+          "sarah": 0.84
+        },
+        "decisions": {
+          "all": {
+            "best": "rosa",
+            "confidence": 0.87,
+            "margin": 0.03,
+            "participant": null,
+            "status": "ambiguous"
+          },
+          "-liam": {
+            "best": "rosa",
+            "confidence": 0.87,
+            "margin": 0.03,
+            "participant": null,
+            "status": "ambiguous"
+          },
+          "-omar": {
+            "best": "rosa",
+            "confidence": 0.87,
+            "margin": 0.03,
+            "participant": null,
+            "status": "ambiguous"
+          },
+          "-rosa": {
+            "best": "sarah",
+            "confidence": 0.84,
+            "margin": 0.648,
+            "participant": "sarah",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "rosa",
+            "confidence": 0.87,
+            "margin": 0.678,
+            "participant": "rosa",
+            "status": "matched"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0065
       }
     },
     {
@@ -4107,6 +5813,95 @@
       }
     },
     {
+      "id": "sid-main-0028",
+      "t": 98.606,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 2",
+        "trigger_seg": "t0037",
+        "segments": 16,
+        "speech_s": 31.78,
+        "scores": {
+          "liam": 0.191,
+          "omar": 0.102,
+          "rosa": 0.834,
+          "sarah": 0.896
+        },
+        "decisions": {
+          "all": {
+            "best": "sarah",
+            "confidence": 0.896,
+            "margin": 0.062,
+            "participant": null,
+            "status": "ambiguous"
+          },
+          "-liam": {
+            "best": "sarah",
+            "confidence": 0.896,
+            "margin": 0.062,
+            "participant": null,
+            "status": "ambiguous"
+          },
+          "-omar": {
+            "best": "sarah",
+            "confidence": 0.896,
+            "margin": 0.062,
+            "participant": null,
+            "status": "ambiguous"
+          },
+          "-rosa": {
+            "best": "sarah",
+            "confidence": 0.896,
+            "margin": 0.705,
+            "participant": "sarah",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "rosa",
+            "confidence": 0.834,
+            "margin": 0.643,
+            "participant": "rosa",
+            "status": "matched"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0156
+      }
+    },
+    {
+      "id": "ed-main-0003",
+      "t": 98.927,
+      "room": "main",
+      "type": "transcript.edit",
+      "level": 2,
+      "source": "editor",
+      "data": {
+        "action": "add",
+        "edit": {
+          "id": "ME3",
+          "seg": "t0035",
+          "original": "staging off",
+          "start": 29,
+          "end": 40,
+          "replacement": "staging auth",
+          "category": "term",
+          "reason": "Liam's login integration tests run against staging auth; 'off' is likely a mishearing.",
+          "evidence": "Sprint board PAY-421: 'Integration tests run against staging auth'",
+          "confidence": "high",
+          "status": "applied",
+          "rev": 1,
+          "proposed_t": 98.92699999999999
+        }
+      },
+      "timing": {
+        "measured_s": 8.927
+      }
+    },
+    {
       "id": "e000187",
       "t": 99.589,
       "room": "main",
@@ -4178,6 +5973,66 @@
       },
       "timing": {
         "measured_s": 0.016
+      }
+    },
+    {
+      "id": "sid-main-0029",
+      "t": 101.486,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 3",
+        "trigger_seg": "t0038",
+        "segments": 17,
+        "speech_s": 40.22,
+        "scores": {
+          "liam": 0.552,
+          "omar": 0.929,
+          "rosa": 0.08,
+          "sarah": 0.024
+        },
+        "decisions": {
+          "all": {
+            "best": "omar",
+            "confidence": 0.929,
+            "margin": 0.377,
+            "participant": "omar",
+            "status": "matched"
+          },
+          "-liam": {
+            "best": "omar",
+            "confidence": 0.929,
+            "margin": 0.849,
+            "participant": "omar",
+            "status": "matched"
+          },
+          "-omar": {
+            "best": "liam",
+            "confidence": 0.552,
+            "margin": 0.472,
+            "participant": "liam",
+            "status": "matched"
+          },
+          "-rosa": {
+            "best": "omar",
+            "confidence": 0.929,
+            "margin": 0.377,
+            "participant": "omar",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "omar",
+            "confidence": 0.929,
+            "margin": 0.377,
+            "participant": "omar",
+            "status": "matched"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.015
       }
     },
     {
@@ -4295,6 +6150,66 @@
       }
     },
     {
+      "id": "sid-main-0030",
+      "t": 105.217,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 3",
+        "trigger_seg": "t0040",
+        "segments": 19,
+        "speech_s": 43.32,
+        "scores": {
+          "liam": 0.549,
+          "omar": 0.928,
+          "rosa": 0.08,
+          "sarah": 0.025
+        },
+        "decisions": {
+          "all": {
+            "best": "omar",
+            "confidence": 0.928,
+            "margin": 0.379,
+            "participant": "omar",
+            "status": "matched"
+          },
+          "-liam": {
+            "best": "omar",
+            "confidence": 0.928,
+            "margin": 0.848,
+            "participant": "omar",
+            "status": "matched"
+          },
+          "-omar": {
+            "best": "liam",
+            "confidence": 0.549,
+            "margin": 0.469,
+            "participant": null,
+            "status": "unknown"
+          },
+          "-rosa": {
+            "best": "omar",
+            "confidence": 0.928,
+            "margin": 0.379,
+            "participant": "omar",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "omar",
+            "confidence": 0.928,
+            "margin": 0.379,
+            "participant": "omar",
+            "status": "matched"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0153
+      }
+    },
+    {
       "id": "e000197",
       "t": 106.321,
       "room": "main",
@@ -4349,6 +6264,66 @@
       },
       "timing": {
         "measured_s": 0.016
+      }
+    },
+    {
+      "id": "sid-main-0031",
+      "t": 106.919,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 4",
+        "trigger_seg": "t0041",
+        "segments": 6,
+        "speech_s": 12.54,
+        "scores": {
+          "liam": 0.914,
+          "omar": 0.532,
+          "rosa": 0.205,
+          "sarah": 0.051
+        },
+        "decisions": {
+          "all": {
+            "best": "liam",
+            "confidence": 0.914,
+            "margin": 0.382,
+            "participant": "liam",
+            "status": "matched"
+          },
+          "-liam": {
+            "best": "omar",
+            "confidence": 0.532,
+            "margin": 0.327,
+            "participant": null,
+            "status": "unknown"
+          },
+          "-omar": {
+            "best": "liam",
+            "confidence": 0.914,
+            "margin": 0.709,
+            "participant": "liam",
+            "status": "matched"
+          },
+          "-rosa": {
+            "best": "liam",
+            "confidence": 0.914,
+            "margin": 0.382,
+            "participant": "liam",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "liam",
+            "confidence": 0.914,
+            "margin": 0.382,
+            "participant": "liam",
+            "status": "matched"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0152
       }
     },
     {
@@ -4968,6 +6943,66 @@
       }
     },
     {
+      "id": "sid-main-0032",
+      "t": 120.594,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 2",
+        "trigger_seg": "t0045",
+        "segments": 20,
+        "speech_s": 43.02,
+        "scores": {
+          "liam": 0.194,
+          "omar": 0.095,
+          "rosa": 0.81,
+          "sarah": 0.909
+        },
+        "decisions": {
+          "all": {
+            "best": "sarah",
+            "confidence": 0.909,
+            "margin": 0.099,
+            "participant": "sarah",
+            "status": "matched"
+          },
+          "-liam": {
+            "best": "sarah",
+            "confidence": 0.909,
+            "margin": 0.099,
+            "participant": "sarah",
+            "status": "matched"
+          },
+          "-omar": {
+            "best": "sarah",
+            "confidence": 0.909,
+            "margin": 0.099,
+            "participant": "sarah",
+            "status": "matched"
+          },
+          "-rosa": {
+            "best": "sarah",
+            "confidence": 0.909,
+            "margin": 0.715,
+            "participant": "sarah",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "rosa",
+            "confidence": 0.81,
+            "margin": 0.616,
+            "participant": "rosa",
+            "status": "matched"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0155
+      }
+    },
+    {
       "id": "e000228",
       "t": 121.679,
       "room": "main",
@@ -5127,6 +7162,66 @@
       }
     },
     {
+      "id": "sid-main-0033",
+      "t": 127.932,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 3",
+        "trigger_seg": "t0046",
+        "segments": 20,
+        "speech_s": 50.18,
+        "scores": {
+          "liam": 0.553,
+          "omar": 0.933,
+          "rosa": 0.082,
+          "sarah": 0.034
+        },
+        "decisions": {
+          "all": {
+            "best": "omar",
+            "confidence": 0.933,
+            "margin": 0.38,
+            "participant": "omar",
+            "status": "matched"
+          },
+          "-liam": {
+            "best": "omar",
+            "confidence": 0.933,
+            "margin": 0.851,
+            "participant": "omar",
+            "status": "matched"
+          },
+          "-omar": {
+            "best": "liam",
+            "confidence": 0.553,
+            "margin": 0.471,
+            "participant": "liam",
+            "status": "matched"
+          },
+          "-rosa": {
+            "best": "omar",
+            "confidence": 0.933,
+            "margin": 0.38,
+            "participant": "omar",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "omar",
+            "confidence": 0.933,
+            "margin": 0.38,
+            "participant": "omar",
+            "status": "matched"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0159
+      }
+    },
+    {
       "id": "e000237",
       "t": 128.958,
       "room": "main",
@@ -5198,6 +7293,66 @@
       },
       "timing": {
         "measured_s": 0.012
+      }
+    },
+    {
+      "id": "sid-main-0034",
+      "t": 130.363,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 3",
+        "trigger_seg": "t0047",
+        "segments": 21,
+        "speech_s": 52.2,
+        "scores": {
+          "liam": 0.552,
+          "omar": 0.931,
+          "rosa": 0.084,
+          "sarah": 0.037
+        },
+        "decisions": {
+          "all": {
+            "best": "omar",
+            "confidence": 0.931,
+            "margin": 0.379,
+            "participant": "omar",
+            "status": "matched"
+          },
+          "-liam": {
+            "best": "omar",
+            "confidence": 0.931,
+            "margin": 0.847,
+            "participant": "omar",
+            "status": "matched"
+          },
+          "-omar": {
+            "best": "liam",
+            "confidence": 0.552,
+            "margin": 0.468,
+            "participant": "liam",
+            "status": "matched"
+          },
+          "-rosa": {
+            "best": "omar",
+            "confidence": 0.931,
+            "margin": 0.379,
+            "participant": "omar",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "omar",
+            "confidence": 0.931,
+            "margin": 0.379,
+            "participant": "omar",
+            "status": "matched"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0071
       }
     },
     {
@@ -5494,6 +7649,66 @@
       },
       "timing": {
         "measured_s": 0.016
+      }
+    },
+    {
+      "id": "sid-main-0035",
+      "t": 138.323,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 2",
+        "trigger_seg": "t0050",
+        "segments": 23,
+        "speech_s": 49.14,
+        "scores": {
+          "liam": 0.194,
+          "omar": 0.103,
+          "rosa": 0.827,
+          "sarah": 0.901
+        },
+        "decisions": {
+          "all": {
+            "best": "sarah",
+            "confidence": 0.901,
+            "margin": 0.074,
+            "participant": null,
+            "status": "ambiguous"
+          },
+          "-liam": {
+            "best": "sarah",
+            "confidence": 0.901,
+            "margin": 0.074,
+            "participant": null,
+            "status": "ambiguous"
+          },
+          "-omar": {
+            "best": "sarah",
+            "confidence": 0.901,
+            "margin": 0.074,
+            "participant": null,
+            "status": "ambiguous"
+          },
+          "-rosa": {
+            "best": "sarah",
+            "confidence": 0.901,
+            "margin": 0.707,
+            "participant": "sarah",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "rosa",
+            "confidence": 0.827,
+            "margin": 0.633,
+            "participant": "rosa",
+            "status": "matched"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0188
       }
     },
     {
@@ -5831,6 +8046,66 @@
       }
     },
     {
+      "id": "sid-main-0036",
+      "t": 144.455,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 4",
+        "trigger_seg": "t0052",
+        "segments": 7,
+        "speech_s": 15.84,
+        "scores": {
+          "liam": 0.909,
+          "omar": 0.522,
+          "rosa": 0.182,
+          "sarah": 0.04
+        },
+        "decisions": {
+          "all": {
+            "best": "liam",
+            "confidence": 0.909,
+            "margin": 0.387,
+            "participant": "liam",
+            "status": "matched"
+          },
+          "-liam": {
+            "best": "omar",
+            "confidence": 0.522,
+            "margin": 0.34,
+            "participant": null,
+            "status": "unknown"
+          },
+          "-omar": {
+            "best": "liam",
+            "confidence": 0.909,
+            "margin": 0.727,
+            "participant": "liam",
+            "status": "matched"
+          },
+          "-rosa": {
+            "best": "liam",
+            "confidence": 0.909,
+            "margin": 0.387,
+            "participant": "liam",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "liam",
+            "confidence": 0.909,
+            "margin": 0.387,
+            "participant": "liam",
+            "status": "matched"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0167
+      }
+    },
+    {
       "id": "e000270",
       "t": 145.86,
       "room": "main",
@@ -6111,6 +8386,66 @@
       }
     },
     {
+      "id": "sid-main-0037",
+      "t": 150.918,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 2",
+        "trigger_seg": "t0055",
+        "segments": 27,
+        "speech_s": 55.3,
+        "scores": {
+          "liam": 0.19,
+          "omar": 0.101,
+          "rosa": 0.837,
+          "sarah": 0.894
+        },
+        "decisions": {
+          "all": {
+            "best": "sarah",
+            "confidence": 0.894,
+            "margin": 0.057,
+            "participant": null,
+            "status": "ambiguous"
+          },
+          "-liam": {
+            "best": "sarah",
+            "confidence": 0.894,
+            "margin": 0.057,
+            "participant": null,
+            "status": "ambiguous"
+          },
+          "-omar": {
+            "best": "sarah",
+            "confidence": 0.894,
+            "margin": 0.057,
+            "participant": null,
+            "status": "ambiguous"
+          },
+          "-rosa": {
+            "best": "sarah",
+            "confidence": 0.894,
+            "margin": 0.704,
+            "participant": "sarah",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "rosa",
+            "confidence": 0.837,
+            "margin": 0.647,
+            "participant": "rosa",
+            "status": "matched"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0167
+      }
+    },
+    {
       "id": "e000284",
       "t": 155.225,
       "room": "main",
@@ -6253,6 +8588,35 @@
       },
       "timing": {
         "measured_s": 5.96
+      }
+    },
+    {
+      "id": "ed-main-0004",
+      "t": 173.914,
+      "room": "main",
+      "type": "transcript.edit",
+      "level": 2,
+      "source": "editor",
+      "data": {
+        "action": "add",
+        "edit": {
+          "id": "ME4",
+          "seg": "t0055",
+          "original": "Print reviews",
+          "start": 0,
+          "end": 13,
+          "replacement": "Sprint reviews",
+          "category": "term",
+          "reason": "This is a sprint meeting; 'Print reviews' is likely 'Sprint reviews' misheard.",
+          "evidence": "Agenda: 'Payments Squad, Sprint 41'",
+          "confidence": "medium",
+          "status": "applied",
+          "rev": 1,
+          "proposed_t": 173.914
+        }
+      },
+      "timing": {
+        "measured_s": 8.914
       }
     }
   ],
@@ -6879,6 +9243,182 @@
           }
         ],
         "table": null
+      },
+      {
+        "id": "speaker-id",
+        "title": "Speaker identification by enrollment condition",
+        "type": "measured",
+        "description": "Anonymous diarization clusters were matched to enrolled voice samples (acoustic similarity only). Scores are shares of reference speech time, against the simulator's speaker timing. Leave-one-out rows remove one person's enrollment to test whether an unknown voice stays unknown.",
+        "metrics": [
+          {
+            "label": "Correct name, everyone enrolled (end of meeting)",
+            "value": 0.5444,
+            "format": "percent",
+            "note": null
+          }
+        ],
+        "table": {
+          "columns": [
+            "Enrolled",
+            "Correct name (as first shown)",
+            "Correct name (end of meeting)",
+            "Wrong name",
+            "Left unknown",
+            "Unenrolled voice kept unknown",
+            "Unenrolled voice misnamed"
+          ],
+          "rows": [
+            [
+              "everyone",
+              0.7376,
+              0.5444,
+              0.0094,
+              0.4462,
+              null,
+              null
+            ],
+            [
+              "all but Liam",
+              0.7001,
+              0.4794,
+              0.0074,
+              0.5132,
+              1.0,
+              0.0
+            ],
+            [
+              "all but Omar",
+              0.5633,
+              0.2162,
+              0.0112,
+              0.7725,
+              0.0,
+              1.0
+            ],
+            [
+              "all but Rosa",
+              0.9779,
+              0.9875,
+              0.0125,
+              0.0,
+              0.0,
+              1.0
+            ],
+            [
+              "all but Sarah",
+              0.9872,
+              0.9963,
+              0.0037,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "formats": [
+            "text",
+            "percent",
+            "percent",
+            "percent",
+            "percent",
+            "percent",
+            "percent"
+          ]
+        }
+      },
+      {
+        "id": "transcript-enhancement",
+        "title": "AI transcript enhancement",
+        "type": "measured",
+        "description": "Contextual corrections by opus compared with the reference transcript, using the same Whisper English normalizer for both versions. Suggestions (low confidence) are not applied.",
+        "metrics": [
+          {
+            "label": "Word error rate: original ASR",
+            "value": 0.0393,
+            "format": "percent",
+            "note": "17 errors / 433 words"
+          },
+          {
+            "label": "Word error rate: enhanced",
+            "value": 0.0254,
+            "format": "percent",
+            "note": "11 errors"
+          },
+          {
+            "label": "Relative change",
+            "value": -0.3529,
+            "format": "percent"
+          },
+          {
+            "label": "Applied corrections that fixed an error",
+            "value": 4,
+            "format": "count",
+            "note": "of 4 applied"
+          },
+          {
+            "label": "Applied corrections that introduced an error",
+            "value": 0,
+            "format": "count"
+          },
+          {
+            "label": "Suggestions (not applied)",
+            "value": 0,
+            "format": "count"
+          },
+          {
+            "label": "Correction latency after the segment was final (median)",
+            "value": 17.0,
+            "format": "seconds"
+          }
+        ],
+        "table": {
+          "columns": [
+            "Edit",
+            "Original",
+            "Correction",
+            "Category",
+            "Confidence",
+            "Status",
+            "Effect vs reference"
+          ],
+          "rows": [
+            [
+              "ME1",
+              "Mays",
+              "Mei's",
+              "name",
+              "high",
+              "applied",
+              "fixed 2 error(s)"
+            ],
+            [
+              "ME2",
+              "for 12",
+              "412",
+              "identifier",
+              "medium",
+              "applied",
+              "fixed 2 error(s)"
+            ],
+            [
+              "ME3",
+              "staging off",
+              "staging auth",
+              "term",
+              "high",
+              "applied",
+              "fixed 1 error(s)"
+            ],
+            [
+              "ME4",
+              "Print reviews",
+              "Sprint reviews",
+              "term",
+              "medium",
+              "applied",
+              "fixed 1 error(s)"
+            ]
+          ]
+        }
       }
     ],
     "summary": {
@@ -6892,5 +9432,625 @@
       "standup_recall": "Stand-up reporter: items captured"
     },
     "judge_model": "opus"
-  }
+  },
+  "speaker_id": {
+    "method": {
+      "embedding_model": "speechbrain/spkrec-ecapa-voxceleb (ECAPA-TDNN, 192-d)",
+      "diarization": "online agglomerative clustering of segment embeddings (cosine, threshold 0.45)",
+      "identification": "cosine similarity of each cluster centroid to each enrolled voice; a name is assigned only if the best similarity >= 0.55 and it beats the runner-up by >= 0.08",
+      "threshold": 0.55,
+      "margin": 0.08,
+      "inputs": "meeting audio + enrollment recordings only (no transcript text, names or ground truth)",
+      "timing": "replay of the recorded segments; each result is stamped when the live run published the diarization result of the triggering segment"
+    },
+    "rooms": [
+      {
+        "room": "main",
+        "enrolled": [
+          "liam",
+          "omar",
+          "rosa",
+          "sarah"
+        ],
+        "enrollment_sources": {
+          "liam": [
+            {
+              "file": "reference.wav",
+              "seconds": 15.5
+            },
+            {
+              "file": "consistency_sample.wav",
+              "seconds": 5.8
+            }
+          ],
+          "omar": [
+            {
+              "file": "reference.wav",
+              "seconds": 13.4
+            },
+            {
+              "file": "consistency_sample.wav",
+              "seconds": 6.5
+            }
+          ],
+          "rosa": [
+            {
+              "file": "reference.wav",
+              "seconds": 10.0
+            },
+            {
+              "file": "consistency_sample.wav",
+              "seconds": 5.1
+            }
+          ],
+          "sarah": [
+            {
+              "file": "reference.wav",
+              "seconds": 12.5
+            },
+            {
+              "file": "consistency_sample.wav",
+              "seconds": 4.9
+            }
+          ]
+        },
+        "conditions": {
+          "all": {
+            "enrolled": [
+              "liam",
+              "omar",
+              "rosa",
+              "sarah"
+            ],
+            "withheld": null
+          },
+          "-liam": {
+            "enrolled": [
+              "omar",
+              "rosa",
+              "sarah"
+            ],
+            "withheld": "liam"
+          },
+          "-omar": {
+            "enrolled": [
+              "liam",
+              "rosa",
+              "sarah"
+            ],
+            "withheld": "omar"
+          },
+          "-rosa": {
+            "enrolled": [
+              "liam",
+              "omar",
+              "sarah"
+            ],
+            "withheld": "rosa"
+          },
+          "-sarah": {
+            "enrolled": [
+              "liam",
+              "omar",
+              "rosa"
+            ],
+            "withheld": "sarah"
+          }
+        },
+        "replay_check": {
+          "segments": 55,
+          "same_cluster_as_live": 55
+        },
+        "evaluation": {
+          "all": {
+            "display": {
+              "accuracy": 0.7376,
+              "wrong_name": 0.0515,
+              "unknown": 0.2109,
+              "speech_s": 123.9
+            },
+            "final": {
+              "accuracy": 0.5444,
+              "wrong_name": 0.0094,
+              "unknown": 0.4462,
+              "speech_s": 123.9
+            },
+            "time_to_first_correct_s": {
+              "rosa": 1.5,
+              "omar": 6.5,
+              "liam": 2.8,
+              "sarah": 55.3
+            }
+          },
+          "-liam": {
+            "display": {
+              "accuracy": 0.7001,
+              "wrong_name": 0.0589,
+              "unknown": 0.241,
+              "speech_s": 123.9,
+              "withheld_kept_unknown": 1.0,
+              "withheld_misnamed": 0.0,
+              "withheld_speech_s": 15.5
+            },
+            "final": {
+              "accuracy": 0.4794,
+              "wrong_name": 0.0074,
+              "unknown": 0.5132,
+              "speech_s": 123.9,
+              "withheld_kept_unknown": 1.0,
+              "withheld_misnamed": 0.0,
+              "withheld_speech_s": 15.5
+            },
+            "time_to_first_correct_s": {
+              "rosa": 1.5,
+              "omar": 6.5,
+              "sarah": 55.3
+            }
+          },
+          "-omar": {
+            "display": {
+              "accuracy": 0.5633,
+              "wrong_name": 0.0716,
+              "unknown": 0.3652,
+              "speech_s": 123.9,
+              "withheld_kept_unknown": 0.118,
+              "withheld_misnamed": 0.882,
+              "withheld_speech_s": 52.4
+            },
+            "final": {
+              "accuracy": 0.2162,
+              "wrong_name": 0.0112,
+              "unknown": 0.7725,
+              "speech_s": 123.9,
+              "withheld_kept_unknown": 0.0,
+              "withheld_misnamed": 1.0,
+              "withheld_speech_s": 52.4
+            },
+            "time_to_first_correct_s": {
+              "rosa": 1.5,
+              "liam": 2.8,
+              "sarah": 55.3
+            }
+          },
+          "-rosa": {
+            "display": {
+              "accuracy": 0.9779,
+              "wrong_name": 0.0221,
+              "unknown": 0.0,
+              "speech_s": 123.9,
+              "withheld_kept_unknown": 0.0,
+              "withheld_misnamed": 1.0,
+              "withheld_speech_s": 30.5
+            },
+            "final": {
+              "accuracy": 0.9875,
+              "wrong_name": 0.0125,
+              "unknown": 0.0,
+              "speech_s": 123.9,
+              "withheld_kept_unknown": 0.0,
+              "withheld_misnamed": 1.0,
+              "withheld_speech_s": 30.5
+            },
+            "time_to_first_correct_s": {
+              "omar": 6.5,
+              "sarah": 2.9,
+              "liam": 2.8
+            }
+          },
+          "-sarah": {
+            "display": {
+              "accuracy": 0.9872,
+              "wrong_name": 0.0128,
+              "unknown": 0.0,
+              "speech_s": 123.9,
+              "withheld_kept_unknown": 0.0,
+              "withheld_misnamed": 1.0,
+              "withheld_speech_s": 25.6
+            },
+            "final": {
+              "accuracy": 0.9963,
+              "wrong_name": 0.0037,
+              "unknown": 0.0,
+              "speech_s": 123.9,
+              "withheld_kept_unknown": 0.0,
+              "withheld_misnamed": 1.0,
+              "withheld_speech_s": 25.6
+            },
+            "time_to_first_correct_s": {
+              "rosa": 1.5,
+              "omar": 6.5,
+              "liam": 2.8
+            }
+          }
+        }
+      }
+    ]
+  },
+  "transcript_edits": {
+    "method": {
+      "model": "opus",
+      "tier": "best",
+      "interval_s": 15.0,
+      "first_call_s": 15.0,
+      "context": [
+        "meeting invite (attendee names and roles)",
+        "agenda",
+        "public background (agent-driven meetings)",
+        "authorized documents",
+        "transcript finalized so far, with live speaker labels"
+      ],
+      "documents": [
+        "BOARD"
+      ],
+      "excluded": [
+        "reference transcript",
+        "meeting script",
+        "future dialogue",
+        "private briefings",
+        "evaluation answers"
+      ],
+      "timing": "replay of the recorded transcript stream; results stamped at call time + measured model latency",
+      "system_prompt": "You are a transcript editor for a live meeting transcript produced by automatic speech recognition (ASR).\nYour only job is to find words the ASR probably MISHEARD and propose minimal corrections, using context: the attendee list (names), the agenda, background, supporting documents and the conversation so far.\n\nTypical ASR errors you should fix:\n- names heard as ordinary words or other names (e.g. an attendee \"Mei\" transcribed as \"May\")\n- homophones that make no sense in context (\"Wright\" for \"right\", \"there\" vs \"their\" only when clearly wrong)\n- technical terms, product names, acronyms or identifiers replaced by similar-sounding words or wrongly split/merged (e.g. ticket ids, service names that appear in the documents)\n\nNever change:\n- what the speaker actually said: factual mistakes, wrong numbers they stated, contradictions, opinions\n- disfluencies, fillers, false starts, repetitions, incomplete or ungrammatical sentences, informal wording\n- punctuation, capitalization or formatting alone (unless the word itself is wrong, e.g. a name or acronym)\n\nRules:\n- Edit the smallest span possible (usually 1-3 words). \"original\" must be copied EXACTLY from the segment text.\n- If \"original\" occurs more than once in the segment, give \"occurrence\" (1 = first).\n- Only propose an edit you can justify from the context. When the evidence is weak, use confidence \"low\" (it will be shown as a suggestion, not applied) or do nothing. Doing nothing is usually correct.\n- You may revise or withdraw your earlier edits when later conversation shows they were wrong or can be improved.\n- reason: one short sentence for a meeting viewer (max 20 words), e.g. \"Mei Chen is an attendee; 'May' is a likely mishearing.\"\n- evidence: the context that supports it, quoted briefly (e.g. \"Attendee list: Mei Chen\", \"Document: FLAG-212\", \"Earlier: 'the Kafka cluster'\").\n- Do not explain your reasoning process beyond reason and evidence.\n- Only the transcript so far exists; do not guess what will be said later."
+    },
+    "rooms": [
+      {
+        "room": "main",
+        "calls": [
+          {
+            "t_call": 15.0,
+            "t_result": 21.082,
+            "latency_s": 6.082,
+            "segments_visible": 5,
+            "ops": 1,
+            "final": false,
+            "model": "claude-opus-5-5",
+            "cached": false
+          },
+          {
+            "t_call": 30.0,
+            "t_result": 38.626,
+            "latency_s": 8.626,
+            "segments_visible": 11,
+            "ops": 1,
+            "final": false,
+            "model": "claude-opus-5-5",
+            "cached": false
+          },
+          {
+            "t_call": 45.0,
+            "t_result": 52.262,
+            "latency_s": 7.262,
+            "segments_visible": 17,
+            "ops": 0,
+            "final": false,
+            "model": "claude-opus-5-5",
+            "cached": false
+          },
+          {
+            "t_call": 60.0,
+            "t_result": 65.854,
+            "latency_s": 5.854,
+            "segments_visible": 22,
+            "ops": 0,
+            "final": false,
+            "model": "claude-opus-5-5",
+            "cached": false
+          },
+          {
+            "t_call": 75.0,
+            "t_result": 82.335,
+            "latency_s": 7.335,
+            "segments_visible": 31,
+            "ops": 0,
+            "final": false,
+            "model": "claude-opus-5-5",
+            "cached": false
+          },
+          {
+            "t_call": 90.0,
+            "t_result": 98.927,
+            "latency_s": 8.927,
+            "segments_visible": 36,
+            "ops": 1,
+            "final": false,
+            "model": "claude-opus-5-5",
+            "cached": false
+          },
+          {
+            "t_call": 105.0,
+            "t_result": 113.872,
+            "latency_s": 8.872,
+            "segments_visible": 39,
+            "ops": 0,
+            "final": false,
+            "model": "claude-opus-5-5",
+            "cached": false
+          },
+          {
+            "t_call": 120.0,
+            "t_result": 127.566,
+            "latency_s": 7.566,
+            "segments_visible": 44,
+            "ops": 0,
+            "final": false,
+            "model": "claude-opus-5-5",
+            "cached": false
+          },
+          {
+            "t_call": 135.0,
+            "t_result": 145.209,
+            "latency_s": 10.209,
+            "segments_visible": 49,
+            "ops": 0,
+            "final": false,
+            "model": "claude-opus-5-5",
+            "cached": false
+          },
+          {
+            "t_call": 150.0,
+            "t_result": 155.832,
+            "latency_s": 5.832,
+            "segments_visible": 54,
+            "ops": 0,
+            "final": false,
+            "model": "claude-opus-5-5",
+            "cached": false
+          },
+          {
+            "t_call": 165.0,
+            "t_result": 173.914,
+            "latency_s": 8.914,
+            "segments_visible": 55,
+            "ops": 1,
+            "final": true,
+            "model": "claude-opus-5-5",
+            "cached": false
+          }
+        ],
+        "evaluation": {
+          "room": "main",
+          "original": {
+            "errors": 17,
+            "substitutions": 7,
+            "deletions": 8,
+            "insertions": 2,
+            "ref_words": 433,
+            "wer": 0.0393
+          },
+          "enhanced": {
+            "errors": 11,
+            "substitutions": 3,
+            "deletions": 7,
+            "insertions": 1,
+            "ref_words": 433,
+            "wer": 0.0254
+          },
+          "enhanced_with_suggestions": {
+            "errors": 11,
+            "substitutions": 3,
+            "deletions": 7,
+            "insertions": 1,
+            "ref_words": 433,
+            "wer": 0.0254
+          },
+          "absolute_wer_change": -0.0139,
+          "relative_wer_change": -0.3537,
+          "applied_edits": 4,
+          "suggestions": 0,
+          "withdrawn": 0,
+          "applied_fixed": 4,
+          "applied_introduced": 0,
+          "applied_neutral": 0,
+          "errors_removed": 6,
+          "errors_added": 0,
+          "net_error_change": -6,
+          "name_accuracy": {
+            "original": {
+              "occurrences": 8,
+              "correct": 8,
+              "accuracy": 1.0
+            },
+            "enhanced": {
+              "occurrences": 8,
+              "correct": 8,
+              "accuracy": 1.0
+            }
+          },
+          "term_accuracy": {
+            "original": {
+              "occurrences": 27,
+              "correct": 23,
+              "accuracy": 0.8519
+            },
+            "enhanced": {
+              "occurrences": 27,
+              "correct": 25,
+              "accuracy": 0.9259
+            }
+          },
+          "term_vocabulary": {
+            "names": [
+              "delgado",
+              "foster",
+              "haddad",
+              "liam",
+              "omar",
+              "rosa",
+              "sarah",
+              "whitlock"
+            ],
+            "terms": [
+              "5",
+              "ci",
+              "csv",
+              "is",
+              "mei",
+              "pr",
+              "sdk",
+              "tuesday",
+              "v"
+            ]
+          },
+          "latency_after_final_s": {
+            "median": 16.2,
+            "max": 23.0
+          },
+          "per_edit": [
+            {
+              "id": "ME1",
+              "seg": "t0003",
+              "original": "Mays",
+              "replacement": "Mei's",
+              "category": "name",
+              "confidence": "high",
+              "status": "applied",
+              "effect": 2,
+              "verdict": "fixed",
+              "latency_after_final_s": 15.4,
+              "latency_after_speech_s": 15.8
+            },
+            {
+              "id": "ME2",
+              "seg": "t0009",
+              "original": "for 12",
+              "replacement": "412",
+              "category": "identifier",
+              "confidence": "medium",
+              "status": "applied",
+              "effect": 2,
+              "verdict": "fixed",
+              "latency_after_final_s": 17.0,
+              "latency_after_speech_s": 17.6
+            },
+            {
+              "id": "ME3",
+              "seg": "t0035",
+              "original": "staging off",
+              "replacement": "staging auth",
+              "category": "term",
+              "confidence": "high",
+              "status": "applied",
+              "effect": 1,
+              "verdict": "fixed",
+              "latency_after_final_s": 11.3,
+              "latency_after_speech_s": 11.8
+            },
+            {
+              "id": "ME4",
+              "seg": "t0055",
+              "original": "Print reviews",
+              "replacement": "Sprint reviews",
+              "category": "term",
+              "confidence": "medium",
+              "status": "applied",
+              "effect": 1,
+              "verdict": "fixed",
+              "latency_after_final_s": 23.0,
+              "latency_after_speech_s": 23.4
+            }
+          ],
+          "calls": 11,
+          "rejected_ops": []
+        }
+      }
+    ],
+    "comparison": {
+      "model": "sonnet",
+      "rooms": [
+        {
+          "room": "main",
+          "original": {
+            "errors": 17,
+            "substitutions": 7,
+            "deletions": 8,
+            "insertions": 2,
+            "ref_words": 433,
+            "wer": 0.0393
+          },
+          "enhanced": {
+            "errors": 12,
+            "substitutions": 3,
+            "deletions": 7,
+            "insertions": 2,
+            "ref_words": 433,
+            "wer": 0.0277
+          },
+          "applied_edits": 4,
+          "suggestions": 1,
+          "applied_fixed": 4,
+          "applied_introduced": 0,
+          "net_error_change": -5,
+          "latency_after_final_s": {
+            "median": 19.0,
+            "max": 69.0
+          }
+        }
+      ]
+    }
+  },
+  "inspector": {
+    "generation_mode": "scripted",
+    "generation_description": "Scripted: an LLM drafted the dialogue from a brief and the character profiles; a person reviewed it; the lines were then synthesized with each character's cloned voice. The conversation is fixed, so the AI levels 1-6 all observe the same recording.",
+    "agenda": "Daily stand-up, Payments Squad, Sprint 41. Yesterday / today / blockers.",
+    "script_brief": {
+      "target_words": 430,
+      "seed": 3303,
+      "setting": "Daily stand-up on a video call, about two and a half minutes. Rosa (scrum master) runs it and calls on people one by one. Sarah is the tech lead. Mei is out today. Ticket facts are in the sprint board document below; people mention tickets the way real developers do (sometimes by key, sometimes just 'the export thing').",
+      "speaking_balance": "Rosa directs every transition and keeps it brisk. Omar talks the most and rambles. Liam is brief and mumbly. Sarah is concise, and also answers questions for others. This is NOT a roundtable discussion.",
+      "required_beats": [
+        "Rosa opens briskly and mentions Mei is out today but left an update in chat: Mei is still on the reconciliation alerting and is waiting on the export format. Rosa relays it in her own words.",
+        "Rosa calls on Omar. Omar rambles: the payout webhook retries (PAY-412) worked locally but staging timeouts differ, he spent yesterday chasing that, with a small tangent about the staging environment. The CSV export for finance (PAY-418) is in review and he needs a reviewer. Today he continues on the retries. Rosa cuts him off politely.",
+        "Sarah volunteers to review the export PR today (assigned action).",
+        "Rosa calls on Liam. Liam mumbles that the remember-device login work (he describes it without the key, PAY-421) is 'mostly done', one integration test keeps failing, he's 'not totally sure why', still on it today. He does not call it a blocker.",
+        "Sarah asks Liam if the failing test runs against staging auth; he says yeah, he thinks so; Sarah points out Omar rotated the staging credentials Tuesday (PAY-433), so the test accounts probably need the new secrets. Omar says oh, yeah, that's probably on him, he can send Liam the new ones after stand-up. Rosa says take it offline. (Ground truth: Liam is actually blocked by a dependency on Omar's credential rotation; follow-up action: Omar sends new credentials to Liam.)",
+        "Sarah gives her own update: yesterday interviews and planning, today starting the tokenization SDK upgrade (PAY-425).",
+        "Omar mentions in passing that someone should update the on-call runbook before the webhook retries ship. Rosa says 'yeah, good point' and moves on without assigning it. (Ground truth: unassigned action, matches PAY-436.)",
+        "Rosa mentions the flaky rounding test (PAY-431) failed CI twice yesterday and asks if anyone can grab it; Liam says he could maybe look at it after his login thing; nobody confirms. (Ground truth: tentative, not clearly assigned.)",
+        "Rosa wraps up fast: reminds about sprint review at eleven."
+      ],
+      "realism": "Natural spoken language with fillers, false starts, fragments, mumbling, cross-talk. Uneven turn lengths. Use '...' for trailing off. Keep each segment to one breath (max ~50 words); split longer turns into consecutive segments by the same speaker. One brief overlap where Omar starts answering before Sarah finishes (negative pause_before)."
+    },
+    "models": {
+      "asr": "whisper-large-v3-turbo",
+      "speaker_embedding": "speechbrain/spkrec-ecapa-voxceleb",
+      "llm_backend": "claude-code",
+      "llm_models": {
+        "notes": "sonnet",
+        "standup": "sonnet"
+      }
+    },
+    "perception": {
+      "vad_db": -42.0,
+      "min_silence_s": 0.3,
+      "max_segment_s": 14.0,
+      "partial_every_s": 1.0,
+      "diar_new_threshold": 0.45,
+      "id_threshold": 0.55,
+      "id_margin": 0.08,
+      "enrolled": [
+        "liam",
+        "omar",
+        "rosa",
+        "sarah"
+      ]
+    },
+    "clock": {
+      "type": "playback",
+      "speed": 1.0,
+      "description": "Audio was streamed to the pipeline at actual playback speed; event times are wall-clock seconds since playback start (measured)."
+    },
+    "evaluation_method": {
+      "decision_question": null,
+      "has_key_facts": false,
+      "has_dependencies": false,
+      "expected_outcomes": true
+    },
+    "private": {
+      "informed_best": null,
+      "key_facts": null,
+      "constraints": null,
+      "dependencies": null
+    }
+  },
+  "discovery": null
 }

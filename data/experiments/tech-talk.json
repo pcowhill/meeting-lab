@@ -38,85 +38,127 @@
       "id": "daniel",
       "name": "Daniel Novak",
       "short_name": "Daniel",
+      "organization": "Fernbrook (fictional)",
       "role": "Engineering Manager",
       "team": "Platform Engineering",
       "seniority": "manager",
       "authority": "Approves technical scope, priorities and staffing for the platform team; defers to Product on customer priorities and to Legal on compliance.",
       "personality": "Calm, pragmatic, consensus-seeking; dislikes long debates and steers toward decisions.",
       "speaking_style": "Speaks deliberately, summarizes others, often proposes compromises ('okay, here is a proposal').",
+      "technical_knowledge": "Broad architecture knowledge, not deep in any one system.",
       "participation": "Often chairs meetings; calls on people by name; will close a topic when it drags.",
+      "verbosity": "mid",
       "is_ai": false,
-      "voice_description": "American male, deep voice, calm and deliberate"
+      "voice": "daniel",
+      "voice_description": "American male, deep voice, calm and deliberate",
+      "voice_preview": "data/voices/daniel.mp3",
+      "voice_preview_text": "Okay, quick update from my side. I reviewed the proposal this morning, and overall I think we're in good shape.",
+      "enrolled": true
     },
     "tom": {
       "id": "tom",
       "name": "Tom Becker",
       "short_name": "Tom",
+      "organization": "Fernbrook (fictional)",
       "role": "Platform Engineer",
       "team": "Developer Productivity",
       "seniority": "mid",
       "authority": "Owns the Flagpole feature-flag service he built; cannot commit other teams' time.",
       "personality": "Laid-back, proud of his tool, slightly defensive about its limitations; tends to under-answer hard questions.",
       "speaking_style": "Quick and casual, trails off ('so, yeah'), skips details, says 'honestly' and 'basically'.",
+      "technical_knowledge": "Knows Flagpole internals well; vague on mobile clients and data retention.",
       "participation": "Presents and controls the floor; answers the easy part of multi-part questions.",
+      "verbosity": "high",
       "is_ai": false,
-      "voice_description": "American male, casual, quick, slightly nasal"
+      "voice": "tom",
+      "voice_description": "American male, casual, quick, slightly nasal",
+      "voice_preview": "data/voices/tom.mp3",
+      "voice_preview_text": "Okay, quick update from my side. I reviewed the proposal this morning, and overall I think we're in good shape.",
+      "enrolled": true
     },
     "nina": {
       "id": "nina",
       "name": "Nina Okafor",
       "short_name": "Nina",
+      "organization": "Fernbrook (fictional)",
       "role": "Frontend Developer",
       "team": "Web Experience",
       "seniority": "mid",
       "authority": "Decides frontend implementation details for her team.",
       "personality": "Direct, practical, a little dry; asks compound questions.",
       "speaking_style": "London English, plain and to the point; 'two things, actually'.",
+      "technical_knowledge": "React web app, mobile web views, performance budgets.",
       "participation": "Asks pointed questions; comfortable pressing for a real answer.",
+      "verbosity": "mid",
       "is_ai": false,
-      "voice_description": "London English female, direct, mid-pitched"
+      "voice": "nina",
+      "voice_description": "London English female, direct, mid-pitched",
+      "voice_preview": "data/voices/nina.mp3",
+      "voice_preview_text": "Okay, quick update from my side. I reviewed the proposal this morning, and overall I think we're in good shape.",
+      "enrolled": true
     },
     "greg": {
       "id": "greg",
       "name": "Greg Lindqvist",
       "short_name": "Greg",
+      "organization": "Fernbrook (fictional)",
       "role": "QA Lead",
       "team": "Quality Engineering",
       "seniority": "senior",
       "authority": "Signs off on release readiness from a testing standpoint.",
       "personality": "Dry, weary, practical; has seen tools come and go.",
       "speaking_style": "Slow, plain-spoken Midwestern; short sentences, occasional sarcasm.",
+      "technical_knowledge": "Test environments, release process, support escalations.",
       "participation": "Speaks rarely but bluntly; cares about who supports things at 2 a.m.",
+      "verbosity": "low",
       "is_ai": false,
-      "voice_description": "Older American male, gravelly, slow"
+      "voice": "greg",
+      "voice_description": "Older American male, gravelly, slow",
+      "voice_preview": "data/voices/greg.mp3",
+      "voice_preview_text": "Okay, quick update from my side. I reviewed the proposal this morning, and overall I think we're in good shape.",
+      "enrolled": true
     },
     "mei": {
       "id": "mei",
       "name": "Mei Chen",
       "short_name": "Mei",
+      "organization": "Fernbrook (fictional)",
       "role": "Data Engineer",
       "team": "Analytics",
       "seniority": "junior",
       "authority": "No approval authority; owns reporting pipelines she builds.",
       "personality": "Shy, careful, apologetic about interrupting; very sharp on data questions.",
       "speaking_style": "Soft and hesitant, 'um, sorry, just a quick one'.",
+      "technical_knowledge": "Data pipelines, reporting, audit and compliance data needs.",
       "participation": "Rarely speaks unless asked or unless she has a data-related question; gives up easily if talked over.",
+      "verbosity": "low",
       "is_ai": false,
-      "voice_description": "Soft-spoken female, quiet, hesitant"
+      "voice": "mei",
+      "voice_description": "Soft-spoken female, quiet, hesitant",
+      "voice_preview": "data/voices/mei.mp3",
+      "voice_preview_text": "Okay, quick update from my side. I reviewed the proposal this morning, and overall I think we're in good shape.",
+      "enrolled": true
     },
     "sarah": {
       "id": "sarah",
       "name": "Sarah Whitlock",
       "short_name": "Sarah",
+      "organization": "Fernbrook (fictional)",
       "role": "Senior Backend Engineer / Tech Lead",
       "team": "Platform Engineering",
       "seniority": "senior",
       "authority": "Owns backend design choices for her services; can approve technical approaches within the team.",
       "personality": "Energetic, opinionated, enthusiastic; concedes gracefully when outvoted but wants it written down.",
       "speaking_style": "Fast, expressive, British phrasing ('honestly', 'I mean'); jumps in with ideas.",
+      "technical_knowledge": "Deep in queues, APIs, data modelling and the notification and payments services.",
       "participation": "Talks readily on technical topics; answers most architecture questions in her area.",
+      "verbosity": "high",
       "is_ai": false,
-      "voice_description": "British female, energetic and conversational"
+      "voice": "sarah",
+      "voice_description": "British female, energetic and conversational",
+      "voice_preview": "data/voices/sarah.mp3",
+      "voice_preview_text": "Okay, quick update from my side. I reviewed the proposal this morning, and overall I think we're in good shape.",
+      "enrolled": true
     }
   },
   "assistants": [
@@ -519,6 +561,82 @@
       }
     },
     {
+      "id": "sid-main-0001",
+      "t": 2.945,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 1",
+        "trigger_seg": "t0001",
+        "segments": 1,
+        "speech_s": 1.8,
+        "scores": {
+          "daniel": 0.132,
+          "greg": 0.062,
+          "mei": 0.176,
+          "nina": 0.116,
+          "sarah": 0.163,
+          "tom": 0.731
+        },
+        "decisions": {
+          "all": {
+            "best": "tom",
+            "confidence": 0.731,
+            "margin": 0.555,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-daniel": {
+            "best": "tom",
+            "confidence": 0.731,
+            "margin": 0.555,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-greg": {
+            "best": "tom",
+            "confidence": 0.731,
+            "margin": 0.555,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-mei": {
+            "best": "tom",
+            "confidence": 0.731,
+            "margin": 0.568,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-nina": {
+            "best": "tom",
+            "confidence": 0.731,
+            "margin": 0.555,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "tom",
+            "confidence": 0.731,
+            "margin": 0.555,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-tom": {
+            "best": "mei",
+            "confidence": 0.176,
+            "margin": 0.013,
+            "participant": null,
+            "status": "unknown"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0241
+      }
+    },
+    {
       "id": "e000005",
       "t": 3.976,
       "room": "main",
@@ -627,6 +745,82 @@
       }
     },
     {
+      "id": "sid-main-0002",
+      "t": 7.378,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 1",
+        "trigger_seg": "t0002",
+        "segments": 2,
+        "speech_s": 5.78,
+        "scores": {
+          "daniel": 0.113,
+          "greg": 0.145,
+          "mei": 0.19,
+          "nina": 0.17,
+          "sarah": 0.132,
+          "tom": 0.881
+        },
+        "decisions": {
+          "all": {
+            "best": "tom",
+            "confidence": 0.881,
+            "margin": 0.691,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-daniel": {
+            "best": "tom",
+            "confidence": 0.881,
+            "margin": 0.691,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-greg": {
+            "best": "tom",
+            "confidence": 0.881,
+            "margin": 0.691,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-mei": {
+            "best": "tom",
+            "confidence": 0.881,
+            "margin": 0.711,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-nina": {
+            "best": "tom",
+            "confidence": 0.881,
+            "margin": 0.691,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "tom",
+            "confidence": 0.881,
+            "margin": 0.691,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-tom": {
+            "best": "mei",
+            "confidence": 0.19,
+            "margin": 0.02,
+            "participant": null,
+            "status": "unknown"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0185
+      }
+    },
+    {
       "id": "e000011",
       "t": 8.276,
       "room": "main",
@@ -718,6 +912,82 @@
       }
     },
     {
+      "id": "sid-main-0003",
+      "t": 10.761,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 1",
+        "trigger_seg": "t0003",
+        "segments": 3,
+        "speech_s": 8.8,
+        "scores": {
+          "daniel": 0.128,
+          "greg": 0.156,
+          "mei": 0.215,
+          "nina": 0.195,
+          "sarah": 0.142,
+          "tom": 0.894
+        },
+        "decisions": {
+          "all": {
+            "best": "tom",
+            "confidence": 0.894,
+            "margin": 0.679,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-daniel": {
+            "best": "tom",
+            "confidence": 0.894,
+            "margin": 0.679,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-greg": {
+            "best": "tom",
+            "confidence": 0.894,
+            "margin": 0.679,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-mei": {
+            "best": "tom",
+            "confidence": 0.894,
+            "margin": 0.699,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-nina": {
+            "best": "tom",
+            "confidence": 0.894,
+            "margin": 0.679,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "tom",
+            "confidence": 0.894,
+            "margin": 0.679,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-tom": {
+            "best": "mei",
+            "confidence": 0.215,
+            "margin": 0.02,
+            "participant": null,
+            "status": "unknown"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0151
+      }
+    },
+    {
       "id": "e000016",
       "t": 11.801,
       "room": "main",
@@ -789,6 +1059,82 @@
       },
       "timing": {
         "measured_s": 0.016
+      }
+    },
+    {
+      "id": "sid-main-0004",
+      "t": 13.133,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 1",
+        "trigger_seg": "t0004",
+        "segments": 4,
+        "speech_s": 10.86,
+        "scores": {
+          "daniel": 0.151,
+          "greg": 0.172,
+          "mei": 0.204,
+          "nina": 0.2,
+          "sarah": 0.15,
+          "tom": 0.9
+        },
+        "decisions": {
+          "all": {
+            "best": "tom",
+            "confidence": 0.9,
+            "margin": 0.696,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-daniel": {
+            "best": "tom",
+            "confidence": 0.9,
+            "margin": 0.696,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-greg": {
+            "best": "tom",
+            "confidence": 0.9,
+            "margin": 0.696,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-mei": {
+            "best": "tom",
+            "confidence": 0.9,
+            "margin": 0.7,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-nina": {
+            "best": "tom",
+            "confidence": 0.9,
+            "margin": 0.696,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "tom",
+            "confidence": 0.9,
+            "margin": 0.696,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-tom": {
+            "best": "mei",
+            "confidence": 0.204,
+            "margin": 0.004,
+            "participant": null,
+            "status": "unknown"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0148
       }
     },
     {
@@ -880,6 +1226,82 @@
       },
       "timing": {
         "measured_s": 0.017
+      }
+    },
+    {
+      "id": "sid-main-0005",
+      "t": 17.473,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 1",
+        "trigger_seg": "t0005",
+        "segments": 5,
+        "speech_s": 14.74,
+        "scores": {
+          "daniel": 0.149,
+          "greg": 0.165,
+          "mei": 0.231,
+          "nina": 0.207,
+          "sarah": 0.153,
+          "tom": 0.921
+        },
+        "decisions": {
+          "all": {
+            "best": "tom",
+            "confidence": 0.921,
+            "margin": 0.69,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-daniel": {
+            "best": "tom",
+            "confidence": 0.921,
+            "margin": 0.69,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-greg": {
+            "best": "tom",
+            "confidence": 0.921,
+            "margin": 0.69,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-mei": {
+            "best": "tom",
+            "confidence": 0.921,
+            "margin": 0.714,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-nina": {
+            "best": "tom",
+            "confidence": 0.921,
+            "margin": 0.69,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "tom",
+            "confidence": 0.921,
+            "margin": 0.69,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-tom": {
+            "best": "mei",
+            "confidence": 0.231,
+            "margin": 0.024,
+            "participant": null,
+            "status": "unknown"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0225
       }
     },
     {
@@ -991,6 +1413,82 @@
       }
     },
     {
+      "id": "sid-main-0006",
+      "t": 22.612,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 1",
+        "trigger_seg": "t0006",
+        "segments": 6,
+        "speech_s": 19.3,
+        "scores": {
+          "daniel": 0.134,
+          "greg": 0.162,
+          "mei": 0.228,
+          "nina": 0.21,
+          "sarah": 0.15,
+          "tom": 0.914
+        },
+        "decisions": {
+          "all": {
+            "best": "tom",
+            "confidence": 0.914,
+            "margin": 0.686,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-daniel": {
+            "best": "tom",
+            "confidence": 0.914,
+            "margin": 0.686,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-greg": {
+            "best": "tom",
+            "confidence": 0.914,
+            "margin": 0.686,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-mei": {
+            "best": "tom",
+            "confidence": 0.914,
+            "margin": 0.704,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-nina": {
+            "best": "tom",
+            "confidence": 0.914,
+            "margin": 0.686,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "tom",
+            "confidence": 0.914,
+            "margin": 0.686,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-tom": {
+            "best": "mei",
+            "confidence": 0.228,
+            "margin": 0.018,
+            "participant": null,
+            "status": "unknown"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.025
+      }
+    },
+    {
       "id": "e000031",
       "t": 23.487,
       "room": "main",
@@ -1045,6 +1543,82 @@
       },
       "timing": {
         "measured_s": 0.021
+      }
+    },
+    {
+      "id": "sid-main-0007",
+      "t": 24.231,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 1",
+        "trigger_seg": "t0007",
+        "segments": 7,
+        "speech_s": 20.68,
+        "scores": {
+          "daniel": 0.129,
+          "greg": 0.167,
+          "mei": 0.223,
+          "nina": 0.206,
+          "sarah": 0.152,
+          "tom": 0.915
+        },
+        "decisions": {
+          "all": {
+            "best": "tom",
+            "confidence": 0.915,
+            "margin": 0.692,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-daniel": {
+            "best": "tom",
+            "confidence": 0.915,
+            "margin": 0.692,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-greg": {
+            "best": "tom",
+            "confidence": 0.915,
+            "margin": 0.692,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-mei": {
+            "best": "tom",
+            "confidence": 0.915,
+            "margin": 0.709,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-nina": {
+            "best": "tom",
+            "confidence": 0.915,
+            "margin": 0.692,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "tom",
+            "confidence": 0.915,
+            "margin": 0.692,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-tom": {
+            "best": "mei",
+            "confidence": 0.223,
+            "margin": 0.017,
+            "participant": null,
+            "status": "unknown"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0204
       }
     },
     {
@@ -1199,6 +1773,82 @@
       }
     },
     {
+      "id": "sid-main-0008",
+      "t": 26.814,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 1",
+        "trigger_seg": "t0008",
+        "segments": 8,
+        "speech_s": 22.82,
+        "scores": {
+          "daniel": 0.138,
+          "greg": 0.175,
+          "mei": 0.22,
+          "nina": 0.206,
+          "sarah": 0.148,
+          "tom": 0.918
+        },
+        "decisions": {
+          "all": {
+            "best": "tom",
+            "confidence": 0.918,
+            "margin": 0.698,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-daniel": {
+            "best": "tom",
+            "confidence": 0.918,
+            "margin": 0.698,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-greg": {
+            "best": "tom",
+            "confidence": 0.918,
+            "margin": 0.698,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-mei": {
+            "best": "tom",
+            "confidence": 0.918,
+            "margin": 0.712,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-nina": {
+            "best": "tom",
+            "confidence": 0.918,
+            "margin": 0.698,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "tom",
+            "confidence": 0.918,
+            "margin": 0.698,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-tom": {
+            "best": "mei",
+            "confidence": 0.22,
+            "margin": 0.014,
+            "participant": null,
+            "status": "unknown"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0149
+      }
+    },
+    {
       "id": "e000041",
       "t": 27.97,
       "room": "main",
@@ -1290,6 +1940,82 @@
       }
     },
     {
+      "id": "sid-main-0009",
+      "t": 30.463,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 1",
+        "trigger_seg": "t0009",
+        "segments": 9,
+        "speech_s": 25.98,
+        "scores": {
+          "daniel": 0.137,
+          "greg": 0.177,
+          "mei": 0.22,
+          "nina": 0.208,
+          "sarah": 0.15,
+          "tom": 0.922
+        },
+        "decisions": {
+          "all": {
+            "best": "tom",
+            "confidence": 0.922,
+            "margin": 0.702,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-daniel": {
+            "best": "tom",
+            "confidence": 0.922,
+            "margin": 0.702,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-greg": {
+            "best": "tom",
+            "confidence": 0.922,
+            "margin": 0.702,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-mei": {
+            "best": "tom",
+            "confidence": 0.922,
+            "margin": 0.714,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-nina": {
+            "best": "tom",
+            "confidence": 0.922,
+            "margin": 0.702,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "tom",
+            "confidence": 0.922,
+            "margin": 0.702,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-tom": {
+            "best": "mei",
+            "confidence": 0.22,
+            "margin": 0.012,
+            "participant": null,
+            "status": "unknown"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.015
+      }
+    },
+    {
       "id": "e000046",
       "t": 32.217,
       "room": "main",
@@ -1361,6 +2087,82 @@
       },
       "timing": {
         "measured_s": 0.014
+      }
+    },
+    {
+      "id": "sid-main-0010",
+      "t": 33.541,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 1",
+        "trigger_seg": "t0010",
+        "segments": 10,
+        "speech_s": 28.08,
+        "scores": {
+          "daniel": 0.145,
+          "greg": 0.187,
+          "mei": 0.227,
+          "nina": 0.218,
+          "sarah": 0.16,
+          "tom": 0.918
+        },
+        "decisions": {
+          "all": {
+            "best": "tom",
+            "confidence": 0.918,
+            "margin": 0.691,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-daniel": {
+            "best": "tom",
+            "confidence": 0.918,
+            "margin": 0.691,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-greg": {
+            "best": "tom",
+            "confidence": 0.918,
+            "margin": 0.691,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-mei": {
+            "best": "tom",
+            "confidence": 0.918,
+            "margin": 0.7,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-nina": {
+            "best": "tom",
+            "confidence": 0.918,
+            "margin": 0.691,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "tom",
+            "confidence": 0.918,
+            "margin": 0.691,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-tom": {
+            "best": "mei",
+            "confidence": 0.227,
+            "margin": 0.009,
+            "participant": null,
+            "status": "unknown"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0147
       }
     },
     {
@@ -1555,6 +2357,82 @@
       },
       "timing": {
         "measured_s": 0.0
+      }
+    },
+    {
+      "id": "sid-main-0011",
+      "t": 40.041,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 2",
+        "trigger_seg": "t0013",
+        "segments": 2,
+        "speech_s": 2.9,
+        "scores": {
+          "daniel": 0.731,
+          "greg": 0.261,
+          "mei": 0.142,
+          "nina": 0.156,
+          "sarah": 0.131,
+          "tom": 0.081
+        },
+        "decisions": {
+          "all": {
+            "best": "daniel",
+            "confidence": 0.731,
+            "margin": 0.47,
+            "participant": "daniel",
+            "status": "matched"
+          },
+          "-daniel": {
+            "best": "greg",
+            "confidence": 0.261,
+            "margin": 0.105,
+            "participant": null,
+            "status": "unknown"
+          },
+          "-greg": {
+            "best": "daniel",
+            "confidence": 0.731,
+            "margin": 0.575,
+            "participant": "daniel",
+            "status": "matched"
+          },
+          "-mei": {
+            "best": "daniel",
+            "confidence": 0.731,
+            "margin": 0.47,
+            "participant": "daniel",
+            "status": "matched"
+          },
+          "-nina": {
+            "best": "daniel",
+            "confidence": 0.731,
+            "margin": 0.47,
+            "participant": "daniel",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "daniel",
+            "confidence": 0.731,
+            "margin": 0.47,
+            "participant": "daniel",
+            "status": "matched"
+          },
+          "-tom": {
+            "best": "daniel",
+            "confidence": 0.731,
+            "margin": 0.47,
+            "participant": "daniel",
+            "status": "matched"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0067
       }
     },
     {
@@ -1856,6 +2734,82 @@
       }
     },
     {
+      "id": "sid-main-0012",
+      "t": 47.676,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 3",
+        "trigger_seg": "t0016",
+        "segments": 2,
+        "speech_s": 5.34,
+        "scores": {
+          "daniel": 0.13,
+          "greg": 0.244,
+          "mei": 0.402,
+          "nina": 0.437,
+          "sarah": 0.162,
+          "tom": 0.165
+        },
+        "decisions": {
+          "all": {
+            "best": "nina",
+            "confidence": 0.437,
+            "margin": 0.035,
+            "participant": null,
+            "status": "unknown"
+          },
+          "-daniel": {
+            "best": "nina",
+            "confidence": 0.437,
+            "margin": 0.035,
+            "participant": null,
+            "status": "unknown"
+          },
+          "-greg": {
+            "best": "nina",
+            "confidence": 0.437,
+            "margin": 0.035,
+            "participant": null,
+            "status": "unknown"
+          },
+          "-mei": {
+            "best": "nina",
+            "confidence": 0.437,
+            "margin": 0.193,
+            "participant": null,
+            "status": "unknown"
+          },
+          "-nina": {
+            "best": "mei",
+            "confidence": 0.402,
+            "margin": 0.158,
+            "participant": null,
+            "status": "unknown"
+          },
+          "-sarah": {
+            "best": "nina",
+            "confidence": 0.437,
+            "margin": 0.035,
+            "participant": null,
+            "status": "unknown"
+          },
+          "-tom": {
+            "best": "nina",
+            "confidence": 0.437,
+            "margin": 0.035,
+            "participant": null,
+            "status": "unknown"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0159
+      }
+    },
+    {
       "id": "e000075",
       "t": 47.803,
       "room": "main",
@@ -2004,6 +2958,82 @@
       },
       "timing": {
         "measured_s": 0.025
+      }
+    },
+    {
+      "id": "sid-main-0013",
+      "t": 49.634,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 3",
+        "trigger_seg": "t0017",
+        "segments": 3,
+        "speech_s": 6.9,
+        "scores": {
+          "daniel": 0.14,
+          "greg": 0.258,
+          "mei": 0.433,
+          "nina": 0.456,
+          "sarah": 0.18,
+          "tom": 0.179
+        },
+        "decisions": {
+          "all": {
+            "best": "nina",
+            "confidence": 0.456,
+            "margin": 0.023,
+            "participant": null,
+            "status": "unknown"
+          },
+          "-daniel": {
+            "best": "nina",
+            "confidence": 0.456,
+            "margin": 0.023,
+            "participant": null,
+            "status": "unknown"
+          },
+          "-greg": {
+            "best": "nina",
+            "confidence": 0.456,
+            "margin": 0.023,
+            "participant": null,
+            "status": "unknown"
+          },
+          "-mei": {
+            "best": "nina",
+            "confidence": 0.456,
+            "margin": 0.198,
+            "participant": null,
+            "status": "unknown"
+          },
+          "-nina": {
+            "best": "mei",
+            "confidence": 0.433,
+            "margin": 0.175,
+            "participant": null,
+            "status": "unknown"
+          },
+          "-sarah": {
+            "best": "nina",
+            "confidence": 0.456,
+            "margin": 0.023,
+            "participant": null,
+            "status": "unknown"
+          },
+          "-tom": {
+            "best": "nina",
+            "confidence": 0.456,
+            "margin": 0.023,
+            "participant": null,
+            "status": "unknown"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.015
       }
     },
     {
@@ -2231,6 +3261,82 @@
       }
     },
     {
+      "id": "sid-main-0014",
+      "t": 56.212,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 1",
+        "trigger_seg": "t0018",
+        "segments": 12,
+        "speech_s": 34.96,
+        "scores": {
+          "daniel": 0.139,
+          "greg": 0.186,
+          "mei": 0.234,
+          "nina": 0.217,
+          "sarah": 0.165,
+          "tom": 0.911
+        },
+        "decisions": {
+          "all": {
+            "best": "tom",
+            "confidence": 0.911,
+            "margin": 0.677,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-daniel": {
+            "best": "tom",
+            "confidence": 0.911,
+            "margin": 0.677,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-greg": {
+            "best": "tom",
+            "confidence": 0.911,
+            "margin": 0.677,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-mei": {
+            "best": "tom",
+            "confidence": 0.911,
+            "margin": 0.694,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-nina": {
+            "best": "tom",
+            "confidence": 0.911,
+            "margin": 0.677,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "tom",
+            "confidence": 0.911,
+            "margin": 0.677,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-tom": {
+            "best": "mei",
+            "confidence": 0.234,
+            "margin": 0.017,
+            "participant": null,
+            "status": "unknown"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0153
+      }
+    },
+    {
       "id": "e000092",
       "t": 57.089,
       "room": "main",
@@ -2336,6 +3442,82 @@
       },
       "timing": {
         "measured_s": 0.016
+      }
+    },
+    {
+      "id": "sid-main-0015",
+      "t": 60.551,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 1",
+        "trigger_seg": "t0019",
+        "segments": 13,
+        "speech_s": 38.98,
+        "scores": {
+          "daniel": 0.146,
+          "greg": 0.185,
+          "mei": 0.229,
+          "nina": 0.219,
+          "sarah": 0.16,
+          "tom": 0.911
+        },
+        "decisions": {
+          "all": {
+            "best": "tom",
+            "confidence": 0.911,
+            "margin": 0.682,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-daniel": {
+            "best": "tom",
+            "confidence": 0.911,
+            "margin": 0.682,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-greg": {
+            "best": "tom",
+            "confidence": 0.911,
+            "margin": 0.682,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-mei": {
+            "best": "tom",
+            "confidence": 0.911,
+            "margin": 0.692,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-nina": {
+            "best": "tom",
+            "confidence": 0.911,
+            "margin": 0.682,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "tom",
+            "confidence": 0.911,
+            "margin": 0.682,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-tom": {
+            "best": "mei",
+            "confidence": 0.229,
+            "margin": 0.01,
+            "participant": null,
+            "status": "unknown"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.023
       }
     },
     {
@@ -2594,6 +3776,82 @@
       }
     },
     {
+      "id": "sid-main-0016",
+      "t": 69.439,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 1",
+        "trigger_seg": "t0020",
+        "segments": 14,
+        "speech_s": 47.48,
+        "scores": {
+          "daniel": 0.138,
+          "greg": 0.19,
+          "mei": 0.222,
+          "nina": 0.221,
+          "sarah": 0.165,
+          "tom": 0.917
+        },
+        "decisions": {
+          "all": {
+            "best": "tom",
+            "confidence": 0.917,
+            "margin": 0.695,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-daniel": {
+            "best": "tom",
+            "confidence": 0.917,
+            "margin": 0.695,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-greg": {
+            "best": "tom",
+            "confidence": 0.917,
+            "margin": 0.695,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-mei": {
+            "best": "tom",
+            "confidence": 0.917,
+            "margin": 0.696,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-nina": {
+            "best": "tom",
+            "confidence": 0.917,
+            "margin": 0.695,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "tom",
+            "confidence": 0.917,
+            "margin": 0.695,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-tom": {
+            "best": "mei",
+            "confidence": 0.222,
+            "margin": 0.001,
+            "participant": null,
+            "status": "unknown"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0208
+      }
+    },
+    {
       "id": "e000111",
       "t": 70.464,
       "room": "main",
@@ -2717,6 +3975,82 @@
       },
       "timing": {
         "measured_s": 0.017
+      }
+    },
+    {
+      "id": "sid-main-0017",
+      "t": 72.735,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 1",
+        "trigger_seg": "t0021",
+        "segments": 15,
+        "speech_s": 50.44,
+        "scores": {
+          "daniel": 0.14,
+          "greg": 0.193,
+          "mei": 0.218,
+          "nina": 0.218,
+          "sarah": 0.164,
+          "tom": 0.915
+        },
+        "decisions": {
+          "all": {
+            "best": "tom",
+            "confidence": 0.915,
+            "margin": 0.697,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-daniel": {
+            "best": "tom",
+            "confidence": 0.915,
+            "margin": 0.697,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-greg": {
+            "best": "tom",
+            "confidence": 0.915,
+            "margin": 0.697,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-mei": {
+            "best": "tom",
+            "confidence": 0.915,
+            "margin": 0.697,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-nina": {
+            "best": "tom",
+            "confidence": 0.915,
+            "margin": 0.697,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "tom",
+            "confidence": 0.915,
+            "margin": 0.697,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-tom": {
+            "best": "nina",
+            "confidence": 0.218,
+            "margin": 0.0,
+            "participant": null,
+            "status": "unknown"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0148
       }
     },
     {
@@ -3361,6 +4695,82 @@
       }
     },
     {
+      "id": "sid-main-0018",
+      "t": 90.761,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 4",
+        "trigger_seg": "t0030",
+        "segments": 3,
+        "speech_s": 5.14,
+        "scores": {
+          "daniel": 0.143,
+          "greg": 0.858,
+          "mei": 0.111,
+          "nina": 0.235,
+          "sarah": 0.081,
+          "tom": 0.132
+        },
+        "decisions": {
+          "all": {
+            "best": "greg",
+            "confidence": 0.858,
+            "margin": 0.623,
+            "participant": "greg",
+            "status": "matched"
+          },
+          "-daniel": {
+            "best": "greg",
+            "confidence": 0.858,
+            "margin": 0.623,
+            "participant": "greg",
+            "status": "matched"
+          },
+          "-greg": {
+            "best": "nina",
+            "confidence": 0.235,
+            "margin": 0.092,
+            "participant": null,
+            "status": "unknown"
+          },
+          "-mei": {
+            "best": "greg",
+            "confidence": 0.858,
+            "margin": 0.623,
+            "participant": "greg",
+            "status": "matched"
+          },
+          "-nina": {
+            "best": "greg",
+            "confidence": 0.858,
+            "margin": 0.715,
+            "participant": "greg",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "greg",
+            "confidence": 0.858,
+            "margin": 0.623,
+            "participant": "greg",
+            "status": "matched"
+          },
+          "-tom": {
+            "best": "greg",
+            "confidence": 0.858,
+            "margin": 0.623,
+            "participant": "greg",
+            "status": "matched"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0067
+      }
+    },
+    {
       "id": "e000148",
       "t": 92.738,
       "room": "main",
@@ -3582,6 +4992,82 @@
       }
     },
     {
+      "id": "sid-main-0019",
+      "t": 97.962,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 1",
+        "trigger_seg": "t0031",
+        "segments": 16,
+        "speech_s": 56.36,
+        "scores": {
+          "daniel": 0.142,
+          "greg": 0.194,
+          "mei": 0.206,
+          "nina": 0.21,
+          "sarah": 0.165,
+          "tom": 0.923
+        },
+        "decisions": {
+          "all": {
+            "best": "tom",
+            "confidence": 0.923,
+            "margin": 0.713,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-daniel": {
+            "best": "tom",
+            "confidence": 0.923,
+            "margin": 0.713,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-greg": {
+            "best": "tom",
+            "confidence": 0.923,
+            "margin": 0.713,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-mei": {
+            "best": "tom",
+            "confidence": 0.923,
+            "margin": 0.713,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-nina": {
+            "best": "tom",
+            "confidence": 0.923,
+            "margin": 0.717,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "tom",
+            "confidence": 0.923,
+            "margin": 0.713,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-tom": {
+            "best": "nina",
+            "confidence": 0.21,
+            "margin": 0.004,
+            "participant": null,
+            "status": "unknown"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0066
+      }
+    },
+    {
       "id": "e000159",
       "t": 99.076,
       "room": "main",
@@ -3707,6 +5193,82 @@
       }
     },
     {
+      "id": "sid-main-0020",
+      "t": 103.898,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 1",
+        "trigger_seg": "t0032",
+        "segments": 17,
+        "speech_s": 61.82,
+        "scores": {
+          "daniel": 0.143,
+          "greg": 0.196,
+          "mei": 0.208,
+          "nina": 0.212,
+          "sarah": 0.161,
+          "tom": 0.924
+        },
+        "decisions": {
+          "all": {
+            "best": "tom",
+            "confidence": 0.924,
+            "margin": 0.712,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-daniel": {
+            "best": "tom",
+            "confidence": 0.924,
+            "margin": 0.712,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-greg": {
+            "best": "tom",
+            "confidence": 0.924,
+            "margin": 0.712,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-mei": {
+            "best": "tom",
+            "confidence": 0.924,
+            "margin": 0.712,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-nina": {
+            "best": "tom",
+            "confidence": 0.924,
+            "margin": 0.716,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "tom",
+            "confidence": 0.924,
+            "margin": 0.712,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-tom": {
+            "best": "nina",
+            "confidence": 0.212,
+            "margin": 0.004,
+            "participant": null,
+            "status": "unknown"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0154
+      }
+    },
+    {
       "id": "e000166",
       "t": 104.779,
       "room": "main",
@@ -3778,6 +5340,82 @@
       },
       "timing": {
         "measured_s": 0.025
+      }
+    },
+    {
+      "id": "sid-main-0021",
+      "t": 106.396,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 1",
+        "trigger_seg": "t0033",
+        "segments": 18,
+        "speech_s": 64.02,
+        "scores": {
+          "daniel": 0.144,
+          "greg": 0.197,
+          "mei": 0.209,
+          "nina": 0.212,
+          "sarah": 0.159,
+          "tom": 0.924
+        },
+        "decisions": {
+          "all": {
+            "best": "tom",
+            "confidence": 0.924,
+            "margin": 0.712,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-daniel": {
+            "best": "tom",
+            "confidence": 0.924,
+            "margin": 0.712,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-greg": {
+            "best": "tom",
+            "confidence": 0.924,
+            "margin": 0.712,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-mei": {
+            "best": "tom",
+            "confidence": 0.924,
+            "margin": 0.712,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-nina": {
+            "best": "tom",
+            "confidence": 0.924,
+            "margin": 0.715,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "tom",
+            "confidence": 0.924,
+            "margin": 0.712,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-tom": {
+            "best": "nina",
+            "confidence": 0.212,
+            "margin": 0.003,
+            "participant": null,
+            "status": "unknown"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0149
       }
     },
     {
@@ -4072,6 +5710,82 @@
       }
     },
     {
+      "id": "sid-main-0022",
+      "t": 114.307,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 5",
+        "trigger_seg": "t0038",
+        "segments": 2,
+        "speech_s": 2.3,
+        "scores": {
+          "daniel": 0.08,
+          "greg": 0.156,
+          "mei": 0.72,
+          "nina": 0.555,
+          "sarah": 0.237,
+          "tom": 0.069
+        },
+        "decisions": {
+          "all": {
+            "best": "mei",
+            "confidence": 0.72,
+            "margin": 0.165,
+            "participant": "mei",
+            "status": "matched"
+          },
+          "-daniel": {
+            "best": "mei",
+            "confidence": 0.72,
+            "margin": 0.165,
+            "participant": "mei",
+            "status": "matched"
+          },
+          "-greg": {
+            "best": "mei",
+            "confidence": 0.72,
+            "margin": 0.165,
+            "participant": "mei",
+            "status": "matched"
+          },
+          "-mei": {
+            "best": "nina",
+            "confidence": 0.555,
+            "margin": 0.318,
+            "participant": "nina",
+            "status": "matched"
+          },
+          "-nina": {
+            "best": "mei",
+            "confidence": 0.72,
+            "margin": 0.483,
+            "participant": "mei",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "mei",
+            "confidence": 0.72,
+            "margin": 0.165,
+            "participant": "mei",
+            "status": "matched"
+          },
+          "-tom": {
+            "best": "mei",
+            "confidence": 0.72,
+            "margin": 0.165,
+            "participant": "mei",
+            "status": "matched"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0066
+      }
+    },
+    {
       "id": "e000184",
       "t": 115.376,
       "room": "main",
@@ -4166,6 +5880,82 @@
       },
       "timing": {
         "measured_s": 0.0
+      }
+    },
+    {
+      "id": "sid-main-0023",
+      "t": 116.567,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 6",
+        "trigger_seg": "t0039",
+        "segments": 2,
+        "speech_s": 2.14,
+        "scores": {
+          "daniel": 0.136,
+          "greg": 0.091,
+          "mei": 0.698,
+          "nina": 0.56,
+          "sarah": 0.34,
+          "tom": 0.11
+        },
+        "decisions": {
+          "all": {
+            "best": "mei",
+            "confidence": 0.698,
+            "margin": 0.138,
+            "participant": "mei",
+            "status": "matched"
+          },
+          "-daniel": {
+            "best": "mei",
+            "confidence": 0.698,
+            "margin": 0.138,
+            "participant": "mei",
+            "status": "matched"
+          },
+          "-greg": {
+            "best": "mei",
+            "confidence": 0.698,
+            "margin": 0.138,
+            "participant": "mei",
+            "status": "matched"
+          },
+          "-mei": {
+            "best": "nina",
+            "confidence": 0.56,
+            "margin": 0.22,
+            "participant": "nina",
+            "status": "matched"
+          },
+          "-nina": {
+            "best": "mei",
+            "confidence": 0.698,
+            "margin": 0.358,
+            "participant": "mei",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "mei",
+            "confidence": 0.698,
+            "margin": 0.138,
+            "participant": "mei",
+            "status": "matched"
+          },
+          "-tom": {
+            "best": "mei",
+            "confidence": 0.698,
+            "margin": 0.138,
+            "participant": "mei",
+            "status": "matched"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0214
       }
     },
     {
@@ -4426,6 +6216,82 @@
       }
     },
     {
+      "id": "sid-main-0024",
+      "t": 118.72,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 6",
+        "trigger_seg": "t0040",
+        "segments": 6,
+        "speech_s": 6.8,
+        "scores": {
+          "daniel": 0.121,
+          "greg": 0.161,
+          "mei": 0.872,
+          "nina": 0.693,
+          "sarah": 0.366,
+          "tom": 0.134
+        },
+        "decisions": {
+          "all": {
+            "best": "mei",
+            "confidence": 0.872,
+            "margin": 0.179,
+            "participant": "mei",
+            "status": "matched"
+          },
+          "-daniel": {
+            "best": "mei",
+            "confidence": 0.872,
+            "margin": 0.179,
+            "participant": "mei",
+            "status": "matched"
+          },
+          "-greg": {
+            "best": "mei",
+            "confidence": 0.872,
+            "margin": 0.179,
+            "participant": "mei",
+            "status": "matched"
+          },
+          "-mei": {
+            "best": "nina",
+            "confidence": 0.693,
+            "margin": 0.327,
+            "participant": "nina",
+            "status": "matched"
+          },
+          "-nina": {
+            "best": "mei",
+            "confidence": 0.872,
+            "margin": 0.506,
+            "participant": "mei",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "mei",
+            "confidence": 0.872,
+            "margin": 0.179,
+            "participant": "mei",
+            "status": "matched"
+          },
+          "-tom": {
+            "best": "mei",
+            "confidence": 0.872,
+            "margin": 0.179,
+            "participant": "mei",
+            "status": "matched"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0158
+      }
+    },
+    {
       "id": "e000200",
       "t": 119.904,
       "room": "main",
@@ -4568,6 +6434,82 @@
       }
     },
     {
+      "id": "sid-main-0025",
+      "t": 122.179,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 6",
+        "trigger_seg": "t0041",
+        "segments": 6,
+        "speech_s": 9.38,
+        "scores": {
+          "daniel": 0.154,
+          "greg": 0.168,
+          "mei": 0.833,
+          "nina": 0.708,
+          "sarah": 0.531,
+          "tom": 0.18
+        },
+        "decisions": {
+          "all": {
+            "best": "mei",
+            "confidence": 0.833,
+            "margin": 0.125,
+            "participant": "mei",
+            "status": "matched"
+          },
+          "-daniel": {
+            "best": "mei",
+            "confidence": 0.833,
+            "margin": 0.125,
+            "participant": "mei",
+            "status": "matched"
+          },
+          "-greg": {
+            "best": "mei",
+            "confidence": 0.833,
+            "margin": 0.125,
+            "participant": "mei",
+            "status": "matched"
+          },
+          "-mei": {
+            "best": "nina",
+            "confidence": 0.708,
+            "margin": 0.177,
+            "participant": "nina",
+            "status": "matched"
+          },
+          "-nina": {
+            "best": "mei",
+            "confidence": 0.833,
+            "margin": 0.302,
+            "participant": "mei",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "mei",
+            "confidence": 0.833,
+            "margin": 0.125,
+            "participant": "mei",
+            "status": "matched"
+          },
+          "-tom": {
+            "best": "mei",
+            "confidence": 0.833,
+            "margin": 0.125,
+            "participant": "mei",
+            "status": "matched"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0151
+      }
+    },
+    {
       "id": "e000207",
       "t": 123.269,
       "room": "main",
@@ -4702,6 +6644,158 @@
       },
       "timing": {
         "measured_s": 0.0
+      }
+    },
+    {
+      "id": "sid-main-0026",
+      "t": 125.535,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 6",
+        "trigger_seg": "t0042",
+        "segments": 6,
+        "speech_s": 6.8,
+        "scores": {
+          "daniel": 0.121,
+          "greg": 0.161,
+          "mei": 0.872,
+          "nina": 0.693,
+          "sarah": 0.366,
+          "tom": 0.134
+        },
+        "decisions": {
+          "all": {
+            "best": "mei",
+            "confidence": 0.872,
+            "margin": 0.179,
+            "participant": "mei",
+            "status": "matched"
+          },
+          "-daniel": {
+            "best": "mei",
+            "confidence": 0.872,
+            "margin": 0.179,
+            "participant": "mei",
+            "status": "matched"
+          },
+          "-greg": {
+            "best": "mei",
+            "confidence": 0.872,
+            "margin": 0.179,
+            "participant": "mei",
+            "status": "matched"
+          },
+          "-mei": {
+            "best": "nina",
+            "confidence": 0.693,
+            "margin": 0.327,
+            "participant": "nina",
+            "status": "matched"
+          },
+          "-nina": {
+            "best": "mei",
+            "confidence": 0.872,
+            "margin": 0.506,
+            "participant": "mei",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "mei",
+            "confidence": 0.872,
+            "margin": 0.179,
+            "participant": "mei",
+            "status": "matched"
+          },
+          "-tom": {
+            "best": "mei",
+            "confidence": 0.872,
+            "margin": 0.179,
+            "participant": "mei",
+            "status": "matched"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0001
+      }
+    },
+    {
+      "id": "sid-main-0027",
+      "t": 125.535,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 7",
+        "trigger_seg": "t0042",
+        "segments": 2,
+        "speech_s": 5.78,
+        "scores": {
+          "daniel": 0.191,
+          "greg": 0.125,
+          "mei": 0.515,
+          "nina": 0.558,
+          "sarah": 0.827,
+          "tom": 0.209
+        },
+        "decisions": {
+          "all": {
+            "best": "sarah",
+            "confidence": 0.827,
+            "margin": 0.269,
+            "participant": "sarah",
+            "status": "matched"
+          },
+          "-daniel": {
+            "best": "sarah",
+            "confidence": 0.827,
+            "margin": 0.269,
+            "participant": "sarah",
+            "status": "matched"
+          },
+          "-greg": {
+            "best": "sarah",
+            "confidence": 0.827,
+            "margin": 0.269,
+            "participant": "sarah",
+            "status": "matched"
+          },
+          "-mei": {
+            "best": "sarah",
+            "confidence": 0.827,
+            "margin": 0.269,
+            "participant": "sarah",
+            "status": "matched"
+          },
+          "-nina": {
+            "best": "sarah",
+            "confidence": 0.827,
+            "margin": 0.312,
+            "participant": "sarah",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "nina",
+            "confidence": 0.558,
+            "margin": 0.043,
+            "participant": null,
+            "status": "ambiguous"
+          },
+          "-tom": {
+            "best": "sarah",
+            "confidence": 0.827,
+            "margin": 0.269,
+            "participant": "sarah",
+            "status": "matched"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0152
       }
     },
     {
@@ -4847,6 +6941,82 @@
       }
     },
     {
+      "id": "sid-main-0028",
+      "t": 127.924,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 7",
+        "trigger_seg": "t0043",
+        "segments": 3,
+        "speech_s": 7.9,
+        "scores": {
+          "daniel": 0.201,
+          "greg": 0.123,
+          "mei": 0.488,
+          "nina": 0.55,
+          "sarah": 0.87,
+          "tom": 0.199
+        },
+        "decisions": {
+          "all": {
+            "best": "sarah",
+            "confidence": 0.87,
+            "margin": 0.32,
+            "participant": "sarah",
+            "status": "matched"
+          },
+          "-daniel": {
+            "best": "sarah",
+            "confidence": 0.87,
+            "margin": 0.32,
+            "participant": "sarah",
+            "status": "matched"
+          },
+          "-greg": {
+            "best": "sarah",
+            "confidence": 0.87,
+            "margin": 0.32,
+            "participant": "sarah",
+            "status": "matched"
+          },
+          "-mei": {
+            "best": "sarah",
+            "confidence": 0.87,
+            "margin": 0.32,
+            "participant": "sarah",
+            "status": "matched"
+          },
+          "-nina": {
+            "best": "sarah",
+            "confidence": 0.87,
+            "margin": 0.382,
+            "participant": "sarah",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "nina",
+            "confidence": 0.55,
+            "margin": 0.062,
+            "participant": null,
+            "status": "ambiguous"
+          },
+          "-tom": {
+            "best": "sarah",
+            "confidence": 0.87,
+            "margin": 0.32,
+            "participant": "sarah",
+            "status": "matched"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0068
+      }
+    },
+    {
       "id": "e000220",
       "t": 128.599,
       "room": "main",
@@ -4941,6 +7111,82 @@
       },
       "timing": {
         "measured_s": 0.017
+      }
+    },
+    {
+      "id": "sid-main-0029",
+      "t": 130.562,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 1",
+        "trigger_seg": "t0045",
+        "segments": 20,
+        "speech_s": 65.92,
+        "scores": {
+          "daniel": 0.143,
+          "greg": 0.198,
+          "mei": 0.208,
+          "nina": 0.213,
+          "sarah": 0.157,
+          "tom": 0.925
+        },
+        "decisions": {
+          "all": {
+            "best": "tom",
+            "confidence": 0.925,
+            "margin": 0.712,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-daniel": {
+            "best": "tom",
+            "confidence": 0.925,
+            "margin": 0.712,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-greg": {
+            "best": "tom",
+            "confidence": 0.925,
+            "margin": 0.712,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-mei": {
+            "best": "tom",
+            "confidence": 0.925,
+            "margin": 0.712,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-nina": {
+            "best": "tom",
+            "confidence": 0.925,
+            "margin": 0.717,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "tom",
+            "confidence": 0.925,
+            "margin": 0.712,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-tom": {
+            "best": "nina",
+            "confidence": 0.213,
+            "margin": 0.005,
+            "participant": null,
+            "status": "unknown"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0068
       }
     },
     {
@@ -5268,6 +7514,82 @@
       }
     },
     {
+      "id": "sid-main-0030",
+      "t": 137.2,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 1",
+        "trigger_seg": "t0046",
+        "segments": 21,
+        "speech_s": 72.12,
+        "scores": {
+          "daniel": 0.141,
+          "greg": 0.199,
+          "mei": 0.208,
+          "nina": 0.214,
+          "sarah": 0.156,
+          "tom": 0.923
+        },
+        "decisions": {
+          "all": {
+            "best": "tom",
+            "confidence": 0.923,
+            "margin": 0.709,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-daniel": {
+            "best": "tom",
+            "confidence": 0.923,
+            "margin": 0.709,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-greg": {
+            "best": "tom",
+            "confidence": 0.923,
+            "margin": 0.709,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-mei": {
+            "best": "tom",
+            "confidence": 0.923,
+            "margin": 0.709,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-nina": {
+            "best": "tom",
+            "confidence": 0.923,
+            "margin": 0.715,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "tom",
+            "confidence": 0.923,
+            "margin": 0.709,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-tom": {
+            "best": "nina",
+            "confidence": 0.214,
+            "margin": 0.006,
+            "participant": null,
+            "status": "unknown"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0154
+      }
+    },
+    {
       "id": "e000239",
       "t": 138.287,
       "room": "main",
@@ -5427,6 +7749,82 @@
       }
     },
     {
+      "id": "sid-main-0031",
+      "t": 144.606,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 1",
+        "trigger_seg": "t0047",
+        "segments": 22,
+        "speech_s": 78.86,
+        "scores": {
+          "daniel": 0.142,
+          "greg": 0.197,
+          "mei": 0.211,
+          "nina": 0.213,
+          "sarah": 0.155,
+          "tom": 0.927
+        },
+        "decisions": {
+          "all": {
+            "best": "tom",
+            "confidence": 0.927,
+            "margin": 0.714,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-daniel": {
+            "best": "tom",
+            "confidence": 0.927,
+            "margin": 0.714,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-greg": {
+            "best": "tom",
+            "confidence": 0.927,
+            "margin": 0.714,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-mei": {
+            "best": "tom",
+            "confidence": 0.927,
+            "margin": 0.714,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-nina": {
+            "best": "tom",
+            "confidence": 0.927,
+            "margin": 0.716,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "tom",
+            "confidence": 0.927,
+            "margin": 0.714,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-tom": {
+            "best": "nina",
+            "confidence": 0.213,
+            "margin": 0.002,
+            "participant": null,
+            "status": "unknown"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0153
+      }
+    },
+    {
       "id": "e000248",
       "t": 145.473,
       "room": "main",
@@ -5498,6 +7896,82 @@
       },
       "timing": {
         "measured_s": 0.009
+      }
+    },
+    {
+      "id": "sid-main-0032",
+      "t": 146.64,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 1",
+        "trigger_seg": "t0048",
+        "segments": 23,
+        "speech_s": 80.66,
+        "scores": {
+          "daniel": 0.14,
+          "greg": 0.198,
+          "mei": 0.213,
+          "nina": 0.214,
+          "sarah": 0.155,
+          "tom": 0.925
+        },
+        "decisions": {
+          "all": {
+            "best": "tom",
+            "confidence": 0.925,
+            "margin": 0.711,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-daniel": {
+            "best": "tom",
+            "confidence": 0.925,
+            "margin": 0.711,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-greg": {
+            "best": "tom",
+            "confidence": 0.925,
+            "margin": 0.711,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-mei": {
+            "best": "tom",
+            "confidence": 0.925,
+            "margin": 0.711,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-nina": {
+            "best": "tom",
+            "confidence": 0.925,
+            "margin": 0.712,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "tom",
+            "confidence": 0.925,
+            "margin": 0.711,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-tom": {
+            "best": "nina",
+            "confidence": 0.214,
+            "margin": 0.001,
+            "participant": null,
+            "status": "unknown"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0072
       }
     },
     {
@@ -5687,6 +8161,82 @@
       }
     },
     {
+      "id": "sid-main-0033",
+      "t": 151.678,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 7",
+        "trigger_seg": "t0050",
+        "segments": 5,
+        "speech_s": 12.02,
+        "scores": {
+          "daniel": 0.211,
+          "greg": 0.123,
+          "mei": 0.461,
+          "nina": 0.516,
+          "sarah": 0.908,
+          "tom": 0.201
+        },
+        "decisions": {
+          "all": {
+            "best": "sarah",
+            "confidence": 0.908,
+            "margin": 0.392,
+            "participant": "sarah",
+            "status": "matched"
+          },
+          "-daniel": {
+            "best": "sarah",
+            "confidence": 0.908,
+            "margin": 0.392,
+            "participant": "sarah",
+            "status": "matched"
+          },
+          "-greg": {
+            "best": "sarah",
+            "confidence": 0.908,
+            "margin": 0.392,
+            "participant": "sarah",
+            "status": "matched"
+          },
+          "-mei": {
+            "best": "sarah",
+            "confidence": 0.908,
+            "margin": 0.392,
+            "participant": "sarah",
+            "status": "matched"
+          },
+          "-nina": {
+            "best": "sarah",
+            "confidence": 0.908,
+            "margin": 0.447,
+            "participant": "sarah",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "nina",
+            "confidence": 0.516,
+            "margin": 0.055,
+            "participant": null,
+            "status": "unknown"
+          },
+          "-tom": {
+            "best": "sarah",
+            "confidence": 0.908,
+            "margin": 0.392,
+            "participant": "sarah",
+            "status": "matched"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0156
+      }
+    },
+    {
       "id": "e000261",
       "t": 153.806,
       "room": "main",
@@ -5775,6 +8325,82 @@
       },
       "timing": {
         "measured_s": 0.016
+      }
+    },
+    {
+      "id": "sid-main-0034",
+      "t": 156.249,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 1",
+        "trigger_seg": "t0051",
+        "segments": 24,
+        "speech_s": 83.88,
+        "scores": {
+          "daniel": 0.14,
+          "greg": 0.194,
+          "mei": 0.213,
+          "nina": 0.216,
+          "sarah": 0.154,
+          "tom": 0.928
+        },
+        "decisions": {
+          "all": {
+            "best": "tom",
+            "confidence": 0.928,
+            "margin": 0.712,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-daniel": {
+            "best": "tom",
+            "confidence": 0.928,
+            "margin": 0.712,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-greg": {
+            "best": "tom",
+            "confidence": 0.928,
+            "margin": 0.712,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-mei": {
+            "best": "tom",
+            "confidence": 0.928,
+            "margin": 0.712,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-nina": {
+            "best": "tom",
+            "confidence": 0.928,
+            "margin": 0.715,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "tom",
+            "confidence": 0.928,
+            "margin": 0.712,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-tom": {
+            "best": "nina",
+            "confidence": 0.216,
+            "margin": 0.003,
+            "participant": null,
+            "status": "unknown"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0151
       }
     },
     {
@@ -5962,6 +8588,82 @@
       },
       "timing": {
         "measured_s": 0.012
+      }
+    },
+    {
+      "id": "sid-main-0035",
+      "t": 160.897,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 1",
+        "trigger_seg": "t0052",
+        "segments": 25,
+        "speech_s": 88.14,
+        "scores": {
+          "daniel": 0.138,
+          "greg": 0.193,
+          "mei": 0.213,
+          "nina": 0.215,
+          "sarah": 0.152,
+          "tom": 0.928
+        },
+        "decisions": {
+          "all": {
+            "best": "tom",
+            "confidence": 0.928,
+            "margin": 0.713,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-daniel": {
+            "best": "tom",
+            "confidence": 0.928,
+            "margin": 0.713,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-greg": {
+            "best": "tom",
+            "confidence": 0.928,
+            "margin": 0.713,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-mei": {
+            "best": "tom",
+            "confidence": 0.928,
+            "margin": 0.713,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-nina": {
+            "best": "tom",
+            "confidence": 0.928,
+            "margin": 0.715,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "tom",
+            "confidence": 0.928,
+            "margin": 0.713,
+            "participant": "tom",
+            "status": "matched"
+          },
+          "-tom": {
+            "best": "nina",
+            "confidence": 0.215,
+            "margin": 0.002,
+            "participant": null,
+            "status": "unknown"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.007
       }
     },
     {
@@ -6284,6 +8986,82 @@
       }
     },
     {
+      "id": "sid-main-0036",
+      "t": 168.135,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 7",
+        "trigger_seg": "t0056",
+        "segments": 8,
+        "speech_s": 17.1,
+        "scores": {
+          "daniel": 0.208,
+          "greg": 0.099,
+          "mei": 0.437,
+          "nina": 0.511,
+          "sarah": 0.919,
+          "tom": 0.204
+        },
+        "decisions": {
+          "all": {
+            "best": "sarah",
+            "confidence": 0.919,
+            "margin": 0.408,
+            "participant": "sarah",
+            "status": "matched"
+          },
+          "-daniel": {
+            "best": "sarah",
+            "confidence": 0.919,
+            "margin": 0.408,
+            "participant": "sarah",
+            "status": "matched"
+          },
+          "-greg": {
+            "best": "sarah",
+            "confidence": 0.919,
+            "margin": 0.408,
+            "participant": "sarah",
+            "status": "matched"
+          },
+          "-mei": {
+            "best": "sarah",
+            "confidence": 0.919,
+            "margin": 0.408,
+            "participant": "sarah",
+            "status": "matched"
+          },
+          "-nina": {
+            "best": "sarah",
+            "confidence": 0.919,
+            "margin": 0.482,
+            "participant": "sarah",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "nina",
+            "confidence": 0.511,
+            "margin": 0.074,
+            "participant": null,
+            "status": "unknown"
+          },
+          "-tom": {
+            "best": "sarah",
+            "confidence": 0.919,
+            "margin": 0.408,
+            "participant": "sarah",
+            "status": "matched"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.016
+      }
+    },
+    {
       "id": "e000290",
       "t": 169.388,
       "room": "main",
@@ -6387,6 +9165,82 @@
       },
       "timing": {
         "measured_s": 0.018
+      }
+    },
+    {
+      "id": "sid-main-0037",
+      "t": 171.336,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 7",
+        "trigger_seg": "t0057",
+        "segments": 9,
+        "speech_s": 19.74,
+        "scores": {
+          "daniel": 0.207,
+          "greg": 0.1,
+          "mei": 0.438,
+          "nina": 0.516,
+          "sarah": 0.922,
+          "tom": 0.194
+        },
+        "decisions": {
+          "all": {
+            "best": "sarah",
+            "confidence": 0.922,
+            "margin": 0.406,
+            "participant": "sarah",
+            "status": "matched"
+          },
+          "-daniel": {
+            "best": "sarah",
+            "confidence": 0.922,
+            "margin": 0.406,
+            "participant": "sarah",
+            "status": "matched"
+          },
+          "-greg": {
+            "best": "sarah",
+            "confidence": 0.922,
+            "margin": 0.406,
+            "participant": "sarah",
+            "status": "matched"
+          },
+          "-mei": {
+            "best": "sarah",
+            "confidence": 0.922,
+            "margin": 0.406,
+            "participant": "sarah",
+            "status": "matched"
+          },
+          "-nina": {
+            "best": "sarah",
+            "confidence": 0.922,
+            "margin": 0.484,
+            "participant": "sarah",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "nina",
+            "confidence": 0.516,
+            "margin": 0.078,
+            "participant": null,
+            "status": "unknown"
+          },
+          "-tom": {
+            "best": "sarah",
+            "confidence": 0.922,
+            "margin": 0.406,
+            "participant": "sarah",
+            "status": "matched"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.007
       }
     },
     {
@@ -6650,6 +9504,82 @@
       }
     },
     {
+      "id": "sid-main-0038",
+      "t": 178.525,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 2",
+        "trigger_seg": "t0061",
+        "segments": 13,
+        "speech_s": 12.14,
+        "scores": {
+          "daniel": 0.853,
+          "greg": 0.268,
+          "mei": 0.193,
+          "nina": 0.213,
+          "sarah": 0.164,
+          "tom": 0.116
+        },
+        "decisions": {
+          "all": {
+            "best": "daniel",
+            "confidence": 0.853,
+            "margin": 0.585,
+            "participant": "daniel",
+            "status": "matched"
+          },
+          "-daniel": {
+            "best": "greg",
+            "confidence": 0.268,
+            "margin": 0.055,
+            "participant": null,
+            "status": "unknown"
+          },
+          "-greg": {
+            "best": "daniel",
+            "confidence": 0.853,
+            "margin": 0.64,
+            "participant": "daniel",
+            "status": "matched"
+          },
+          "-mei": {
+            "best": "daniel",
+            "confidence": 0.853,
+            "margin": 0.585,
+            "participant": "daniel",
+            "status": "matched"
+          },
+          "-nina": {
+            "best": "daniel",
+            "confidence": 0.853,
+            "margin": 0.585,
+            "participant": "daniel",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "daniel",
+            "confidence": 0.853,
+            "margin": 0.585,
+            "participant": "daniel",
+            "status": "matched"
+          },
+          "-tom": {
+            "best": "daniel",
+            "confidence": 0.853,
+            "margin": 0.585,
+            "participant": "daniel",
+            "status": "matched"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0069
+      }
+    },
+    {
       "id": "e000308",
       "t": 179.785,
       "room": "main",
@@ -6738,6 +9668,82 @@
       },
       "timing": {
         "measured_s": 0.008
+      }
+    },
+    {
+      "id": "sid-main-0039",
+      "t": 182.147,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 2",
+        "trigger_seg": "t0062",
+        "segments": 14,
+        "speech_s": 15.26,
+        "scores": {
+          "daniel": 0.832,
+          "greg": 0.276,
+          "mei": 0.184,
+          "nina": 0.215,
+          "sarah": 0.146,
+          "tom": 0.146
+        },
+        "decisions": {
+          "all": {
+            "best": "daniel",
+            "confidence": 0.832,
+            "margin": 0.556,
+            "participant": "daniel",
+            "status": "matched"
+          },
+          "-daniel": {
+            "best": "greg",
+            "confidence": 0.276,
+            "margin": 0.061,
+            "participant": null,
+            "status": "unknown"
+          },
+          "-greg": {
+            "best": "daniel",
+            "confidence": 0.832,
+            "margin": 0.617,
+            "participant": "daniel",
+            "status": "matched"
+          },
+          "-mei": {
+            "best": "daniel",
+            "confidence": 0.832,
+            "margin": 0.556,
+            "participant": "daniel",
+            "status": "matched"
+          },
+          "-nina": {
+            "best": "daniel",
+            "confidence": 0.832,
+            "margin": 0.556,
+            "participant": "daniel",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "daniel",
+            "confidence": 0.832,
+            "margin": 0.556,
+            "participant": "daniel",
+            "status": "matched"
+          },
+          "-tom": {
+            "best": "daniel",
+            "confidence": 0.832,
+            "margin": 0.556,
+            "participant": "daniel",
+            "status": "matched"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0074
       }
     },
     {
@@ -6880,6 +9886,82 @@
       },
       "timing": {
         "measured_s": 0.0
+      }
+    },
+    {
+      "id": "sid-main-0040",
+      "t": 185.611,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 8",
+        "trigger_seg": "t0064",
+        "segments": 2,
+        "speech_s": 2.5,
+        "scores": {
+          "daniel": 0.078,
+          "greg": 0.141,
+          "mei": 0.336,
+          "nina": 0.31,
+          "sarah": 0.028,
+          "tom": 0.221
+        },
+        "decisions": {
+          "all": {
+            "best": "mei",
+            "confidence": 0.336,
+            "margin": 0.026,
+            "participant": null,
+            "status": "unknown"
+          },
+          "-daniel": {
+            "best": "mei",
+            "confidence": 0.336,
+            "margin": 0.026,
+            "participant": null,
+            "status": "unknown"
+          },
+          "-greg": {
+            "best": "mei",
+            "confidence": 0.336,
+            "margin": 0.026,
+            "participant": null,
+            "status": "unknown"
+          },
+          "-mei": {
+            "best": "nina",
+            "confidence": 0.31,
+            "margin": 0.089,
+            "participant": null,
+            "status": "unknown"
+          },
+          "-nina": {
+            "best": "mei",
+            "confidence": 0.336,
+            "margin": 0.115,
+            "participant": null,
+            "status": "unknown"
+          },
+          "-sarah": {
+            "best": "mei",
+            "confidence": 0.336,
+            "margin": 0.026,
+            "participant": null,
+            "status": "unknown"
+          },
+          "-tom": {
+            "best": "mei",
+            "confidence": 0.336,
+            "margin": 0.026,
+            "participant": null,
+            "status": "unknown"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0072
       }
     },
     {
@@ -7158,6 +10240,82 @@
       },
       "timing": {
         "measured_s": 0.0
+      }
+    },
+    {
+      "id": "sid-main-0041",
+      "t": 190.632,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 6",
+        "trigger_seg": "t0066",
+        "segments": 7,
+        "speech_s": 9.92,
+        "scores": {
+          "daniel": 0.143,
+          "greg": 0.211,
+          "mei": 0.866,
+          "nina": 0.829,
+          "sarah": 0.379,
+          "tom": 0.153
+        },
+        "decisions": {
+          "all": {
+            "best": "mei",
+            "confidence": 0.866,
+            "margin": 0.037,
+            "participant": null,
+            "status": "ambiguous"
+          },
+          "-daniel": {
+            "best": "mei",
+            "confidence": 0.866,
+            "margin": 0.037,
+            "participant": null,
+            "status": "ambiguous"
+          },
+          "-greg": {
+            "best": "mei",
+            "confidence": 0.866,
+            "margin": 0.037,
+            "participant": null,
+            "status": "ambiguous"
+          },
+          "-mei": {
+            "best": "nina",
+            "confidence": 0.829,
+            "margin": 0.45,
+            "participant": "nina",
+            "status": "matched"
+          },
+          "-nina": {
+            "best": "mei",
+            "confidence": 0.866,
+            "margin": 0.487,
+            "participant": "mei",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "mei",
+            "confidence": 0.866,
+            "margin": 0.037,
+            "participant": null,
+            "status": "ambiguous"
+          },
+          "-tom": {
+            "best": "mei",
+            "confidence": 0.866,
+            "margin": 0.037,
+            "participant": null,
+            "status": "ambiguous"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0159
       }
     },
     {
@@ -7577,6 +10735,82 @@
       },
       "timing": {
         "measured_s": 0.016
+      }
+    },
+    {
+      "id": "sid-main-0042",
+      "t": 201.714,
+      "room": "main",
+      "type": "speaker.identify",
+      "level": 3,
+      "source": "voice-id",
+      "data": {
+        "cluster": "Speaker 2",
+        "trigger_seg": "t0074",
+        "segments": 20,
+        "speech_s": 20.28,
+        "scores": {
+          "daniel": 0.855,
+          "greg": 0.307,
+          "mei": 0.187,
+          "nina": 0.211,
+          "sarah": 0.156,
+          "tom": 0.143
+        },
+        "decisions": {
+          "all": {
+            "best": "daniel",
+            "confidence": 0.855,
+            "margin": 0.548,
+            "participant": "daniel",
+            "status": "matched"
+          },
+          "-daniel": {
+            "best": "greg",
+            "confidence": 0.307,
+            "margin": 0.096,
+            "participant": null,
+            "status": "unknown"
+          },
+          "-greg": {
+            "best": "daniel",
+            "confidence": 0.855,
+            "margin": 0.644,
+            "participant": "daniel",
+            "status": "matched"
+          },
+          "-mei": {
+            "best": "daniel",
+            "confidence": 0.855,
+            "margin": 0.548,
+            "participant": "daniel",
+            "status": "matched"
+          },
+          "-nina": {
+            "best": "daniel",
+            "confidence": 0.855,
+            "margin": 0.548,
+            "participant": "daniel",
+            "status": "matched"
+          },
+          "-sarah": {
+            "best": "daniel",
+            "confidence": 0.855,
+            "margin": 0.548,
+            "participant": "daniel",
+            "status": "matched"
+          },
+          "-tom": {
+            "best": "daniel",
+            "confidence": 0.855,
+            "margin": 0.548,
+            "participant": "daniel",
+            "status": "matched"
+          }
+        }
+      },
+      "timing": {
+        "measured_s": 0.0173
       }
     },
     {
@@ -9040,6 +12274,163 @@
           }
         ],
         "table": null
+      },
+      {
+        "id": "speaker-id",
+        "title": "Speaker identification by enrollment condition",
+        "type": "measured",
+        "description": "Anonymous diarization clusters were matched to enrolled voice samples (acoustic similarity only). Scores are shares of reference speech time, against the simulator's speaker timing. Leave-one-out rows remove one person's enrollment to test whether an unknown voice stays unknown.",
+        "metrics": [
+          {
+            "label": "Correct name, everyone enrolled (end of meeting)",
+            "value": 0.8464,
+            "format": "percent",
+            "note": null
+          }
+        ],
+        "table": {
+          "columns": [
+            "Enrolled",
+            "Correct name (as first shown)",
+            "Correct name (end of meeting)",
+            "Wrong name",
+            "Left unknown",
+            "Unenrolled voice kept unknown",
+            "Unenrolled voice misnamed"
+          ],
+          "rows": [
+            [
+              "everyone",
+              0.8667,
+              0.8464,
+              0.019,
+              0.1346,
+              null,
+              null
+            ],
+            [
+              "all but Daniel",
+              0.8518,
+              0.8247,
+              0.0133,
+              0.162,
+              1.0,
+              0.0
+            ],
+            [
+              "all but Greg",
+              0.867,
+              0.8401,
+              0.0198,
+              0.1401,
+              1.0,
+              0.0
+            ],
+            [
+              "all but Mei",
+              0.8862,
+              0.9178,
+              0.0099,
+              0.0723,
+              0.0,
+              1.0
+            ],
+            [
+              "all but Nina",
+              0.9645,
+              0.9813,
+              0.0187,
+              0.0,
+              0.6803,
+              0.3197
+            ],
+            [
+              "all but Sarah",
+              0.8705,
+              0.8326,
+              0.0025,
+              0.1649,
+              0.942,
+              0.058
+            ],
+            [
+              "all but Tom",
+              0.6939,
+              0.6472,
+              0.0387,
+              0.3141,
+              1.0,
+              0.0
+            ]
+          ],
+          "formats": [
+            "text",
+            "percent",
+            "percent",
+            "percent",
+            "percent",
+            "percent",
+            "percent"
+          ]
+        }
+      },
+      {
+        "id": "transcript-enhancement",
+        "title": "AI transcript enhancement",
+        "type": "measured",
+        "description": "Contextual corrections by opus compared with the reference transcript, using the same Whisper English normalizer for both versions. Suggestions (low confidence) are not applied.",
+        "metrics": [
+          {
+            "label": "Word error rate: original ASR",
+            "value": 0.0204,
+            "format": "percent",
+            "note": "13 errors / 637 words"
+          },
+          {
+            "label": "Word error rate: enhanced",
+            "value": 0.0204,
+            "format": "percent",
+            "note": "13 errors"
+          },
+          {
+            "label": "Relative change",
+            "value": 0.0,
+            "format": "percent"
+          },
+          {
+            "label": "Applied corrections that fixed an error",
+            "value": 0,
+            "format": "count",
+            "note": "of 0 applied"
+          },
+          {
+            "label": "Applied corrections that introduced an error",
+            "value": 0,
+            "format": "count"
+          },
+          {
+            "label": "Suggestions (not applied)",
+            "value": 0,
+            "format": "count"
+          },
+          {
+            "label": "Correction latency after the segment was final (median)",
+            "value": null,
+            "format": "seconds"
+          }
+        ],
+        "table": {
+          "columns": [
+            "Edit",
+            "Original",
+            "Correction",
+            "Category",
+            "Confidence",
+            "Status",
+            "Effect vs reference"
+          ],
+          "rows": []
+        }
       }
     ],
     "summary": {
@@ -9055,5 +12446,711 @@
       "faq_recall": "FAQ writer: items captured"
     },
     "judge_model": "opus"
-  }
+  },
+  "speaker_id": {
+    "method": {
+      "embedding_model": "speechbrain/spkrec-ecapa-voxceleb (ECAPA-TDNN, 192-d)",
+      "diarization": "online agglomerative clustering of segment embeddings (cosine, threshold 0.45)",
+      "identification": "cosine similarity of each cluster centroid to each enrolled voice; a name is assigned only if the best similarity >= 0.55 and it beats the runner-up by >= 0.08",
+      "threshold": 0.55,
+      "margin": 0.08,
+      "inputs": "meeting audio + enrollment recordings only (no transcript text, names or ground truth)",
+      "timing": "replay of the recorded segments; each result is stamped when the live run published the diarization result of the triggering segment"
+    },
+    "rooms": [
+      {
+        "room": "main",
+        "enrolled": [
+          "daniel",
+          "greg",
+          "mei",
+          "nina",
+          "sarah",
+          "tom"
+        ],
+        "enrollment_sources": {
+          "daniel": [
+            {
+              "file": "reference.wav",
+              "seconds": 14.4
+            },
+            {
+              "file": "consistency_sample.wav",
+              "seconds": 6.3
+            }
+          ],
+          "greg": [
+            {
+              "file": "reference.wav",
+              "seconds": 15.9
+            },
+            {
+              "file": "consistency_sample.wav",
+              "seconds": 6.1
+            }
+          ],
+          "mei": [
+            {
+              "file": "reference.wav",
+              "seconds": 15.7
+            },
+            {
+              "file": "consistency_sample.wav",
+              "seconds": 7.4
+            }
+          ],
+          "nina": [
+            {
+              "file": "reference.wav",
+              "seconds": 13.2
+            },
+            {
+              "file": "consistency_sample.wav",
+              "seconds": 6.3
+            }
+          ],
+          "sarah": [
+            {
+              "file": "reference.wav",
+              "seconds": 12.5
+            },
+            {
+              "file": "consistency_sample.wav",
+              "seconds": 4.9
+            }
+          ],
+          "tom": [
+            {
+              "file": "reference.wav",
+              "seconds": 11.6
+            },
+            {
+              "file": "consistency_sample.wav",
+              "seconds": 5.1
+            }
+          ]
+        },
+        "conditions": {
+          "all": {
+            "enrolled": [
+              "daniel",
+              "greg",
+              "mei",
+              "nina",
+              "sarah",
+              "tom"
+            ],
+            "withheld": null
+          },
+          "-daniel": {
+            "enrolled": [
+              "greg",
+              "mei",
+              "nina",
+              "sarah",
+              "tom"
+            ],
+            "withheld": "daniel"
+          },
+          "-greg": {
+            "enrolled": [
+              "daniel",
+              "mei",
+              "nina",
+              "sarah",
+              "tom"
+            ],
+            "withheld": "greg"
+          },
+          "-mei": {
+            "enrolled": [
+              "daniel",
+              "greg",
+              "nina",
+              "sarah",
+              "tom"
+            ],
+            "withheld": "mei"
+          },
+          "-nina": {
+            "enrolled": [
+              "daniel",
+              "greg",
+              "mei",
+              "sarah",
+              "tom"
+            ],
+            "withheld": "nina"
+          },
+          "-sarah": {
+            "enrolled": [
+              "daniel",
+              "greg",
+              "mei",
+              "nina",
+              "tom"
+            ],
+            "withheld": "sarah"
+          },
+          "-tom": {
+            "enrolled": [
+              "daniel",
+              "greg",
+              "mei",
+              "nina",
+              "sarah"
+            ],
+            "withheld": "tom"
+          }
+        },
+        "replay_check": {
+          "segments": 77,
+          "same_cluster_as_live": 77
+        },
+        "evaluation": {
+          "all": {
+            "display": {
+              "accuracy": 0.8667,
+              "wrong_name": 0.0461,
+              "unknown": 0.0872,
+              "speech_s": 158.5
+            },
+            "final": {
+              "accuracy": 0.8464,
+              "wrong_name": 0.019,
+              "unknown": 0.1346,
+              "speech_s": 158.5
+            },
+            "time_to_first_correct_s": {
+              "tom": 2.3,
+              "daniel": 4.1,
+              "greg": 6.5,
+              "mei": 2.8,
+              "sarah": 6.8
+            }
+          },
+          "-daniel": {
+            "display": {
+              "accuracy": 0.8518,
+              "wrong_name": 0.0372,
+              "unknown": 0.111,
+              "speech_s": 158.5,
+              "withheld_kept_unknown": 0.9724,
+              "withheld_misnamed": 0.0276,
+              "withheld_speech_s": 19.6
+            },
+            "final": {
+              "accuracy": 0.8247,
+              "wrong_name": 0.0133,
+              "unknown": 0.162,
+              "speech_s": 158.5,
+              "withheld_kept_unknown": 1.0,
+              "withheld_misnamed": 0.0,
+              "withheld_speech_s": 19.6
+            },
+            "time_to_first_correct_s": {
+              "tom": 2.3,
+              "greg": 6.5,
+              "mei": 2.8,
+              "sarah": 6.8
+            }
+          },
+          "-greg": {
+            "display": {
+              "accuracy": 0.867,
+              "wrong_name": 0.0422,
+              "unknown": 0.0908,
+              "speech_s": 158.5,
+              "withheld_kept_unknown": 0.859,
+              "withheld_misnamed": 0.141,
+              "withheld_speech_s": 6.2
+            },
+            "final": {
+              "accuracy": 0.8401,
+              "wrong_name": 0.0198,
+              "unknown": 0.1401,
+              "speech_s": 158.5,
+              "withheld_kept_unknown": 1.0,
+              "withheld_misnamed": 0.0,
+              "withheld_speech_s": 6.2
+            },
+            "time_to_first_correct_s": {
+              "tom": 2.3,
+              "daniel": 4.1,
+              "mei": 2.8,
+              "sarah": 6.8
+            }
+          },
+          "-mei": {
+            "display": {
+              "accuracy": 0.8862,
+              "wrong_name": 0.0454,
+              "unknown": 0.0684,
+              "speech_s": 158.5,
+              "withheld_kept_unknown": 0.0,
+              "withheld_misnamed": 1.0,
+              "withheld_speech_s": 7.1
+            },
+            "final": {
+              "accuracy": 0.9178,
+              "wrong_name": 0.0099,
+              "unknown": 0.0723,
+              "speech_s": 158.5,
+              "withheld_kept_unknown": 0.0,
+              "withheld_misnamed": 1.0,
+              "withheld_speech_s": 7.1
+            },
+            "time_to_first_correct_s": {
+              "tom": 2.3,
+              "daniel": 4.1,
+              "greg": 6.5,
+              "sarah": 6.8,
+              "nina": 150.2
+            }
+          },
+          "-nina": {
+            "display": {
+              "accuracy": 0.9645,
+              "wrong_name": 0.0355,
+              "unknown": 0.0,
+              "speech_s": 158.5,
+              "withheld_kept_unknown": 0.6443,
+              "withheld_misnamed": 0.3557,
+              "withheld_speech_s": 16.1
+            },
+            "final": {
+              "accuracy": 0.9813,
+              "wrong_name": 0.0187,
+              "unknown": 0.0,
+              "speech_s": 158.5,
+              "withheld_kept_unknown": 0.6803,
+              "withheld_misnamed": 0.3197,
+              "withheld_speech_s": 16.1
+            },
+            "time_to_first_correct_s": {
+              "tom": 2.3,
+              "daniel": 4.1,
+              "greg": 6.5,
+              "mei": 2.8,
+              "sarah": 6.8
+            }
+          },
+          "-sarah": {
+            "display": {
+              "accuracy": 0.8705,
+              "wrong_name": 0.0261,
+              "unknown": 0.1034,
+              "speech_s": 158.5,
+              "withheld_kept_unknown": 0.8404,
+              "withheld_misnamed": 0.1596,
+              "withheld_speech_s": 20.0
+            },
+            "final": {
+              "accuracy": 0.8326,
+              "wrong_name": 0.0025,
+              "unknown": 0.1649,
+              "speech_s": 158.5,
+              "withheld_kept_unknown": 0.942,
+              "withheld_misnamed": 0.058,
+              "withheld_speech_s": 20.0
+            },
+            "time_to_first_correct_s": {
+              "tom": 2.3,
+              "daniel": 4.1,
+              "greg": 6.5,
+              "mei": 2.8
+            }
+          },
+          "-tom": {
+            "display": {
+              "accuracy": 0.6939,
+              "wrong_name": 0.0598,
+              "unknown": 0.2463,
+              "speech_s": 158.5,
+              "withheld_kept_unknown": 1.0,
+              "withheld_misnamed": 0.0,
+              "withheld_speech_s": 89.5
+            },
+            "final": {
+              "accuracy": 0.6472,
+              "wrong_name": 0.0387,
+              "unknown": 0.3141,
+              "speech_s": 158.5,
+              "withheld_kept_unknown": 1.0,
+              "withheld_misnamed": 0.0,
+              "withheld_speech_s": 89.5
+            },
+            "time_to_first_correct_s": {
+              "daniel": 4.1,
+              "greg": 6.5,
+              "mei": 2.8,
+              "sarah": 6.8
+            }
+          }
+        }
+      }
+    ]
+  },
+  "transcript_edits": {
+    "method": {
+      "model": "opus",
+      "tier": "best",
+      "interval_s": 15.0,
+      "first_call_s": 15.0,
+      "context": [
+        "meeting invite (attendee names and roles)",
+        "agenda",
+        "public background (agent-driven meetings)",
+        null,
+        "transcript finalized so far, with live speaker labels"
+      ],
+      "documents": [],
+      "excluded": [
+        "reference transcript",
+        "meeting script",
+        "future dialogue",
+        "private briefings",
+        "evaluation answers"
+      ],
+      "timing": "replay of the recorded transcript stream; results stamped at call time + measured model latency",
+      "system_prompt": "You are a transcript editor for a live meeting transcript produced by automatic speech recognition (ASR).\nYour only job is to find words the ASR probably MISHEARD and propose minimal corrections, using context: the attendee list (names), the agenda, background, supporting documents and the conversation so far.\n\nTypical ASR errors you should fix:\n- names heard as ordinary words or other names (e.g. an attendee \"Mei\" transcribed as \"May\")\n- homophones that make no sense in context (\"Wright\" for \"right\", \"there\" vs \"their\" only when clearly wrong)\n- technical terms, product names, acronyms or identifiers replaced by similar-sounding words or wrongly split/merged (e.g. ticket ids, service names that appear in the documents)\n\nNever change:\n- what the speaker actually said: factual mistakes, wrong numbers they stated, contradictions, opinions\n- disfluencies, fillers, false starts, repetitions, incomplete or ungrammatical sentences, informal wording\n- punctuation, capitalization or formatting alone (unless the word itself is wrong, e.g. a name or acronym)\n\nRules:\n- Edit the smallest span possible (usually 1-3 words). \"original\" must be copied EXACTLY from the segment text.\n- If \"original\" occurs more than once in the segment, give \"occurrence\" (1 = first).\n- Only propose an edit you can justify from the context. When the evidence is weak, use confidence \"low\" (it will be shown as a suggestion, not applied) or do nothing. Doing nothing is usually correct.\n- You may revise or withdraw your earlier edits when later conversation shows they were wrong or can be improved.\n- reason: one short sentence for a meeting viewer (max 20 words), e.g. \"Mei Chen is an attendee; 'May' is a likely mishearing.\"\n- evidence: the context that supports it, quoted briefly (e.g. \"Attendee list: Mei Chen\", \"Document: FLAG-212\", \"Earlier: 'the Kafka cluster'\").\n- Do not explain your reasoning process beyond reason and evidence.\n- Only the transcript so far exists; do not guess what will be said later."
+    },
+    "rooms": [
+      {
+        "room": "main",
+        "calls": [
+          {
+            "t_call": 15.0,
+            "t_result": 17.451,
+            "latency_s": 2.451,
+            "segments_visible": 4,
+            "ops": 0,
+            "final": false,
+            "model": "claude-opus-5-5",
+            "cached": true
+          },
+          {
+            "t_call": 30.0,
+            "t_result": 32.584,
+            "latency_s": 2.584,
+            "segments_visible": 8,
+            "ops": 0,
+            "final": false,
+            "model": "claude-opus-5-5",
+            "cached": true
+          },
+          {
+            "t_call": 45.0,
+            "t_result": 49.591,
+            "latency_s": 4.591,
+            "segments_visible": 15,
+            "ops": 0,
+            "final": false,
+            "model": "claude-opus-5-5",
+            "cached": true
+          },
+          {
+            "t_call": 60.0,
+            "t_result": 64.255,
+            "latency_s": 4.255,
+            "segments_visible": 18,
+            "ops": 0,
+            "final": false,
+            "model": "claude-opus-5-5",
+            "cached": true
+          },
+          {
+            "t_call": 75.0,
+            "t_result": 79.273,
+            "latency_s": 4.273,
+            "segments_visible": 22,
+            "ops": 0,
+            "final": false,
+            "model": "claude-opus-5-5",
+            "cached": true
+          },
+          {
+            "t_call": 90.0,
+            "t_result": 95.909,
+            "latency_s": 5.909,
+            "segments_visible": 29,
+            "ops": 0,
+            "final": false,
+            "model": "claude-opus-5-5",
+            "cached": true
+          },
+          {
+            "t_call": 105.0,
+            "t_result": 111.048,
+            "latency_s": 6.048,
+            "segments_visible": 32,
+            "ops": 0,
+            "final": false,
+            "model": "claude-opus-5-5",
+            "cached": true
+          },
+          {
+            "t_call": 120.0,
+            "t_result": 126.49,
+            "latency_s": 6.49,
+            "segments_visible": 40,
+            "ops": 0,
+            "final": false,
+            "model": "claude-opus-5-5",
+            "cached": true
+          },
+          {
+            "t_call": 135.0,
+            "t_result": 141.109,
+            "latency_s": 6.109,
+            "segments_visible": 45,
+            "ops": 0,
+            "final": false,
+            "model": "claude-opus-5-5",
+            "cached": true
+          },
+          {
+            "t_call": 150.0,
+            "t_result": 155.527,
+            "latency_s": 5.527,
+            "segments_visible": 49,
+            "ops": 0,
+            "final": false,
+            "model": "claude-opus-5-5",
+            "cached": true
+          },
+          {
+            "t_call": 165.0,
+            "t_result": 169.982,
+            "latency_s": 4.982,
+            "segments_visible": 55,
+            "ops": 0,
+            "final": false,
+            "model": "claude-opus-5-5",
+            "cached": true
+          },
+          {
+            "t_call": 180.0,
+            "t_result": 186.14,
+            "latency_s": 6.14,
+            "segments_visible": 61,
+            "ops": 0,
+            "final": false,
+            "model": "claude-opus-5-5",
+            "cached": true
+          },
+          {
+            "t_call": 195.0,
+            "t_result": 200.842,
+            "latency_s": 5.842,
+            "segments_visible": 70,
+            "ops": 0,
+            "final": false,
+            "model": "claude-opus-5-5",
+            "cached": true
+          },
+          {
+            "t_call": 210.0,
+            "t_result": 216.05,
+            "latency_s": 6.05,
+            "segments_visible": 77,
+            "ops": 0,
+            "final": true,
+            "model": "claude-opus-5-5",
+            "cached": true
+          }
+        ],
+        "evaluation": {
+          "room": "main",
+          "original": {
+            "errors": 13,
+            "substitutions": 4,
+            "deletions": 6,
+            "insertions": 3,
+            "ref_words": 637,
+            "wer": 0.0204
+          },
+          "enhanced": {
+            "errors": 13,
+            "substitutions": 4,
+            "deletions": 6,
+            "insertions": 3,
+            "ref_words": 637,
+            "wer": 0.0204
+          },
+          "enhanced_with_suggestions": {
+            "errors": 13,
+            "substitutions": 4,
+            "deletions": 6,
+            "insertions": 3,
+            "ref_words": 637,
+            "wer": 0.0204
+          },
+          "absolute_wer_change": 0.0,
+          "relative_wer_change": 0.0,
+          "applied_edits": 0,
+          "suggestions": 0,
+          "withdrawn": 0,
+          "applied_fixed": 0,
+          "applied_introduced": 0,
+          "applied_neutral": 0,
+          "errors_removed": 0,
+          "errors_added": 0,
+          "net_error_change": 0,
+          "name_accuracy": {
+            "original": {
+              "occurrences": 5,
+              "correct": 5,
+              "accuracy": 1.0
+            },
+            "enhanced": {
+              "occurrences": 5,
+              "correct": 5,
+              "accuracy": 1.0
+            }
+          },
+          "term_accuracy": {
+            "original": {
+              "occurrences": 33,
+              "correct": 33,
+              "accuracy": 1.0
+            },
+            "enhanced": {
+              "occurrences": 33,
+              "correct": 33,
+              "accuracy": 1.0
+            }
+          },
+          "term_vocabulary": {
+            "names": [
+              "becker",
+              "chen",
+              "daniel",
+              "greg",
+              "lindqvist",
+              "mei",
+              "nina",
+              "novak",
+              "okafor",
+              "sarah",
+              "tom",
+              "whitlock"
+            ],
+            "terms": [
+              "arjun",
+              "eu",
+              "flagpole",
+              "is",
+              "sdk",
+              "sre",
+              "supported",
+              "ui",
+              "yaml"
+            ]
+          },
+          "latency_after_final_s": {},
+          "per_edit": [],
+          "calls": 14,
+          "rejected_ops": []
+        }
+      }
+    ],
+    "comparison": {
+      "model": "sonnet",
+      "rooms": [
+        {
+          "room": "main",
+          "original": {
+            "errors": 13,
+            "substitutions": 4,
+            "deletions": 6,
+            "insertions": 3,
+            "ref_words": 637,
+            "wer": 0.0204
+          },
+          "enhanced": {
+            "errors": 13,
+            "substitutions": 4,
+            "deletions": 6,
+            "insertions": 3,
+            "ref_words": 637,
+            "wer": 0.0204
+          },
+          "applied_edits": 0,
+          "suggestions": 0,
+          "applied_fixed": 0,
+          "applied_introduced": 0,
+          "net_error_change": 0,
+          "latency_after_final_s": {}
+        }
+      ]
+    }
+  },
+  "inspector": {
+    "generation_mode": "scripted",
+    "generation_description": "Scripted: an LLM drafted the dialogue from a brief and the character profiles; a person reviewed it; the lines were then synthesized with each character's cloned voice. The conversation is fixed, so the AI levels 1-6 all observe the same recording.",
+    "agenda": "Lunch-and-learn: Tom presents Flagpole, the new internal feature-flag service, followed by Q&A.",
+    "script_brief": {
+      "target_words": 700,
+      "seed": 2202,
+      "setting": "A 30-minute internal lunch-and-learn on a video call, recorded; we hear roughly the last 4 minutes: the end of the presentation and the Q&A. Tom (presenter) introduces Flagpole, the internal feature-flag service his team built. Daniel hosts and keeps time. Facts about Flagpole are in the presenter's notes document below; Tom must stay consistent with them.",
+      "speaking_balance": "Tom talks most (about half the words). Daniel says little: opens Q&A, nudges, wraps up. Nina and Sarah are comfortable asking. Greg is terse. Mei is very quiet and speaks once.",
+      "required_beats": [
+        "Start mid-presentation: Tom wraps up his overview in a casual, slightly rambling way (YAML flags per service, synced on deploy, local evaluation with 30-second cache refresh, percentage rollouts). Not a polished speech.",
+        "Daniel opens questions. Nina asks a two-part question in one breath: (a) does it work in the mobile apps, and (b) what happens if the Flagpole service is down. Tom answers ONLY part (b) well (cached ruleset, code default on cold start), then drifts and never answers (a). Nobody notices. (Ground truth: mobile is unanswered; per the notes there is no native mobile SDK.)",
+        "Greg starts talking while still muted; Daniel says 'Greg, you're on mute'; Greg unmutes and asks who supports Flagpole at two in the morning if it breaks. Tom says it's not in the SRE-supported tier yet, he'd have to check with Arjun's team on whether they'd take it; he will follow up with Arjun. (Ground truth: deferred / needs follow-up with another person who is not present.)",
+        "Mei tries to ask, very softly and hesitantly, whether the audit log keeps the previous value of a flag, because her reporting needs it. Sarah accidentally talks over her at the same moment (overlap) with an excited question about percentage rollouts and targeting by region; Tom answers Sarah enthusiastically and fully; Mei's question is never answered and she does not repeat it. (Ground truth: Mei's question is open/overlooked. Per the notes previous values are NOT stored.)",
+        "A small tangent: Tom mentions the name Flagpole came from a hackathon joke; brief acknowledgement from someone.",
+        "Sarah asks how teams would migrate from the old config-service toggles. Daniel says they're out of time and asks to take migration to next week's platform sync. (Ground truth: deferred due to time.)",
+        "Nina asks if there's a UI to flip flags, then immediately says never mind, she found it in the docs link Tom shared. (Ground truth: dismissed/withdrawn by the asker.)",
+        "Daniel wraps up quickly, thanks Tom, says slides will be shared. Nobody explicitly lists open questions."
+      ],
+      "realism": "Natural spoken language: fillers (um, uh, like, you know), false starts, fragments, informal acknowledgments ('yeah', 'right', 'cool'), uneven turn lengths (some 2 words, some 50). No speech-like monologues. Use '...' for trailing off. Keep each segment to one breath (max ~50 words); split longer turns into consecutive segments by the same speaker. Use negative pause_before (e.g. -0.6) for the overlap and for quick interjections."
+    },
+    "models": {
+      "asr": "whisper-large-v3-turbo",
+      "speaker_embedding": "speechbrain/spkrec-ecapa-voxceleb",
+      "llm_backend": "claude-code",
+      "llm_models": {
+        "notes": "sonnet",
+        "questions": "sonnet",
+        "faq": "sonnet"
+      }
+    },
+    "perception": {
+      "vad_db": -42.0,
+      "min_silence_s": 0.3,
+      "max_segment_s": 14.0,
+      "partial_every_s": 1.0,
+      "diar_new_threshold": 0.45,
+      "id_threshold": 0.55,
+      "id_margin": 0.08,
+      "enrolled": [
+        "daniel",
+        "greg",
+        "mei",
+        "nina",
+        "sarah",
+        "tom"
+      ]
+    },
+    "clock": {
+      "type": "playback",
+      "speed": 1.0,
+      "description": "Audio was streamed to the pipeline at actual playback speed; event times are wall-clock seconds since playback start (measured)."
+    },
+    "evaluation_method": {
+      "decision_question": null,
+      "has_key_facts": false,
+      "has_dependencies": false,
+      "expected_outcomes": true
+    },
+    "private": {
+      "informed_best": null,
+      "key_facts": null,
+      "constraints": null,
+      "dependencies": null
+    }
+  },
+  "discovery": null
 }
