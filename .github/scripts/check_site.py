@@ -35,6 +35,7 @@ def main():
     # 2. replay data and recordings referenced by the catalog exist
     cat_p = ROOT / "data" / "catalog.json"
     n_exp = n_audio = 0
+    previews = set()
     if not cat_p.exists():
         err("data/catalog.json missing")
     else:
@@ -54,6 +55,13 @@ def main():
                     if not a.exists() or a.stat().st_size < 10_000:
                         err(f"missing or empty recording {r['audio']}")
                     n_audio += 1
+                for pid, part in b.get("participants", {}).items():
+                    v = part.get("voice_preview")
+                    if v:
+                        if not (ROOT / v).exists():
+                            err(f"missing voice preview {v} ({e['id']}/{pid})")
+                        else:
+                            previews.add(v)
     # 3. nothing unexpected, oversized or sensitive
     for f in ROOT.rglob("*"):
         rel = f.relative_to(ROOT)
@@ -68,7 +76,7 @@ def main():
             for pat in FORBIDDEN_PATTERNS:
                 if re.search(pat, text):
                     err(f"forbidden pattern {pat!r} in {rel}")
-    print(f"checked: {n_exp} experiments, {n_audio} recordings")
+    print(f"checked: {n_exp} experiments, {n_audio} recordings, {len(previews)} voice previews")
     if errors:
         print("\n".join("ERROR: " + e for e in errors))
         sys.exit(1)

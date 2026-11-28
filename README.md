@@ -34,6 +34,7 @@ data loading there; use a server.
 | `data/catalog.json` | The six demonstrations |
 | `data/experiments/*.json` | Replay data: timestamped events, transcripts, notes, evaluation results |
 | `data/audio/*.mp3` | Meeting recordings (one track per room for the parallel workshop) |
+| `data/voices/*.mp3` | Short voice previews of each fictional participant (the same sentence for every voice) |
 | `data/replicates/` | Variability-check results for the hidden-information experiment |
 | `.github/` | CI: static checks, then deployment of the files as-is to GitHub Pages |
 
